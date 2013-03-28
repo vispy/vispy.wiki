@@ -5,7 +5,7 @@ Our goal is to create the foundations of a "next-generation" interactive visuali
 
 This idea comes from the fact that, whereas the amount of data out there is increasing exponentially fast, the current visualization tools available today in Python do not really scale to big data. The major plotting library in Python is Matplotlib and is more focused on the generation of static publication-ready figures than interactive visualization. These are really two different, and nearly orthogonal goals. For the former, high display quality is the major objective, whereas speed and reactivity is much more important for the latter. Matplotlib can, and is widely used as an interactive visualization library, but I think it has not been designed primarily for this. Consequently, the frame rate tends to be low on medium-size data sets, and million-points data sets can not be decently visualized in this way. 
 
-There are a myriad of smaller plotting/visualization libraries of various importance (including ours) which all have slightly different objectives. Also, I should mention Mayavi, which is probably the most famous 3D visualization library in Python, but it's not really adapted for 2D plotting. So it semms that work has yet to be done in this domain.
+There are a myriad of smaller plotting/visualization libraries of various importance (including ours) which all have slightly different objectives. Also, I should mention Mayavi, which is probably the most famous 3D visualization library in Python, but it's not really adapted for 2D plotting. So it seems that work has yet to be done in this domain.
 
 The long-term objective we have is to develop a single library which is the equivalent of Matplotlib, but for fast interactive visualization of large data sets. The goal is not to generate nice plots, but rather to get a sense of the data by visualizing it interactively. The nature of the data can be anything: real-time signals, maps, high-dimensional points, surfaces, volumes, images, textures, etc.
 
@@ -140,12 +140,17 @@ We should use this service from the beginning.
 We should follow strict conventions to target high-quality code. In particular, sticking to pep8, using a linter, writing docstrings for all classes and methods, carefully chosing variable and function names, etc.
 
 
-### Python 3
+### Python versions
 
-The code should be compatible with both Python 2.x and Python 3.x, as far as that's possible. 
+The code should be compatible with both Python 2.x and Python 3.x, without the use of 2to3. The [six](https://pypi.python.org/pypi/six) module is a good help to deal with for instance byte/unicode; we can copy six.py to `pyvis/utils`.
 
-TODO: someone experienced in this question can write more details.
+The only case where a 2.x/3.x compatible codebase is problematic (in my experience (Almar)), is catching exception objects. The way that has worked for me in other projects is:
 
+    except Exception:
+        err_type, err_val, err_tb = sys.exc_info(); del err_tb
+        print(err_val)  # For instance
+
+We should target Python 2.6 and up, and Python 3.2 and up.
 
 ### Using GitHub
 
@@ -166,4 +171,3 @@ So here are some suggestions:
   * The interaction system is an almost completely standalone module, that could be done independently, and which has a lower priority.
   * The whole code architecture (specification of the modules, API, classes, functions) should be ready for EuroSciPy. We could make some progress on the implementation during the sprint, and we can continue the work this Fall.
   * We could have a beta version by the end of this year.
-
