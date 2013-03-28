@@ -96,6 +96,8 @@ Sub-packages should be as independent as possible.
   
   * /pyvis/highlevel/: high-level interface.
 
+  * /pyvis/backends/: different GUI backends, with a unified interface for creating the window, etc. so that it's easy to switch between glut/qt/etc.
+
   * /pyvis/apps/: external modules based on the lower layers: 2D plotting,
   3D rendering, etc.
   
