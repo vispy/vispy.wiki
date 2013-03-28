@@ -1,2 +1,2 @@
-[Overview of the project](Overview.md)
+[Overview of the project](wiki/Overview.md)
 
