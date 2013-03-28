@@ -7,7 +7,7 @@ This idea comes from the fact that, whereas the amount of data out there is incr
 
 There are a myriad of smaller plotting/visualization libraries of various importance (including ours) which all have slightly different objectives. Also, I should mention Mayavi, which is probably the most famous 3D visualization library in Python, but it's not really adapted for 2D plotting. So it seems that work has yet to be done in this domain.
 
-The long-term objective we have is to develop a single library which is the equivalent of Matplotlib, but for fast interactive visualization of large data sets. The goal is not to generate nice plots, but rather to get a sense of the data by visualizing it interactively. The nature of the data can be anything: real-time signals, maps, high-dimensional points, surfaces, volumes, images, textures, etc.
+The long-term objective we have is to develop a single library which is the equivalent of Matplotlib, but for fast interactive visualization of large data sets. Our primary goal is not to make publication quality plots, but rather to get a sense of the data by visualizing it interactively. The nature of the data can be anything: real-time signals, maps, high-dimensional points, surfaces, volumes, images, textures, etc.
 
 Having a one-stop software for doing all this is, admittedly, a quite difficult and ambitious goal that could take years. But I think it is a reasonable objective, and it can be achieved through multiple successive steps.
 
