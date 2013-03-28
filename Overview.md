@@ -139,6 +139,9 @@ We should use this service from the beginning.
 
 We should follow strict conventions to target high-quality code. In particular, sticking to pep8, using a linter, writing docstrings for all classes and methods, carefully chosing variable and function names, etc.
 
+We should make it a custom that any code included in pyvis is at least reviewed by one (other) core member. 
+
+We should also take our time to get the (API) design of the different components figured out really well.
 
 ### Python versions
 
