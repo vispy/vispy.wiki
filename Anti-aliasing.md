@@ -55,7 +55,7 @@ Marching squares (or marching cubes, in 3D) is a technique to detect the contour
 
 I tried to use a similar technique to estimate the shape of the edge and then use that information to blur the edge in a smart way. The results are not optimal yet, but they give some hope that something like this might work.
 
-![FXAA test](https://dl.dropbox.com/u/1463853/images/mcaa_test.png)
+![FXAA test](https://dl.dropbox.com/u/1463853/images/mcaa.png)
 
 
 ### Enhanced subpixel morphological antialiasing (SMAA)
