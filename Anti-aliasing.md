@@ -11,9 +11,13 @@ This document tries to give an overview of available techniques to perform anti 
 
 Nicolas has a [repository](https://github.com/rougier/gl-agg) in which he collects several demos and experiments to produce agg quality rendering of 2D geometry in OpenGL.
 
-The results look really good, and it shows that OpenGL can produce publication quality rendering.
-However, I wonder how well this scales up to 3D, depth-buffering and transparency, and very large datasets.
+The results look really good, and it shows that OpenGL can produce publication quality rendering for 2D plotting. However, I wonder how well this scales up to 3D, depth-buffering and transparency, and very large datasets.
   
+
+### GL_LINE_SMOOTH
+
+When drawing lines, you can glEnable GL_LINE_SMOOTH to create antialiased lines. The exact appearance and quality of the rendering can differ between video card and drivers.
+
 
 ### Multisample antialiasing (MSAA)
 
@@ -31,6 +35,10 @@ This is the name for a collection of techniques that perform the anti-aliasing a
 I personally like the idea of performing the anti-aliasing in one well-defined step. Otherwise you have to take care of antialiasing for each kind of objects that you use. Lines may need GL_LINE_SMOOTH, for polygons you need MSAA, etc. 
 
 One concern with not-antialiasing lines is you would not be able to have non-integer line widths. Perhaps this is acceptable, perhaps not. Techniques that work well with content that is already antialiased would therefore make us more flexible.
+
+Except for SSAA, the techniques mentioned below work on the raw pixel data in the eventual resolution. In other words, the aliasing has already taken place. In effect, these methods try to reconstruct the underlying structure of the image and use it to create an antialiased image from the raw data. This means that such techniques are theoretically limited in what the can do. However, they can be pretty smart and produce results that can be as good as other antialiasing techniques. 
+
+I list a couple techniques below, but there are much more. These are the most well-known ones. For a more complete overview see the SMAA paper.
 
 
 ### Supersampling antialiasing (SSAA)
