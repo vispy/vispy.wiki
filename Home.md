@@ -3,6 +3,7 @@ Meta
 
   * [Overview of the project](wiki/Overview)
   * [Agenda](wiki/Agenda)
+  * [Availability](wiki/Availability)
   * [Design principles](wiki/DesignPrinciples)
   * [Use cases](wiki/UseCases)
 
