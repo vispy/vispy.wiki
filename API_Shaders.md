@@ -41,7 +41,9 @@ And an auxiliary vertex shader might look like this:
 Shaders might also be customized by programatically generating shader code. However, this should be discouraged except where it provides clear performance (or other) benefits. 
 
 
+### OpenGL ES
 
+It would be nice if we could transparently support both Desktop and ES 2.0 flavors of OpenGL. OpenGL ES is supported on mobile devices, in WebGL, and sometimes, in VirtualBox. The Shader layer should be able to generate both Desktop and ES compatible GLSL code. It's mainly a matter of generating slightly differently the declaration variables, and adding a few preprocessor commands. Or maybe it is possible to support directly both versions with the exact same code?
 
 Interface
 ---------
