@@ -10,6 +10,7 @@ API specification
 -----------------
 
   * [OpenGL wrapper](wiki/API_OpenGL)
+  * [Shader system](wiki/API_Shaders)
   * [Visuals layer](wiki/API_Visuals)
   * [Event system](wiki/API_Events)
 
