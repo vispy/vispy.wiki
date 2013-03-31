@@ -1,4 +1,10 @@
-[Overview of the project](wiki/Overview)
+Meta
+----
+
+  * [Overview of the project](wiki/Overview)
+  * [Agenda](wiki/Agenda)
+  * [Design principles](wiki/DesignPrinciples)
+  * [Use cases](wiki/UseCases)
 
 API specification
 -----------------
@@ -6,3 +12,12 @@ API specification
   * [OpenGL wrapper](wiki/API_OpenGL)
   * [Visuals layer](wiki/API_Visuals)
   * [Event system](wiki/API_Events)
+
+Technical topics
+----------------
+
+  * [Methods for antialiasing](wiki/Antialiasing)
+  * [Notes about transparency](wiki/Transparency)
+  * [Notes about the window manager](wiki/GLWindow)
+  * [Integration with IPython](wiki/IPythonintegration)
+
