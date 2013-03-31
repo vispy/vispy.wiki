@@ -20,4 +20,4 @@ Technical topics
   * [Notes about transparency](wiki/Transparency)
   * [Notes about the window manager](wiki/GLWindow)
   * [Integration with IPython](wiki/IPythonintegration)
-
+  * [Notes about shading code templating](wiki/ShaderTemplating)
