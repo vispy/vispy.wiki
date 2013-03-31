@@ -1,7 +1,7 @@
 Shader system API
 =================
 
-This document describes the full specification of the event system API, used to process user actions.
+This document describes the full specification of the shader system API.
 
 
 Overview
