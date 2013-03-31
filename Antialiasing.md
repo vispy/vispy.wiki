@@ -1,10 +1,10 @@
-# Techniques to perform anti aliasing 
+# Techniques to perform antialiasing 
 
-Anti aliasing is a collective name for techniques that undo or prevent aliasing, i.e. jagged edges. To create visually appealing graphics, anti aliasing is crucial, in particular for creating publication quality graphics. 
+Antialiasing is a collective name for techniques that undo or prevent aliasing, i.e. jagged edges. To create visually appealing graphics, antialiasing is crucial, in particular for creating publication quality graphics. 
 
 The antigrain geometry library (agg) can be considered the gold standard in this respect. It is the recommended backend in Matplotlib. But it is software; we're interested in techniques that can be applied on the GPU.
 
-This document tries to give an overview of available techniques to perform anti aliasing, and to describe their advantages and disadvantages. 
+This document tries to give an overview of available techniques to perform antialiasing, and to describe their advantages and disadvantages. 
 
 
 ### GLAGG
