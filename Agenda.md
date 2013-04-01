@@ -3,6 +3,18 @@
 Current phase: brainstorm
 
 
+## Priority
+
+These layers should be handled in priority (by decreasing order):
+
+  * OpenGL wrapper
+  * backend system
+  * shaders
+  * low-level visuals
+
+Also: building a unit testing framework for the low-level layers.
+
+
 ## List of topics to discuss
 
 Here's a lot of topics to discuss (more or less in order). Please add topics to this list (please put your initials in front).
