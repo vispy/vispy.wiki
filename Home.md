@@ -6,6 +6,7 @@ Meta
   * [Availability](wiki/Availability)
   * [Design principles](wiki/DesignPrinciples)
   * [Use cases](wiki/UseCases)
+  * [Interesting links](wiki/Links)
 
 API specification
 -----------------
