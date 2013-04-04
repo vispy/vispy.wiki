@@ -60,6 +60,8 @@ This technique is the simplest of them all; you simply render your scene at X ti
 This is the only fsaa technique listed here that performs true *anti* aliasing. It should therefore realize the best results, and can be used as a golden standard.
 I think something like this can be of use, for instance for creating high resolutions screenshots.
 
+In the image below, the left image is the ssaa result; the center is the aliased image; the right is the result if GL_LINE_SMOOTH would have been used.
+
 ![SSAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_ssaa3.png)
 
 
