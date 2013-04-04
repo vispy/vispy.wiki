@@ -118,7 +118,7 @@ You can see how the image is really crisp, there is no notion of stuff being ove
 
 ![DDAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_ddaa+.png)
 
-
+DDAA suffers from undersampling at near-horizontal and near-vertical edges, so there is some room for improvement.
 
 ## Discussion
 
