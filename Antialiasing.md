@@ -114,7 +114,7 @@ Thinking that the idea of the above two approaches makes a lot of sense, I set o
 
 ![DDAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_ddaa.png)
 
-You can see how the image is really crisp, there is no notion of stuff being overly smooth (because all smoothing takes places along the edge). This means that this technique is very friendly to content that is already antialiased, as the image below demonstrates.
+You can see how the image is really crisp, there is no notion of stuff being overly smooth (because all smoothing takes places along the edge). This means that this technique is very friendly to content that is already antialiased, as the image below demonstrates. The left image shows the result of DDAA applied to the right image (instead of the center one).
 
 ![DDAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_ddaa+.png)
 
