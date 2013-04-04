@@ -45,31 +45,57 @@ I list a couple techniques below, but there are much more. These are the most we
 
 This technique is the simplest of them all; you simply render your scene at X times the screen resolution and then downsample it right before blitting it to the screen. The results can be really good, but performance-wise this is a very expensive technique.
 
+This is the only fsaa technique listed here that performs true *anti* aliasing. It should therefore realize the best results, and can be used as a golden standard.
 I think something like this can be of use, for instance for creating high resolutions screenshots.
+
+![SSAA test](https://dl.dropbox.com/u/1463853/images/fxaa_demo_ssaa3.png)
 
 
 ### Fast approximate antialiasing (FXAA)
 
 [FXAA](http://developer.download.nvidia.com/assets/gamedev/files/sdk/11/FXAA_WhitePaper.pdf) is a technique that detects sharp edges and then blurs these. Jeff Atwood was very [enthusiastic about it](http://www.codinghorror.com/blog/2011/12/fast-approximate-anti-aliasing-fxaa.html). It claims to produce similar results as MSAA, but at a much lower cost.
 
-Although, this is indeed a very cheap technique (and easy to implement with a single post-processing pass), the results on the kind of graphics that we're interested in are awful. The technique uses edge detection with a symetric (sobel-like) kernel, and therefore misses lines that are one pixel in width. A quick test with this technique quickly demonstrated that it it not suitable for our needs.
+The code is available, but you kind of have to look for it. I was only able to find version 3.11 (and earlier). It can be seen in the image below that it cannot handle thin lines well. This is supposed to be "fixed" in a later version (which I cannot get my hands on). However, the result is so bad that I suspect that I am also not using the code correctly.
 
-![FXAA test](https://dl.dropbox.com/u/1463853/images/fxaa_test.png)
-
-
-### Marching squares inspired antialiasing
-
-Marching squares (or marching cubes, in 3D) is a technique to detect the contour of an object from image data. It is quite good in estimating the shape of the object by analyzing the relation of the pixel values.
-
-I tried to use a similar technique to estimate the shape of the edge and then use that information to blur the edge in a smart way. The results are not optimal yet, but they give some hope that something like this might work.
-
-![FXAA test](https://dl.dropbox.com/u/1463853/images/mcaa.png)
+![FXAA test](https://dl.dropbox.com/u/1463853/images/fxaa_demo_fxaa.png)
 
 
 ### Enhanced subpixel morphological antialiasing (SMAA)
 
 [SMAA](http://www.iryoku.com/smaa/) is a technique that (like FXAA) works on the raw image that is of the same resolution as the screen. It goes much further than FXAA and analyses the underlying shape of the edges. According to the paper, it takes all problems into account in a modular way. The video is quite impressive. Especially the part where they show rotating grids gives me hope in this technique.
 
-The technique involves multiple passes and can be configured in several ways. So yo use it requires a little more reading-up then FXAA does. But the source code is freely available.
+The technique involves multiple passes and can be configured in several ways. So yo use it requires a little more reading-up then FXAA does. But the source code is freely available. The technique is a little more involved since it requires 3 render passes and some multi-texturing with pre-computed textures which are used as look-up tables. 
 
-This is the technique that I'd bet on right now. I hope to be able to show some results soon ...
+I think I've got it working, see the image below. I am a bit disappointed in the results. The bad quality might be because SMAA was made for games, not for high contrast line images such as these. 
+
+![SMAA test](https://dl.dropbox.com/u/1463853/images/fxaa_demo_smaa.png)
+
+
+### Marching squares inspired antialiasing
+
+Marching squares (or marching cubes, in 3D) is a technique to detect the contour of an object from image data. It is quite good in estimating the shape of the object by analyzing the relation of the pixel values.
+
+I tried to use a similar technique to estimate the shape of the edge and then use that information to blur the edge in a smart way. The results are not optimal; the lines get a little wobbly. The problem is how to smooth the information of the direction/shape of an edge.
+
+![MCAA test](https://dl.dropbox.com/u/1463853/images/fxaa_demo_mcaa.png)
+
+
+### Directionally localized antialiasing (DLAA)
+
+The key idea of [DLAA](http://and.intercon.ru/releases/talks/dlaagdc2011/slides/) is to find the direction of an edge, and blur in that direction.
+
+![DLAA test](https://dl.dropbox.com/u/1463853/images/fxaa_demo_dlaa.png)
+
+
+## Normal filter antialiasing (NFAA)
+
+Here too, [NFAA](http://www.gamedev.net/topic/580517-nfaa---a-post-process-anti-aliasing-filter-results-implementation-details/) calculates the gradient, then the normal to it, and smooth in its direction.
+
+![NFAA test](https://dl.dropbox.com/u/1463853/images/fxaa_demo_nfaa.png)
+
+
+## Directional diffusion antialiasing (DDAA)
+
+Thinking that the idea of the above two approaches makes a lot of sense, I set out on improving on them. A key problem in their methods is that the derivative kernels used in determining the gradient are not rotationally invariant *at all*. With some extra diffusion of the gradient field and a few other tweaks, I was able to get the result shown in the image below.
+
+![NFAA test](https://dl.dropbox.com/u/1463853/images/fxaa_demo_nfaa.png)
