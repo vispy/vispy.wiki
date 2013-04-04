@@ -115,3 +115,14 @@ Thinking that the idea of the above two approaches makes a lot of sense, I set o
 You can see how the image is really crisp, there is no notion of stuff being overly smooth (because all smoothing takes places along the edge). This means that this technique is very friendly to content that is already antialiased, as the image below demonstrates.
 
 ![DDAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_ddaa+.png)
+
+
+
+## Discussion
+
+I think that DDAA offers a good technique for antialiasing content at a very low cost and much increased flexibility, for instance with regard to handling transparency. The quality is pretty good, although not as good as some other methods.
+
+For taking screenshots, I thing SSAA might be a good option. Or perhaps simply create a screenshot at higher resolution (and DDAA for AA). 
+
+The fact that DDAA plays nice with content that is already smooth, makes that we can use better techniques (such as glagg or MSAA) when necessary. We might not even have to turn the DDAA off.
+
