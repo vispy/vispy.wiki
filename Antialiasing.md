@@ -6,12 +6,9 @@ The antigrain geometry library (agg) can be considered the gold standard in this
 
 This document tries to give an overview of available techniques to perform antialiasing, and to describe their advantages and disadvantages. 
 
+## Anti aliasing "while drawing"
 
-### GLAGG
-
-Nicolas has a [repository](https://github.com/rougier/gl-agg) in which he collects several demos and experiments to produce agg quality rendering of 2D geometry in OpenGL.
-
-The results look really good, and it shows that OpenGL can produce publication quality rendering for 2D plotting. However, I wonder how well this scales up to 3D, depth-buffering and transparency, and very large datasets.
+Conventionally, antialiasing is performed at the moment that stuff is drawn. This usually involves calculating the coverage of a fragment, and then using alpha (i.e. transparency) to scale that fragment accordingly.
   
 
 ### GL_LINE_SMOOTH
@@ -27,16 +24,31 @@ This is trick that most hardward vendors provide. Not something that we can impl
 
 This techniques applies to polygons only, and is considered to be quite expensive. 
 
+### GLAGG
 
-### Full screen anti-aliasing (FSAA)
+Nicolas has a [repository](https://github.com/rougier/gl-agg) in which he collects several demos and experiments to produce agg quality rendering of 2D geometry in OpenGL.
+
+The results look really good, and it shows that OpenGL can produce publication quality rendering for 2D plotting. However, I wonder how well this scales up to 3D, depth-buffering and transparency, and very large datasets.
+
+
+## Full screen anti-aliasing (FSAA)
 
 This is the name for a collection of techniques that perform the anti-aliasing as a post-processing step on the fragment data. It means that all geometry in the scene can be drawn without caring about aliasing, as the resulting image will be processed as a whole.
 
-I personally like the idea of performing the anti-aliasing in one well-defined step. Otherwise you have to take care of antialiasing for each kind of objects that you use. Lines may need GL_LINE_SMOOTH, for polygons you need MSAA, etc. 
-
-One concern with not-antialiasing lines is you would not be able to have non-integer line widths. Perhaps this is acceptable, perhaps not. Techniques that work well with content that is already antialiased would therefore make us more flexible.
-
 Except for SSAA, the techniques mentioned below work on the raw pixel data in the eventual resolution. In other words, the aliasing has already taken place. In effect, these methods try to reconstruct the underlying structure of the image and use it to create an antialiased image from the raw data. This means that such techniques are theoretically limited in what the can do. However, they can be pretty smart and produce results that can be as good as other antialiasing techniques. 
+
+The advantages are:
+  * In normal drawing, you don't have to care about antialiasing. You fix it in the end, using a single method, instead of a method for each kind of data.
+  * For large polygon counts, FSAA is often faster. This is the reason why it is used more and more in games.
+  * All fragments of an opaque object are really opaque. This makes handling transparency in a correct (and fast) way much easier.
+
+Of course, there are also disadvantages:
+  * The aliasing has already taken place; it is more like "reduce the effects of aliasing" instead of "anti aliasing". SSAA is an exception to this.
+  * This means that there are situations where errors are made or where the correct visualization can simply not be retrieved.
+  * It is pretty hard to come up with a method that performs well in many circumstances. The result will in general not be as good as e.g. MSAA.
+  * You would not be able to have non-integer line widths. Perhaps this is acceptable, perhaps not. 
+
+So you can regard it as being more flexible and faster, at the cost of quality. How much quality? We need to find that out. Techniques that work well with content that is already antialiased would help a lot, because then we could mix different aa techniques. The post-processing filter would then help remove the effects of the stuff that was not already anti aliassed.
 
 I list a couple techniques below, but there are much more. These are the most well-known ones. For a more complete overview see the SMAA paper.
 
@@ -99,3 +111,7 @@ Here too, [NFAA](http://www.gamedev.net/topic/580517-nfaa---a-post-process-anti-
 Thinking that the idea of the above two approaches makes a lot of sense, I set out on improving on them. A key problem in their methods is that the derivative kernels used in determining the gradient are not rotationally invariant *at all*. With some extra diffusion of the gradient field and a few other tweaks, I was able to get the result shown in the image below.
 
 ![DDAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_ddaa.png)
+
+You can see how the image is really crisp, there is no notion of stuff being overly smooth (because all smoothing takes places along the edge). This means that this technique is very friendly to content that is already antialiased, as the image below demonstrates.
+
+![DDAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_ddaa+.png)
