@@ -40,4 +40,9 @@ We also have EventEmitter objects. There is one EventEmitter class. Each visual 
     vis.mouse_down_event.emit(MouseDownEvent(x, y, button))
 
 The EventEmitter objects are not really events themselves, so they probably should be named differently.
+
+The EventEmitter objects should also be dynamically accessable. For now, the following will do (but a more friendly approach would perhaps be better):
+
+    getattr(visual, 'mouse_down_event').connect(mycallback)
+
     
