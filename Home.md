@@ -15,6 +15,7 @@ API specification
   * [Shader system](wiki/API_Shaders)
   * [Visuals layer](wiki/API_Visuals)
   * [Event system](wiki/API_Events)
+  * [Canvas](wiki/API_Canvas)
 
 Technical topics
 ----------------
