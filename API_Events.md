@@ -9,31 +9,38 @@ Overview
 
 The event system allows some basic callback management with features inspired by Qt's signal/slot mechanism and pyglet's event system:
   - When events occur such as user interaction, windowing system changes, or anything else that may be of global interest, an instance of the Event class is generated with information about the event.
-  - The application is notified that the event has taken place by calling `EventReceiver.call_event(type, ...)` on any appropriate objects. For example, a visual object that is clicked on might be informed by calling `visual.call_event('mouse', action='clicked', ...)`. The visual must be an instance of EventReceiver. Invoking `call_event` would cause an Event instance to be created. 
-  - Callbacks may be registered with the EventReceiver object to be invoked whenever events of a specific type are generated. Thus, `call_event` first checks to see whether any callbacks are registered that match the type of the event. For example: 
+  - The application is notified that the event has taken place by calling `some_event(...)` on any appropriate objects. For example, a visual object that is clicked on might be informed by calling `visual.mouse_down_event(...)`. This causes a MouseDownEvent instance to be created. 
+  - Callbacks may be registered with the EventEmitter object to be invoked whenever events of that specific type are generated. For example: 
 
         def mouse_event(ev):
             print ev.pos
-        visual.connect('mouse', mouse_event)
+        visual.mouse_down_event.connect(mouse_event)
 
-In this example, the mouse_event callback would be invoked whenever `visual` receives an event where `event.type='mouse'`.
   - Similarly to pyglet, callbacks may also be registered with a decorator:
     
-        @visual.connect('mouse')
+        @visual.mouse_down_event.connect
         def mouse_event(ev):
             print ev.pos
 
-  - The EventReceiver instance itself may opt to handle the event by defining an appropriately named method:
+  - The object itself may opt to handle the event by defining an appropriately named method:
 
-        class Visual(EventReceiver):
-             def mouse_event(self, ev):
+        class Visual:
+             def mouse_down_handler(self, ev):
+                 print ev.pos
+             # or perhaps:
+             def on_mouse_down(self, ev):
                  print ev.pos
 
-  - Callbacks may be disconnected individualy or in batches:
+  - Callbacks may be disconnected individually or in batches:
     
-        visual.disconnect('mouse', mouse_event)  # remove a single callback
-        visual.disconnect('mouse')  # remove all callbacks for this event type
-        visual.disconnect()  # remove all callbacks on this receiver
+        visual.mouse_down_event.disconnect(mouse_event)  # remove a single callback
+        visual.mouse_down_event.disconnect()  # remove all callbacks for this event type
+   
+  - Or, alternatively (we have to decide on this) all eventEmitters are in one events object.
+        
+        visual.events.mouse_down.disconnect(mouse_event)  # remove a single callback
+        visual.events.mouse_down.disconnect()  # remove all callbacks for this event type
+        visual.events.disconnect()  # remove all callbacks on this visual
 
   - Registered callbacks may modify the event or prevent it being delivered to any further callbacks.
   - Callbacks may be temporarily blocked/unblocked.
@@ -75,4 +82,3 @@ Examples
 
 Full specification
 ------------------
-
