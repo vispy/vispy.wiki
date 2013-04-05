@@ -57,7 +57,7 @@ I list a couple techniques below, but there are much more. These are the most we
 
 This technique is the simplest of them all; you simply render your scene at X times the screen resolution and then downsample it right before blitting it to the screen. The results can be really good, but performance-wise this is a very expensive technique.
 
-This is the only fsaa technique listed here that performs true *anti* aliasing. It should therefore realize the best results, and can be used as a golden standard.
+This is the only fsaa technique listed here that performs true *anti* aliasing. It should therefore realize the best results, and (when applied with sufficient upsampling) be used as a golden standard.
 I think something like this can be of use, for instance for creating high resolutions screenshots.
 
 In the image below, the left image is the ssaa result; the center is the aliased image; the right is the result if GL_LINE_SMOOTH would have been used.
