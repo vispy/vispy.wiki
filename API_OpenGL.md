@@ -47,7 +47,39 @@ This example displays a triangle with a gradient of colors between each corner.
     # ...
 
 
-### Example 2: ...
+### Example 2: Basic line-drawing.
+
+1. Create shader
+2. Create vertex buffer
+3. Assign buffer data to shader attributes
+4. Draw primitives
+
+        import pyvis.opengl as opengl
+
+        def init_gl():
+            program = opengl.ShaderProgram(
+                opengl.VertexShader(vertex_code1),
+                opengl.VertexShader(vertex_code2),
+                opengl.FragmentShader(fragment_code),
+                )  
+
+            vertex_data = np.zeros(dtype=[
+                ('pos', float, 3),
+                ('color', float, 4),
+                ]) 
+
+            ## fill vertex_data here  
+
+            vbo = Buffer(vertex_data)
+
+        def paint_gl():
+            with program:
+                ## program takes care of locating/setting attributes, while
+                ## vbo takes care of finding correct offset, stride, and data type
+                program['in_position'] = vbo['pos']
+                program['in_color'] = vbo['color']
+                glDrawArrays(GL_LINE_STRIP, 0, len(vbo))
+
 
 
 
@@ -57,4 +89,3 @@ Full specification
 ### `VertexBuffer` class
 
 ...
-
