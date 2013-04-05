@@ -9,7 +9,17 @@ Overview
 
 The event system allows some basic callback management with features inspired by Qt's signal/slot mechanism and pyglet's event system:
   - When events occur such as user interaction, windowing system changes, or anything else that may be of global interest, an instance of the Event class is generated with information about the event.
-  - The application is notified that the event has taken place by calling `some_event(...)` on any appropriate objects. For example, a visual object that is clicked on might be informed by calling `visual.mouse_down_event(...)`. This causes a MouseDownEvent instance to be created. 
+  - There is a subclass for each kind of event. Among other things, this ensures that an event is always complete:
+
+        >> ev1 = MouseDownEvent(x, y, button)
+        >> ev2 = KeyDownEvent(key)
+        >> ev3 = MouseUpEvent(key)
+        Traceback (most recent call last):
+        File "<console>", line 1, in <module>
+        ValueError: invalid event arguments
+
+  - Each visual has several EventEmitter attributes, for instance "mouse_down_event" and "key_down_event". Each of these EventEmitter objects has an Event class associated with it. These objects take the role of connecting/unconnecting handlers and also for emitting the events. 
+  - The application is notified that the event has taken place by calling an event emitter on any appropriate objects. For example, a visual object that is clicked on might be informed by calling `visual.mouse_down_event(x, y, button)`. This causes a MouseDownEvent instance to be created. 
   - Callbacks may be registered with the EventEmitter object to be invoked whenever events of that specific type are generated. For example: 
 
         def mouse_event(ev):
@@ -36,23 +46,45 @@ The event system allows some basic callback management with features inspired by
         visual.mouse_down_event.disconnect(mouse_event)  # remove a single callback
         visual.mouse_down_event.disconnect()  # remove all callbacks for this event type
    
-  - Or, alternatively (we have to decide on this) all eventEmitters are in one events object.
+  - Or, alternatively (we have to decide on this) all eventEmitters are in one `events` object.
         
         visual.events.mouse_down.disconnect(mouse_event)  # remove a single callback
         visual.events.mouse_down.disconnect()  # remove all callbacks for this event type
         visual.events.disconnect()  # remove all callbacks on this visual
 
-  - Registered callbacks may modify the event or prevent it being delivered to any further callbacks.
+  - Registered callbacks may modify the event and mark it as being handled.
   - Callbacks may be temporarily blocked/unblocked.
 
 Thus far, the system described is sufficient to handle basic window-system events, user input, and other custom events (for example, visuals may wish to be notified when global settings like stylesheets are changed, or if the position of a parent visual has changed).
 
-The rest of the event system specification will detail how events propagate from the window system into a scenegraph. This has some non-trivial problems to be solved:
+## Some choices we have to make
 
-  - The input event types need to be defined. What does a mouse Event look like? A touch Event? 
-  - How do we know which objects should react to mouse/stylus/touch input? We can use OpenGL's picking mechanism, but it is often the case that the 'pickable' area for an object is not the same as its visual area. 
-  - How can this be implemented efficiently? Should we require visuals to declare a bounding rectangle to facilitate fast collision detection? 
-  - If multiple visuals are stacked over one another, then there must be a protocol for determining which visual(s) will receive mouse/stylus/touch events. For example, visuals must be able to exclude one another from receiving future events. This makes it possible to have visuals respond to mouse hover events (eg, by changing their color) and then be guaranteed to receive click/drag events as long as they are still hilighted. 
+`visual.events.mouse_down` vs `visual.mouse_down_event`. 
+
+Event generation
+----------------
+
+Some events only make sense at the widget level (such as resize events). For mouse events, however, the event should be emitted at the object that the cursor is over. 
+
+To detect what object is under the mouse, we need a picking mechanism. OpenGL has a built in picking system, but it has some limitations (I can't remember what exactly). You can also have a pre-render pass, in which all objects draw themselves in a specific color. During mouse interaction, you can then query the pixel color and look up the corresponding object. Other approaches may be possible (especially in 2D).
+
+When you know the object that the mouse is over, you can emit the event from that object. The event will then propagate (see below) and have the effects that it should have.
+
+There are some details to take into account. Firstly, an object should detect a mouse release for every time that it received a mouse press, even if the mouse is not over the object anymore. You could even say that an object receives a mouse release *only* if it received a mouse press first (not sure about this though).
+
+Secondly, it is important to distinguish dragging from clicking. Therefore, a click consists of a mouse down followed by a mouse up event, with little motion in between. Pyvis could define a MouseClick event for convenience. Similarly, mouse dragging can be defined as a mouse press followed by a predefined minimum motion. 
+
+Event propagation
+-----------------
+Following the Qt way of thinking, we can distinguish two kind of events: 1) real events, that need to be handled; 2) signals, which is just a way of notifying different listeners that are interested in something that occurred. Qt uses two separate mechanisms for this, we want to have just one, but the above patterns are still relevant, and making them work in one system requires careful design.
+
+The current idea is that an event is passed to all registered handlers. After that, the event is propagated to the parent object, etc. In other words, all handlers are always called. This behavior corresponds with the signal-mechanism. Further, a handler can say that it has "handled" the event (i.e. taken appropriate action on it) by calling event.accept(). Other handlers that want to take action on the event (which is different from being just interested in it as a signal) should check whether the event is already handled before taking action.
+
+Example use cases
+-----------------
+
+Let's say I have a viewport which implements zooming by dragging with the right mouse button. In the scene is an image which has a context menu. If I drag on the image, the event is not handled, and is propagated to the viewport, where zooming is applied. If I click without dragging and then release the mouse, a ClickEvent is generated, which the image responds to by showing a menu. The viewport may also implement a context menu, but it will not be shown in this case, since the image accepted (i.e. consumed) the event.
+
 
 Interface
 ---------
@@ -62,21 +94,20 @@ Examples
 --------
 
     ## Three different ways to respond to mouse events. 
-    class Visual(EventReceiver):
-        def mouse_event(self, event):
+    class Visual(BaseVisual):
+        def mouse_down_handler(self, event):
             print "Received a mouse event (%s) at position: (%s)" % (event.action, event.pos)
 
     vis = Visual()
     
     def callback1(event):
         print "mouse event occurred"
-    vis.connect('mouse', callback1)
+    vis.mouse_down_event.connect(callback1)
 
-    @vis.connect('mouse')
+    @vis.mouse_down_event.connect
     def callback2(event):
         print "mouse event occurred"
-        ## by calling event.accept(), no other callbacks
-        ## will receive this event.
+        ## by calling event.accept(), we mark the event as handled.
         if event.button == 0:
             event.accept()
 
