@@ -160,6 +160,20 @@ Example use cases
         def my_resize_handler(event):
             print "Canvas was resized"
 
+- The EventEmitter class can be reimplemented to provide a modified event stream (such as smoothing mouse input events)
+
+        class SmoothEventEmitter(EventEmitter)
+            def input_event(self, event):
+                # A raw motion event has occurred; move the 'target' position 
+                # and re-start the timer if needed
+
+            def on_timer(self):
+                # emit new event with modified position
+
+        canvas = Canvas()
+        canvas.smooth_mouse_move_event = SmoothEventEmitter()
+        canvas.mouse_move_event.connect(canvas.smooth_mouse_move_event.input_event)
+
 - Zoomable ViewBox: A ScenegraphCanvas (see above) is used with a ViewBox visual contained inside the scenegraph. The job of the ViewBox is to provide a coordinate transformation for its child visuals and allow the user to modify that transformation by mouse interaction (panning / zooming). Dragging with the left mouse button pans the view, while dragging the right button scales the view (the exact button bindings are just an example; this must be made user-configurable). 
 
   In this example, mouse events pass from the backend to the Canvas, then from the Canvas to the SceneGraph. The Scenegraph then makes some decision about which object(s) in the scene should be notified of the mouse events and in what order (traditionally, the visual under the mouse pointer at the time of button-press receives all mouse events until the button is released again). 
