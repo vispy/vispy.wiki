@@ -24,14 +24,35 @@ The event system allows some basic callback management with features inspired by
         def mouse_event(ev):
             print ev.pos
 
-  - The object itself may opt to handle the event by defining an appropriately named method:
+  - Objects that contain EventEmitters are encouraged to register their own event handler methods. This provides a third mechanism for customizing event handling behavior--by reimplementing class methods. 
 
         class Visual:
+             def __init__(self):
+                 # construct the emitter and simultaneously connect it to 
+                 # a default handler method
+                 self.mouse_down = EventEmitter(self.mouse_down_handler)
+
              def mouse_down_handler(self, ev):
                  print ev.pos
              # or perhaps:
              def on_mouse_down(self, ev):
                  print ev.pos
+
+  - To allow the possibility of manually assigning a new event handler method without creating a subclass, EventEmitters can also be given 'symbolic' connections--rather than connect directly to a callable object, we specify a tuple (object, method_name) which will be retrieved every time the emitter is invoked. For Example:
+
+        class Visual:
+             def __init__(self):
+                 # construct the emitter and simultaneously connect it _symbolically_ 
+                 # to a default handler method
+                 self.mouse_down = EventEmitter((self, 'mouse_down_handler'))
+
+             def mouse_down_handler(self, ev):
+                 print ev.pos
+        
+        vis = Visual()
+        def new_handler(v, event):
+            print "new:", event.pos
+        vis.mouse_down_handler = new_handler
 
   - Callbacks may be disconnected individually or in batches:
     
@@ -45,7 +66,15 @@ The event system allows some basic callback management with features inspired by
         visual.events.disconnect()  # remove all callbacks on this visual
 
   - Registered callbacks may modify the event and mark it as being handled.
-  - Callbacks may be temporarily blocked/unblocked.
+  - Callbacks may be temporarily blocked/unblocked:
+
+        # move a visual but make sure nobody receives notification that this has happened
+        with visual.events.moved.blocker():
+            visual.set_pos(x, y)
+        # later, we can send a different move event manually:
+        visual.events.moved(...)
+
+    This is useful in a couple of situations: 1) An event would normally be emitted multiple times but only needs to be handled the last time. 2) A loop of connected events needs to be temporarily broken to prevent infinite looping.
 
 Thus far, the system described is sufficient to handle basic window-system events, user input, and other custom events (for example, visuals may wish to be notified when global settings like stylesheets are changed, or if the position of a parent visual has changed).
 
