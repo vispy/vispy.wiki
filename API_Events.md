@@ -59,7 +59,7 @@ The event system allows some basic callback management with features inspired by
         visual.mouse_down_event.disconnect(mouse_event)  # remove a single callback
         visual.mouse_down_event.disconnect()  # remove all callbacks for this event type
    
-  - Or, alternatively (we have to decide on this) all eventEmitters are in one `events` object.
+  - Or, alternatively (we have to decide on this) all eventEmitters are in one `events` object (provided by EventHandler).
         
         visual.events.mouse_down.disconnect(mouse_event)  # remove a single callback
         visual.events.mouse_down.disconnect()  # remove all callbacks for this event type
@@ -81,6 +81,14 @@ Thus far, the system described is sufficient to handle basic window-system event
 ## Some choices we have to make
 
 `visual.events.mouse_down` vs `visual.mouse_down_event`. 
+
+Pros for grouping events:
+- Particularly useful for objects that have a large number (10-20) of event emitters.
+- Makes code more readable because emitter objects can be easily distinguished from other methods. (alternatively, a usage like `visual.mouse_down.emit()` or `visual.mouse_down_event()` provides the same benefit)
+- All emitters for an object can be handled together (blocking all emitters, removing all callbacks, etc). This is particularly helpful for cleaning up references when you want objects to be garbage-collected.
+Cons:
+- May add unneeded complexity
+- Adds an extra level of attribute lookup, which may slow down event processing.
 
 Event generation
 ----------------
