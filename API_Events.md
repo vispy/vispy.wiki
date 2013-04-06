@@ -118,6 +118,50 @@ The event object allows storing useful information, such as who handled the even
 Example use cases
 -----------------
 
+- Basic Canvas event handling. We have 1) a Canvas backend which generates window-systm and input events, such as resize notifications, 2) a Canvas instance that receives these notifications, and 3) other objects that which to receive and respond to these notifications as well.
+
+        class Canvas(object):
+            def __init__(self):
+                self.resize_event = EventEmitter()
+
+                # use symbolic connections so the handler methods can be 
+                # easily re-assigned:
+                self.resize_event.connect((self, 'on_resize')) 
+                self.paint_event.connect((self, 'on_paint')) 
+
+            def on_resize(self, event):
+                """This method is called when the Canvas is resized. The *event*
+                argument will have a 'size' attribute indicating the new size."""
+
+            def on_paint(self, event):
+                """This method is called when all or part of the Canvas needs to be 
+                repainted. The *event* argument will have a 'region' attribute 
+                indicating the sub-region of the canvas needing a repaint."""
+
+        class ScenegraphCanvas(object):
+            """Class encapsulating a Canvas which automatically renders the contents of
+            a scenegraph."""
+            def __init__(self):
+                Canvas.__init__(self)
+                self.scenegraph = Scenegraph()
+
+                # directly connect the resize event to the corresponding event on the 
+                # scenegraph
+                self.resize_event.connect(self.scenegraph.resize_event)
+
+            def on_paint(self):
+                glClear(GL_COLOR_BUFFER, ...)
+                self.scenegraph.render()
+
+
+        canvas = ScenegraphCanvas()
+
+        @canvas.resize_event.connect
+        def my_resize_handler(event):
+            print "Canvas was resized"
+
+
+
 Let's say I have a viewport which implements zooming by dragging with the right mouse button. In the scene is an image which has a context menu. If I drag on the image, the event is not handled, and is propagated to the viewport, where zooming is applied. If I click without dragging and then release the mouse, a ClickEvent is generated, which the image responds to by showing a menu. The viewport may also implement a context menu, but it will not be shown in this case, since the image accepted (i.e. consumed) the event.
 
 
