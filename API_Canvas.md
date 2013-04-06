@@ -38,14 +38,15 @@ Examples
 
     from pyvis.opengl.canvas import Canvas
     canvas = Canvas()  ## can optionally specify the backend name here
+    canvas.resize(500, 500)
     canvas.show() 
 
-    @canvas.connect('paint')
+    @canvas.events.paint.connect
     def paint(event):
         glClear(GL_COLOR_BUFFER_BIT)
         . . .
 
-    @canvas.connect('mouse')
+    @canvas.events.mouse.connect
     def mouse_event(event):
         if event.action == 'clicked':
             print "clicked at:", event.pos
