@@ -26,4 +26,22 @@ Custom shaders
 It would be great if any built-in visualization could be customized by adding some shader code at some location. For example, consider an hypothetical ImageVisual which displays an image as a textured rectangle. It could be customized by adding some code that computes a fractal in the fragment shader.
 
 
+Custom aspect ratio
+-------------------
+
+It should be feasible to deal with aspect ratios when:
+
+  * zooming in,
+  * resizing the window.
+
+When zooming in with right-click + mouse move (for example), the figure can be resized both horizontally and vertically in an independent manner, depending on the x/y mouse displacements. But sometimes, this behavior is unintended (example: with an photo) so it should be possible to have horizontal and vertical scaling constrained to a given aspect ratio. This behavior could be built in in the library, or a mechanism could be implemented that lets the user customize this.
+
+Relatedly, when resizing the window, two things can happen: the figure is simply stretched to the new size, or the aspect ratio is constrained. In the latter case, the figure could be aligned on the center, left, or right, or this behavior could be customized by the user. For example, imagine that I want to create a photo viewer on top of pyvis. When a photo is displayed and the window is resized, the aspect ratio should be fixed and:
+
+  * the photo can be scaled to fit entirely in the window,
+  * or it can be scaled so that there is no hole on the screen (some parts of the photo may be lost),
+  * or an other behavior could happen.
+
+Also, other visuals in the scene (e.g. text) could have a different behavior. Ideally, pyvis should offer a convenient way of dealing with this, either at the figure level, or at the visual level.
+
 
