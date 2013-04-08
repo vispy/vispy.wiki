@@ -7,7 +7,8 @@ Meta
   * [Design principles](wiki/DesignPrinciples)
   * [Use cases](wiki/UseCases)
   * [Interesting links](wiki/Links)
-
+  * [Usage Examples](wiki/UsageExamples)
+  
 API specification
 -----------------
 
@@ -25,3 +26,5 @@ Technical topics
   * [Notes about the window manager](wiki/GLWindow)
   * [Integration with IPython](wiki/IPythonintegration)
   * [Notes about shading code templating](wiki/ShaderTemplating)
+  * [Notes about browser integration](wiki/BrowserIntegration)
+
