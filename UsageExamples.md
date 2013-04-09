@@ -87,3 +87,15 @@ Some events triggered by an user action may take some time to complete due to in
 
 Alternatively, we could have a mechanism letting the user implement that by himself instead of integrating it natively in pyvis.
 
+[LC] Publishable figure layout
+------------------------------
+
+It should be possible to use the library to design and layout publishable figures using a physical coordinate system (in/cm/pt/em). This has a few implications:
+
+  * High-level visuals may need to be aware of their display DPI
+  * Any size that can be specified numerically should optionally accept values of different units. For example: `plot(x, y, line_width=1.5*pt)`
+  * Must be able to nest scalable viewports (for example, the inner viewport displays plot data while the outer viewport displays the entire figure).
+  * Scale-invariant visual elements such as text, line widths, and scatter plot symbols should only adjust to match the inner-most viewport. For example, if the inner viewport contains a text label, then the font size should (optionally) remain the same as the viewport is rescaled. However, if the outer viewport is rescaled, then the text should also scale accordingly.
+
+
+ 
