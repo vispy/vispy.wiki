@@ -4,30 +4,30 @@ Usage examples
 We put here several examples that pyvis should support. We should keep these examples in mind while designing the API.
 
 
-Panning with momentum
----------------------
+[CR] Panning with momentum
+--------------------------
 
 The API should make it easy to implement the following scenario. When panning, the camera is translated and should continue its course with a deceleration when the mouse or finger is released. This is similar to how scrolling works on touchscreen devices (smartphones, tablets).
 
 This requires the event system to support several frame updates after the end of a user action.
 
 
-Dynamic sampling
-----------------
+[CR] Dynamic sampling
+---------------------
 
 When displaying a very long, high-resolution time-dependent signal, it should be possible to implement a dynamic undersampling method where only a subset of the samples are displayed if the view is zoomed out. When zooming in, the data is dynamically updated with more samples in the viewport, while excluding those samples that are outside the range of the view. This particular scenario does not need to be implemented directly in pyvis, but the architecture should make it easy to do (e.g. offer some custom hook in some Plot object which allows to update the data as soon as the view is changed).
 
 This scenario can be used to deal with low-memory graphics cards. Also, it would make possible the following application: visualizing large HDF5 datasets which don't fit in memory and need to be adaptively and dynamically fetched from the hard-drive while navigating.
 
 
-Custom shaders
---------------
+[CR] Custom shaders
+-------------------
 
 It would be great if any built-in visualization could be customized by adding some shader code at some location. For example, consider an hypothetical ImageVisual which displays an image as a textured rectangle. It could be customized by adding some code that computes a fractal in the fragment shader.
 
 
-Custom aspect ratio
--------------------
+[CR] Custom aspect ratio
+------------------------
 
 It should be feasible to deal with aspect ratios when:
 
@@ -45,8 +45,8 @@ Relatedly, when resizing the window, two things can happen: the figure is simply
 Also, other visuals in the scene (e.g. text) could have a different behavior. Ideally, pyvis should offer a convenient way of dealing with this, either at the figure level, or at the visual level.
 
 
-Auto-scaling viewports with scale-invariant content
----------------------------------------------------
+[LC] Auto-scaling viewports with scale-invariant content
+--------------------------------------------------------
 
 We will have a viewport that the user can pan/zoom. This viewport should also be capable of automatically scaling to fit all or some of its contents within the visible range. To make this feasible, all visuals must have a mechanism for reporting the range over which they will draw as well as informing their viewport when that range has changed.
 
@@ -61,8 +61,8 @@ Viewports should support a variety of modes for determining the auto-scaled rang
 Some visuals will be drawn scale-invariant. For example: text, arrows, and scatter plot symbols should all (optionally) retain the same scale regardless of the viewport transformation. Viewports that auto-scale should also take this into account (this can be surprisingly tricky).
 
 
-Visuals with shared data
-------------------------
+[LC] Visuals with shared data
+-----------------------------
 
 There should be several high-level, 2D plotting visuals which will often need to be combined and should share a common code base as well as storage for handling data. Examples: line plot, scatter plot, error bars, bar chart, candlestick, etc. Line plots are often combined with scatter plots and/or error bars. Likewise, bar charts and scatter plots can be used alone or combined with error bars. Each of these visuals might have several data-handling features in common:
 
@@ -76,3 +76,14 @@ There should be several high-level, 2D plotting visuals which will often need to
   * conversion of color formats
 
 When designing these visuals, we want to make sure that 1) memory is conserved (shared between visuals) and 2) code for data handling is properly generalized and not copied between visuals.
+
+Data could be shared not only in system memory, but also on GPU memory, i.e. the same vertex buffer objects or textures could be shared between different visuals. Example: graph rendering, with a single VBO containing the node positions, and an index for the graph edges. Changing the node positions means changing a single buffer in memory.
+
+
+[CR] Asynchronous events
+------------------------
+
+Some events triggered by an user action may take some time to complete due to intensive CPU computations or hard drive access. So it should be possible to execute some event callbacks in a background thread, and have a mechanism to handle event completion. We should not rely on backend mechanisms like Qt signals and slots, at least not directly (we need a backend-independent way of doing this).
+
+Alternatively, we could have a mechanism letting the user implement that by himself instead of integrating it natively in pyvis.
+
