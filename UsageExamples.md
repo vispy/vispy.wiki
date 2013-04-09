@@ -15,7 +15,7 @@ This requires the event system to support several frame updates after the end of
 Dynamic sampling
 ----------------
 
-When displaying a very long, high-resolution time-dependent signal, it should be possible to implement a dynamic undersampling method where only a subset of the samples are displayed if the view is zoomed out. When zooming in, the data is dynamically updated with more samples in the viewport. This particular scenario does not need to be implemented directly in pyvis, but the architecture should make it easy to do (e.g. offer some custom hook in some Plot object which allows to update the data as soon as the view is changed).
+When displaying a very long, high-resolution time-dependent signal, it should be possible to implement a dynamic undersampling method where only a subset of the samples are displayed if the view is zoomed out. When zooming in, the data is dynamically updated with more samples in the viewport, while excluding those samples that are outside the range of the view. This particular scenario does not need to be implemented directly in pyvis, but the architecture should make it easy to do (e.g. offer some custom hook in some Plot object which allows to update the data as soon as the view is changed).
 
 This scenario can be used to deal with low-memory graphics cards. Also, it would make possible the following application: visualizing large HDF5 datasets which don't fit in memory and need to be adaptively and dynamically fetched from the hard-drive while navigating.
 
@@ -43,5 +43,21 @@ Relatedly, when resizing the window, two things can happen: the figure is simply
   * or an other behavior could happen.
 
 Also, other visuals in the scene (e.g. text) could have a different behavior. Ideally, pyvis should offer a convenient way of dealing with this, either at the figure level, or at the visual level.
+
+
+Auto-scaling viewports with scale-invariant content
+---------------------------------------------------
+
+We will have a viewport that the user can pan/zoom. This viewport should also be capable of automatically scaling to fit all or some of its contents within the visible range. To make this feasible, all visuals must have a mechanism for reporting the range over which they will draw as well as informing their viewport when that range has changed.
+
+Viewports should support a variety of modes for determining the auto-scaled range:
+
+  * Scale once to make some or all visuals visible
+  * Monitor the scene for changes and update automatic scaling whenever necessary 
+  * Automatically pan to center the visuals without changing the scale
+  * For extended plots, auto-scale the y-axis to fit only the portion of data that is visible along the x-axis
+  * Exclude outliers when determining range
+
+Some visuals will be drawn scale-invariant. For example: text, arrows, and scatter plot symbols should all (optionally) retain the same scale regardless of the viewport transformation. Viewports that auto-scale should also take this into account (this can be surprisingly tricky).
 
 
