@@ -38,7 +38,7 @@ In this approach, the server is responsible for all the rendering. The HTML clie
       * most generic
   * Cons:
       * requires a server-side OpenGL backend 
-      * latency/slow?
+      * latency/slow? (requires sufficient bandwidth for the video stream)
       
       
 ### Python/WebGL approach
