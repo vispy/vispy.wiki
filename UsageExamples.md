@@ -61,3 +61,18 @@ Viewports should support a variety of modes for determining the auto-scaled rang
 Some visuals will be drawn scale-invariant. For example: text, arrows, and scatter plot symbols should all (optionally) retain the same scale regardless of the viewport transformation. Viewports that auto-scale should also take this into account (this can be surprisingly tricky).
 
 
+Visuals with shared data
+------------------------
+
+There should be several high-level, 2D plotting visuals which will often need to be combined and should share a common code base as well as storage for handling data. Examples: line plot, scatter plot, error bars, bar chart, candlestick, etc. Line plots are often combined with scatter plots and/or error bars. Likewise, bar charts and scatter plots can be used alone or combined with error bars. Each of these visuals might have several data-handling features in common:
+
+  * data should be efficiently appendable
+  * provides common transformations (log, fft, etc.)
+  * handling of nan/inf values
+  * caching data statistics (min/max/percentiles)
+  * caching downsampled data
+  * automatic interleaving with color, line width, etc.
+  * conversion and caching between indexed and non-indexed formats
+  * conversion of color formats
+
+When designing these visuals, we want to make sure that 1) memory is conserved (shared between visuals) and 2) code for data handling is properly generalized and not copied between visuals.
