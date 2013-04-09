@@ -98,4 +98,20 @@ It should be possible to use the library to design and layout publishable figure
   * Scale-invariant visual elements such as text, line widths, and scatter plot symbols should only adjust to match the inner-most viewport. For example, if the inner viewport contains a text label, then the font size should (optionally) remain the same as the viewport is rescaled. However, if the outer viewport is rescaled, then the text should also scale accordingly.
 
 
+[LC] Arbitrary coordinate system transformation
+-----------------------------------------------
+
+There should exist a mechanism which allows any visual to be projected onto an arbitrary, non-rectilinear coordinate system. Since this is a relatively rare use-case, the mechanism should not interfere with the simplicity or performance of the common, rectilinear case. The coordinate projection itself should be defined in a specialized Visual such that its children specify their data in the untransformed coordinate system and the projection Visual orchestrates the conversion to rectilinear coordinates. An example scenegraph tree might look like:  scene -> polar projector -> plot line. In this case, the plot line specifies its data in polar coordinates and the projector converts the line to rectilinear coordinates (possibly involving data resampling?). 
+
+
+[LC] Scenegraph items that modify scene processing
+--------------------------------------------------
+
+It should be possible to place objects in the scenegraph hierarchy that change the way child visuals are processed. For example:
+
+  * Children are rendered to an off-screen buffer and displayed instead as a textured quad (this is important for caching expensive render operations) 
+  * Children are not drawn, but instead replaced with an alternate hierarchy of visuals (this is a possible way to implement coordinate projection)
+  * Children are drawn as bounding rectangles rather than their original contents
+
+
  
