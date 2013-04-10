@@ -46,6 +46,8 @@ Relatedly, when resizing the window, two things can happen: the figure is simply
 
 Also, other visuals in the scene (e.g. text) could have a different behavior. Ideally, pyvis should offer a convenient way of dealing with this, either at the figure level, or at the visual level.
 
+[AK] Robert and I have given this a lot of thought and are quite happy with how visvis currently handles this: each Axes object (i.e. subplot) has a ``daspect`` property that gives the relation between the dimensions. It can be set by the user. Zooming and resizing updates this value, unless the ``daspectauto`` property is False.
+
 
 [LC] Auto-scaling viewports with scale-invariant content
 --------------------------------------------------------
