@@ -118,4 +118,11 @@ It should be possible to place objects in the scenegraph hierarchy that change t
   * Children are drawn as bounding rectangles rather than their original contents
 
 
+[AK] Widgets
+------------
+
+I do not mean that we should create a GUI toolkit, but making a few simple widgets (like pushbuttons), and a few specialized widgets (e.g. a colormap editor, or contrast-scale editor) would be very valuable. Also allow user to create custom widgets relatively easy.
+
+In visvis, there's a strong separation between visuals that live in screen coordinates (i.e. widgets) and ones that live in "world coordinates". For pyvis, we would have to make sure that this all comes together in a nice way with e.g. the above two use cases.
+
  
