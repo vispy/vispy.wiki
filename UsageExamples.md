@@ -129,4 +129,15 @@ I do not mean that we should create a GUI toolkit, but making a few simple widge
 
 In visvis, there's a strong separation between visuals that live in screen coordinates (i.e. widgets) and ones that live in "world coordinates". For pyvis, we would have to make sure that this all comes together in a nice way with e.g. the above two use cases.
 
- 
+
+[LC] Reusing and serializing visuals
+------------------------------------
+
+It should be possible to copy / reuse / serialize visuals to provide a variety of features:
+
+  * The same data can be viewed in multiple viewports (for example, 3D modeling software typically gives multiple views of the same scene). A scenegraph might have multiple viewports, all of which have the same children but display them with different transformations. This potentially does strange things to the structure of the scenegraph (items may have multiple parents). 
+  * Alternately, visuals may be copied (thin copies; they could still re-use the underlying data and buffers) rather than re-used. This avoids the multiple-parent issue.
+  * Should be possible to copy visuals from one scene to another (for example, I am browsing through data and want to 'copy' a plot trace and 'paste' it into another view)
+  * Should be possible to serialize visuals so that a particular scene can be saved to / restored from file or transmitted over IPC or network connections. This might also be used to serve WebGL and other kinds of web-based clients, or provide a basis for exporting to vector graphics formats.
+
+
