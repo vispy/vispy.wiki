@@ -19,6 +19,8 @@ When displaying a very long, high-resolution time-dependent signal, it should be
 
 This scenario can be used to deal with low-memory graphics cards. Also, it would make possible the following application: visualizing large HDF5 datasets which don't fit in memory and need to be adaptively and dynamically fetched from the hard-drive while navigating.
 
+[AK] I think this is called "out of core visualization". I am interested in a similar case, rendering of very large volumetric datasets, an example paper is [here](http://maverick.inria.fr/Publications/2009/CNLE09/).
+
 
 [CR] Custom shaders
 -------------------
