@@ -21,6 +21,8 @@ This scenario can be used to deal with low-memory graphics cards. Also, it would
 
 [AK] I think this is called "out of core visualization". I am interested in a similar case, rendering of very large volumetric datasets, an example paper is [here](http://maverick.inria.fr/Publications/2009/CNLE09/).
 
+[CR] Thanks for the pointer, I did not know this term actually. There's a [working prototype example here](https://github.com/rossant/spiky/blob/master/experimental/ephyview.py), the code is quite ugly as I need to bypass some limitations in Galry, but it works. The goal is to have this code much cleaner with pyvis! In this example, a HDF5 file containing a Nchannels x Nsamples array is displayed smoothly with a time window no larger than 5 seconds. One can pan and zoom freely, and the data is dynamically fetched from the hard drive. When zooming out, the data is undersampled, when zooming in, it's normally sampled so that the total number of vertices at any time is bounded. HDD accesses occur in an external thread so that the UI is not blocked.
+
 
 [CR] Custom shaders
 -------------------
@@ -81,7 +83,7 @@ There should be several high-level, 2D plotting visuals which will often need to
 
 When designing these visuals, we want to make sure that 1) memory is conserved (shared between visuals) and 2) code for data handling is properly generalized and not copied between visuals.
 
-Data could be shared not only in system memory, but also on GPU memory, i.e. the same vertex buffer objects or textures could be shared between different visuals. Example: graph rendering, with a single VBO containing the node positions, and an index for the graph edges. Changing the node positions means changing a single buffer in memory.
+[CR] Data could be shared not only in system memory, but also on GPU memory, i.e. the same vertex buffer objects or textures could be shared between different visuals. Example: graph rendering, with a single VBO containing the node positions, and an index for the graph edges. Changing the node positions means changing a single buffer in memory.
 
 
 [CR] Asynchronous events
@@ -105,7 +107,9 @@ It should be possible to use the library to design and layout publishable figure
 [LC] Arbitrary coordinate system transformation
 -----------------------------------------------
 
-There should exist a mechanism which allows any visual to be projected onto an arbitrary, non-rectilinear coordinate system. Since this is a relatively rare use-case, the mechanism should not interfere with the simplicity or performance of the common, rectilinear case. The coordinate projection itself should be defined in a specialized Visual such that its children specify their data in the untransformed coordinate system and the projection Visual orchestrates the conversion to rectilinear coordinates. An example scenegraph tree might look like:  scene -> polar projector -> plot line. In this case, the plot line specifies its data in polar coordinates and the projector converts the line to rectilinear coordinates (possibly involving data resampling?). 
+There should exist a mechanism which allows any visual to be projected onto an arbitrary, non-rectilinear coordinate system. Since this is a relatively rare use-case, the mechanism should not interfere with the simplicity or performance of the common, rectilinear case. The coordinate projection itself should be defined in a specialized Visual such that its children specify their data in the untransformed coordinate system and the projection Visual orchestrates the conversion to rectilinear coordinates. An example scenegraph tree might look like:  scene -> polar projector -> plot line. In this case, the plot line specifies its data in polar coordinates and the projector converts the line to rectilinear coordinates (possibly involving data resampling?).
+
+[CR] Would this system handle 3D too?
 
 
 [LC] Scenegraph items that modify scene processing
