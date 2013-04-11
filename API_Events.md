@@ -115,7 +115,9 @@ Or 2) the emitter uses all of the arguments passed to it to construct an Event:
     
     visual.events.resize(name='resize', size=(w,h), ...)
     
-EventEmitters also have a special attribute 'defaults', which is a simple dictionary with string keys. Every time an event is emitted, the emitter modifies the event's attributes to contain the items specified in emitter.defaults. For example, most EventEmitters have at least two entries in their defaults: {'event_name': name, 'source': source}. When these emitters are invoked, the event they send will have 'event_name' and 'source' attributes set:
+To generate events, emitters use the class specified in their 'event_class' attribute. By default, this is set to the base Event class. 
+
+EventEmitters also have a special attribute 'defaults', which is a simple dictionary with string keys. Every time an event is emitted, the emitter modifies the event's attributes to contain the items specified in emitter.defaults. For example, most EventEmitters have at least two entries in their defaults: 'name' and 'source'. When these emitters are invoked, the event they send will have 'name' and 'source' attributes set:
     
     @visual.events.mouse_press
     def press(event):
