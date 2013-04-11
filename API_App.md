@@ -2,6 +2,7 @@ I see an application as a collection of:
   * Canvas class
   * Timer class 
   * functions to start/stop event loop, process events, call_later, ...
+  * The above function can be collected in an App class.
 
 If you create a Canvas, you also need the event loop to keep it running. Also, users are unlikely to use the event loop without a Canvas. Therefore it makes sense to put them thogether. The Timer class might also belong here, but perhaps also in event.py.
 
@@ -15,7 +16,7 @@ Example use case:
      app.run()
 
 
-app.py:
+``pyvis.app`` is a module/package that would look something like this:
 
     class App:
         @property
@@ -38,9 +39,15 @@ app.py:
      class Canvas:
          def __init__(self, *args, **kwargs):
              ...
-             use()  # Ensure that a backend is selected
+             app = kwargs.pop('app', defaultapp)
+             app.use()  # Ensure that a backend is selected
              self._backend_canvas = app.backend_module.CanvasBancked(*args, **kwargs)
-
-
     
-Arg!
+    def use(backend_name):
+        return defaultapp.use(backend_name)
+    
+     def run():
+        return defaultapp.run()
+    
+    defaultapp = App()
+
