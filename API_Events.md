@@ -8,60 +8,82 @@ Overview
 --------
 
 The event system allows some basic callback management with features inspired by Qt's signal/slot mechanism and pyglet's event system:
-  - When events occur such as user interaction, windowing system changes, or anything else that may be of global interest, an instance of the Event class is generated with information about the event.
-  - There is a subclass for each kind of event (e.g. mouse, key, resize). Among other things, this ensures that an event is always complete.
-  - Each visual has several EventEmitter attributes, for instance "mouse_down" and "key_down". Each of these EventEmitter objects has an Event class associated with it. These objects take the role of connecting/unconnecting handlers and also for emitting the events. 
-  - The mouse_down, mouse_up and mouse_motion emitters all emit MouseEvent instances.
-  - The application is notified that the event has taken place by calling an event emitter on any appropriate objects. For example, a visual object that is clicked on might be informed by calling `visual.events.mouse_down(x, y, button)`. This causes a MouseEvent instance to be created. 
-  - Callbacks may be registered with the EventEmitter object to be invoked whenever events of that specific type are generated. For example: 
+  - Instances of the EventEmitter class contain a list of callbacks. When the instance itself is called, each of the callbacks is invoked in sequence. The EventEmitter instances are stored in publicly-accessible locations with the intention that any other part of the application may register a callback with the EventEmitter, and thus receive notifications when the emitter is called. EventEmitter is analogous to PyQt's Signal class, and calling an emitter is analogous to signal.emit().
+  - Callbacks can be registered either by calling emitter.connect(callback) or by using @emitter.connect as a decorator to a callback function.
+  - EventEmitters pass only a single argument to their callbacks: an Event instance. When events occur such as user interaction, windowing system changes, or anything else that may be of global interest, an Event instance is generated with information about the event, then passed to an EventEmitter, which in turn passes it on to its callbacks.
+  - There are subclasses for each kind of event (e.g. MouseEvent, KeyEvent, ResizeEvent). Each subclass defines a particular set of attributes with information relevant to the event. Among other things, this ensures that an event's attributes are always complete.
+  - EventEmitters can be used on their own, but they are most commonly grouped together within an EmitterGroup object, which helps to organize and manage large numbers of emitters. By convention, objects which make use of multiple EventEmitters will have an 'events' attribute which references an EmitterGroup. The EmitterGroup has one attribute referencing each emitter. For example:  visual.events.mouse_down, canvas.events.resize, and timer.events.timeout.
+  - Objects that make use of an EmitterGroup will also have default callback methods for each emitter. For example, the visual.events.mouse_down emitter is automatically connected to visual.on_mouse_down. This mimics the behavior of the event system in Qt and pyglet.
+  
+Callback registration examples
+------------------------------
 
-        def mouse_event(ev):
-            print ev.pos
-        visual.mouse_down_event.connect(mouse_event)
+There are a few different ways to register an event callback. 
 
-  - Similarly to pyglet, callbacks may also be registered with a decorator:
-    
-        @visual.mouse_down_event.connect
-        def mouse_event(ev):
-            print ev.pos
-
-  - Objects that contain EventEmitters are encouraged to register their own event handler methods. This provides a third mechanism for customizing event handling behavior--by reimplementing class methods. 
-
-        class Visual:
-             def __init__(self):
-                 # construct the emitter and simultaneously connect it to 
-                 # a default handler method
-                 self.mouse_down = EventEmitter(self.mouse_down_handler)
-
-             def on_mouse_down(self, ev):
-                 print ev.pos             
-
-  - To allow the possibility of manually assigning a new event handler method without creating a subclass, EventEmitters can also be given 'symbolic' connections--rather than connect directly to a callable object, we specify a tuple (object, method_name) which will be retrieved every time the emitter is invoked. For Example:
-
-        class Visual:
-             def __init__(self):
-                 # construct the emitter and simultaneously connect it _symbolically_ 
-                 # to a default handler method
-                 self.mouse_down = EventEmitter((self, 'on_mouse_down'))
-
-             def on_mouse_down(self, ev):
-                 print ev.pos
+1. Function decorators:
         
-        vis = Visual()
-        def new_handler(v, event):
-            print "new:", event.pos
-        vis.mouse_down_handler = new_handler
+        canvas = Canvas()
+        
+        @canvas.events.paint
+        def paint(event):
+            glClear(...)
+            # paint scene here
+            
+        @canvas.events.mouse_press
+        def mouse_press(event):
+            print "Clicked on:", event.pos
+        
+2. This is equivalent to calling emitter.connect:
     
-    [AK] Would it not be much simpler to let the emitter call ``getattr(visual, 'on_' + emitter_name.lower())``?
+        canvas = Canvas()
+        
+        def paint(event):
+            glClear(...)
+            # paint scene here
+        canvas.events.paint.connect(paint)
 
+3. Similarly, one can make use of the default callbacks by creating a subclass of Canvas:
+    
+        class MyCanvas(Canvas):
+            def on_paint(self, event):
+                ...
+                
+            def on_mouse_press(self, event):
+                ...
+
+4. Or by simply re-assigning the same methods:
+    
+        canvas = Canvas()
+        
+        def paint(event):
+            ...
+        canvas.on_paint = paint
+    
+5. The last example is possible because, in that case, the emitter uses a _symbolic_ connection. Rather than connecting to a function, it is connected to an _object_ and a _method name_, thus the callback is retrieved from _object_ every time the emitter is invoked. Symbolic callbacks are registered by calling connect with an (object, method_name) tuple:
+    
+        class MyCanvas(Canvas):
+            def __init__(self):
+                Canvas.__init__()
+                self.events.mouse_press.connect((self, 'mouse_handler'))
+                self.events.mouse_release.connect((self, 'mouse_handler'))
+                self.events.mouse_move.connect((self, 'mouse_handler'))
+                
+            def mouse_handler(event):
+                ## handles all types of mouse input events
+
+   If the method referenced by a symbolic callback does not exist, it is ignored silently. This allows many default callbacks to exist without incurring the penalty of invoking empty callback methods for each one (constructing and tearing down stack frames is expensive).
+
+Disabling emitters, disconnecting callbacks, and claiming events
+----------------------------------------------------------------
+
+  - Many event systems include a mechanism that allows one registered callback to prevent others from seeing the event. We are taking a slightly different approach: registered callbacks may modify the event and mark it as being handled; other callbacks are encouraged to check whether each event has been handled before acting on it. The reasoning for this approach is that, in general, one event handler cannot predict whether other handlers will be interested in receiving the event (for example, consider a callback whose function is simply to record all of the events it receives. An upstream event handler should not be able to block this callback). 
   - Callbacks may be disconnected individually or in batches:          
         
         visual.events.mouse_down.disconnect(mouse_event)  # remove a single callback
         visual.events.mouse_down.disconnect()  # remove all callbacks for this event type
         visual.events.disconnect()  # remove all callbacks on this visual
 
-  - Registered callbacks may modify the event and mark it as being handled.
-  - Callbacks may be temporarily blocked/unblocked:
+  - Emitters may be temporarily blocked/unblocked:
 
         # move a visual but make sure nobody receives notification that this has happened
         with visual.events.moved.blocker():
@@ -71,22 +93,13 @@ The event system allows some basic callback management with features inspired by
 
     This is useful in a couple of situations: 1) An event would normally be emitted multiple times but only needs to be handled the last time. 2) A loop of connected events needs to be temporarily broken to prevent infinite looping.
 
-Thus far, the system described is sufficient to handle basic window-system events, user input, and other custom events (for example, visuals may wish to be notified when global settings like stylesheets are changed, or if the position of a parent visual has changed).
 
-## Some choices we have to make
 
-### Group event emitters or not?
 
-`visual.events.mouse_down` vs `visual.mouse_down_event`. 
 
-Pros for grouping events:
-- Particularly useful for objects that have a large number (10-20) of event emitters.
-- Makes code more readable because emitter objects can be easily distinguished from other methods. (alternatively, a usage like `visual.mouse_down.emit()` or `visual.mouse_down_event()` provides the same benefit)
-- All emitters for an object can be handled together (blocking all emitters, removing all callbacks, etc). This is particularly helpful for cleaning up references when you want objects to be garbage-collected.
+Event generation
+----------------
 
-Cons:
-- May add unneeded complexity
-- Adds an extra level of attribute lookup, which may slow down event processing.
 
 ### Who sets the action attribute on Event instances?
 
@@ -95,10 +108,6 @@ MouseEvent objects have an ``action`` attribute that is 'press', 'release', 'mot
     visual.events.mouse_press(MouseEvent(x, y, button))
     # or
     visual.events.mouse_press(MouseEvent('press', x, y, button))
-
-
-Event generation
-----------------
 
 Some events only make sense at the widget level (such as resize events). For mouse events, however, the event should be emitted at the object that the cursor is over. 
 
@@ -141,14 +150,6 @@ Example use cases
 - Basic Canvas event handling. We have 1) a Canvas backend which generates window-systm and input events, such as resize notifications, 2) a Canvas instance that receives these notifications, and 3) other objects that which to receive and respond to these notifications as well.
 
         class Canvas(object):
-            def __init__(self):
-                self.resize_event = EventEmitter()
-
-                # use symbolic connections so the handler methods can be 
-                # easily re-assigned:
-                self.resize_event.connect((self, 'on_resize')) 
-                self.paint_event.connect((self, 'on_paint')) 
-
             def on_resize(self, event):
                 """This method is called when the Canvas is resized. The *event*
                 argument will have a 'size' attribute indicating the new size."""
@@ -215,26 +216,10 @@ Interface
 ---------
 
 
-Examples
---------
-
-    ## Three different ways to respond to mouse events. 
-    class Visual(BaseVisual):
-        def mouse_down_handler(self, event):
-            print "Received a mouse event (%s) at position: (%s)" % (event.action, event.pos)
-
-    vis = Visual()
-    
-    def callback1(event):
-        print "mouse event occurred"
-    vis.mouse_down_event.connect(callback1)
-
-    @vis.mouse_down_event.connect
-    def callback2(event):
-        print "mouse event occurred"
-        ## by calling event.accept(), we mark the event as handled.
-        if event.button == 0:
-            event.accept()
 
 Full specification
 ------------------
+
+
+
+
