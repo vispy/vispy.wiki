@@ -43,6 +43,9 @@ Example use case:
              app.use()  # Ensure that a backend is selected
              self._backend_canvas = app.backend_module.CanvasBancked(*args, **kwargs)
     
+    class Timer:
+         ... rather similar to Canvas I suppose
+     
     def use(backend_name):
         return defaultapp.use(backend_name)
     
