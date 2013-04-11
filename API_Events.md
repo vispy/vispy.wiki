@@ -95,19 +95,25 @@ Disabling emitters, disconnecting callbacks, and claiming events
 
 
 
-
-
 Event generation
 ----------------
 
+When an EventEmitter is called, it invokes each of its callbacks in sequence. Each callback receives a single Event argument which is either 1) created manually and passed to the emitter:
+    
+    event = Event(name='resize', size=(w,h), ...)
+    visual.events.resize(event)
+    
+Or 2) the emitter uses all of the arguments passed to it to construct an Event:
+    
+    visual.events.resize(name='resize', size=(w,h), ...)
+    
+EventEmitters also have a special attribute 'defaults', which is a simple dictionary with string keys. Every time an event is emitted, the emitter modifies the event's attributes to contain the items specified in emitter.defaults. For example, most EventEmitters have at least two entries in their defaults: {'event_name': name, 'source': source}. When these emitters are invoked, the event they send will have 'event_name' and 'source' attributes set:
+    
+    @visual.events.mouse_press
+    def press(event):
+        print "mouse was clicked over visual:", event.source
 
-### Who sets the action attribute on Event instances?
-
-MouseEvent objects have an ``action`` attribute that is 'press', 'release', 'motion', etc. Who is going to set that? I suppose the emitter can do that.
-
-    visual.events.mouse_press(MouseEvent(x, y, button))
-    # or
-    visual.events.mouse_press(MouseEvent('press', x, y, button))
+In the example above, event.source is provided by the EventEmitter, rather than the originator of the event.
 
 Some events only make sense at the widget level (such as resize events). For mouse events, however, the event should be emitted at the object that the cursor is over. 
 
@@ -121,20 +127,6 @@ Secondly, it is important to distinguish dragging from clicking. Therefore, a cl
 
 In other words: the MousePressEvent is rather primitive, and in most use cases you should use the MouseClick or MouseDrag event; a mouse action is either a drag or a click (or something else), but not both. Although both start with a mouse press.
 
-
-Generation of high level events
--------------------------------
-(From discussion between LC and AK on G-chat)
-
-Custom EventEmitters may be created to generate new events based on raw events. They listen to the raw events and may generate (and emit) a new event if a certain situation occurs. For instance the ClickEventEmitter may listen to mouse down and mouse up, and generate mouse click.
-
-These high level emitters can be added per visual. To do so call:
-
-    visual.events.mouse_click = ClickEventEmitter(visual)
-
-This approach makes for a very simple yet flexible approach to adding custom events.
-
-
 Event propagation
 -----------------
 Following the Qt way of thinking, we can distinguish two kind of events: 1) real events, that need to be handled; 2) signals, which is just a way of notifying different listeners that are interested in something that occurred. Qt uses two separate mechanisms for this, we want to have just one, but the above patterns are still relevant, and making them work in one system requires careful design.
@@ -142,6 +134,22 @@ Following the Qt way of thinking, we can distinguish two kind of events: 1) real
 The current idea is that an event is passed to all registered handlers. After that, the event is propagated to the parent object, etc. In other words, all handlers are always called. This behavior corresponds with the signal-mechanism. Further, a handler can say that it has "handled" the event (i.e. taken appropriate action on it) by calling event.accept(). Other handlers that want to take action on the event (which is different from being just interested in it as a signal) should check whether the event is already handled before taking action.
 
 The event object allows storing useful information, such as who handled the event. Such information may be convenient to allow creating advanced event mechanisms. Although it might also make things overly complex :)
+
+
+
+
+Generation of synthetic events
+------------------------------
+(From discussion between LC and AK on G-chat)
+
+Custom EventEmitters may be created to generate new events based on raw events. They listen to the raw events and may generate (and emit) a new event or series of delayed events if a certain situation occurs. For instance the ClickEventEmitter may listen to mouse down and mouse up, and generate mouse click.
+
+These high level emitters can be added per visual. To do so call:
+
+    visual.events.mouse_click = ClickEventEmitter(visual)
+
+This approach makes for a very simple yet flexible approach to adding custom events. Another common use for this is filtering mouse / touch input to generate a stream of similar events with momentum or smoothing. For example, see the SmoothWheelFilter class in experimental/plot_lines.py
+
 
 
 Example use cases
