@@ -75,6 +75,8 @@ Thus far, the system described is sufficient to handle basic window-system event
 
 ## Some choices we have to make
 
+### Group event emitters or not?
+
 `visual.events.mouse_down` vs `visual.mouse_down_event`. 
 
 Pros for grouping events:
@@ -85,6 +87,8 @@ Pros for grouping events:
 Cons:
 - May add unneeded complexity
 - Adds an extra level of attribute lookup, which may slow down event processing.
+
+### Who sets the action attribute on Event instances?
 
 MouseEvent objects have an ``action`` attribute that is 'press', 'release', 'motion', etc. Who is going to set that? I suppose the emitter can do that.
 
