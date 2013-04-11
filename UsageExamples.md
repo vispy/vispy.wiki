@@ -141,3 +141,7 @@ It should be possible to copy / reuse / serialize visuals to provide a variety o
   * Should be possible to serialize visuals so that a particular scene can be saved to / restored from file or transmitted over IPC or network connections. This might also be used to serve WebGL and other kinds of web-based clients, or provide a basis for exporting to vector graphics formats.
 
 
+[AK] Simultaneous visualization of different kinds of data
+----------------------------------------------------------
+
+Not to specify one particular thing that I'd want, but more of an overall idea ... I'd like to be able to apply different volume rendering techniques, perhaps also customize these and somehow make them interactive. Render these together with other visuals (e.g. meshes or lines that represent segmentations or navigational information). The different objects may be partially transparent, which should be handled correctly (at least visually). Oh, and I want this in an augmented/virtual reality setting using a head-mounted display; so in stereo and framerates near 50Hz.
