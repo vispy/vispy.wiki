@@ -9,9 +9,10 @@ Overview
 
 The event system allows some basic callback management with features inspired by Qt's signal/slot mechanism and pyglet's event system:
   - When events occur such as user interaction, windowing system changes, or anything else that may be of global interest, an instance of the Event class is generated with information about the event.
-  - There is a subclass for each kind of event. Among other things, this ensures that an event is always complete.
-  - Each visual has several EventEmitter attributes, for instance "mouse_down_event" and "key_down_event". Each of these EventEmitter objects has an Event class associated with it. These objects take the role of connecting/unconnecting handlers and also for emitting the events. 
-  - The application is notified that the event has taken place by calling an event emitter on any appropriate objects. For example, a visual object that is clicked on might be informed by calling `visual.mouse_down_event(x, y, button)`. This causes a MouseDownEvent instance to be created. 
+  - There is a subclass for each kind of event (e.g. mouse, key, resize). Among other things, this ensures that an event is always complete.
+  - Each visual has several EventEmitter attributes, for instance "mouse_down" and "key_down". Each of these EventEmitter objects has an Event class associated with it. These objects take the role of connecting/unconnecting handlers and also for emitting the events. 
+  - The mouse_down, mouse_up and mouse_motion emitters all emit MouseEvent instances.
+  - The application is notified that the event has taken place by calling an event emitter on any appropriate objects. For example, a visual object that is clicked on might be informed by calling `visual.events.mouse_down(x, y, button)`. This causes a MouseEvent instance to be created. 
   - Callbacks may be registered with the EventEmitter object to be invoked whenever events of that specific type are generated. For example: 
 
         def mouse_event(ev):
@@ -32,11 +33,8 @@ The event system allows some basic callback management with features inspired by
                  # a default handler method
                  self.mouse_down = EventEmitter(self.mouse_down_handler)
 
-             def mouse_down_handler(self, ev):
-                 print ev.pos
-             # or perhaps:
              def on_mouse_down(self, ev):
-                 print ev.pos
+                 print ev.pos             
 
   - To allow the possibility of manually assigning a new event handler method without creating a subclass, EventEmitters can also be given 'symbolic' connections--rather than connect directly to a callable object, we specify a tuple (object, method_name) which will be retrieved every time the emitter is invoked. For Example:
 
@@ -44,22 +42,19 @@ The event system allows some basic callback management with features inspired by
              def __init__(self):
                  # construct the emitter and simultaneously connect it _symbolically_ 
                  # to a default handler method
-                 self.mouse_down = EventEmitter((self, 'mouse_down_handler'))
+                 self.mouse_down = EventEmitter((self, 'on_mouse_down'))
 
-             def mouse_down_handler(self, ev):
+             def on_mouse_down(self, ev):
                  print ev.pos
         
         vis = Visual()
         def new_handler(v, event):
             print "new:", event.pos
         vis.mouse_down_handler = new_handler
-
-  - Callbacks may be disconnected individually or in batches:
     
-        visual.mouse_down_event.disconnect(mouse_event)  # remove a single callback
-        visual.mouse_down_event.disconnect()  # remove all callbacks for this event type
-   
-  - Or, alternatively (we have to decide on this) all eventEmitters are in one `events` object (provided by EventHandler).
+    [AK] Would it not be much simpler to let the emitter call ``getattr(visual, 'on_' + emitter_name.lower())``?
+
+  - Callbacks may be disconnected individually or in batches:          
         
         visual.events.mouse_down.disconnect(mouse_event)  # remove a single callback
         visual.events.mouse_down.disconnect()  # remove all callbacks for this event type
@@ -86,9 +81,17 @@ Pros for grouping events:
 - Particularly useful for objects that have a large number (10-20) of event emitters.
 - Makes code more readable because emitter objects can be easily distinguished from other methods. (alternatively, a usage like `visual.mouse_down.emit()` or `visual.mouse_down_event()` provides the same benefit)
 - All emitters for an object can be handled together (blocking all emitters, removing all callbacks, etc). This is particularly helpful for cleaning up references when you want objects to be garbage-collected.
+
 Cons:
 - May add unneeded complexity
 - Adds an extra level of attribute lookup, which may slow down event processing.
+
+MouseEvent objects have an ``action`` attribute that is 'press', 'release', 'motion', etc. Who is going to set that? I suppose the emitter can do that.
+
+    visual.events.mouse_press(MouseEvent(x, y, button))
+    # or
+    visual.events.mouse_press(MouseEvent('press', x, y, button))
+
 
 Event generation
 ----------------
@@ -104,6 +107,19 @@ There are some details to take into account. Firstly, an object should detect a 
 Secondly, it is important to distinguish dragging from clicking. Therefore, a click consists of a mouse down followed by a mouse up event, with little motion in between. Pyvis could define a MouseClick event for convenience. Similarly, mouse dragging can be defined as a mouse press followed by a predefined minimum motion. 
 
 In other words: the MousePressEvent is rather primitive, and in most use cases you should use the MouseClick or MouseDrag event; a mouse action is either a drag or a click (or something else), but not both. Although both start with a mouse press.
+
+
+Generation of high level events
+-------------------------------
+(From discussion between LC and AK on G-chat)
+
+Custom EventEmitters may be created to generate new events based on raw events. They listen to the raw events and may generate (and emit) a new event if a certain situation occurs. For instance the ClickEventEmitter may listen to mouse down and mouse up, and generate mouse click.
+
+These high level emitters can be added per visual. To do so call:
+
+    visual.events.mouse_click = ClickEventEmitter(visual)
+
+This approach makes for a very simple yet flexible approach to adding custom events.
 
 
 Event propagation
