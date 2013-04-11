@@ -93,7 +93,15 @@ Disabling emitters, disconnecting callbacks, and claiming events
 
     This is useful in a couple of situations: 1) An event would normally be emitted multiple times but only needs to be handled the last time. 2) A loop of connected events needs to be temporarily broken to prevent infinite looping.
 
+Emitter groups
+--------------
 
+The EmitterGroup class mainly provides organization for large numbers of EventEmitters. However, it provides several other useful services:
+    
+- EmitterGroup is itself a subclass of EventEmitter. Connecting a callback to an EmitterGroup causes the callback to receive _all_ events for any of the emitters in the group. 
+- Handles setting up default callbacks. For example, canvas.events.resize is automatically connected to canvas.on_resize
+- Gives each emitter the defaults 'source' and 'name' (see Event generation below)
+- Provides methods for blocking / unbocking / disconnecting all emitters at once
 
 Event generation
 ----------------
