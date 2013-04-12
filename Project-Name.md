@@ -28,8 +28,8 @@ Please add possible names here with a list of search hits, and vote on other nam
   * Motivation: this name fits the numpy / scipy naming scheme
   * vispy.org is available
   * Clashes:
-      * http://code.google.com/p/vispy/   The project is small and appears to be dormant, but has complete documentation. We should contact the project owners before using this name.
-      * https://github.com/MatzeB/vispy, very small and inactive for three years
+      * http://code.google.com/p/vispy/   Small project used in education, inactive for almost three years. It is not an actual package. Owners have been contacted and they have no problem with us using the name.
+      * https://github.com/MatzeB/vispy, very small project, inactive for three years
 
 
 *vipy* [CR] [LC]
