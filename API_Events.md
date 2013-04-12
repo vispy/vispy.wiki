@@ -59,7 +59,7 @@ There are a few different ways to register an event callback.
             ...
         canvas.on_paint = paint
     
-5. The last example is possible because, in that case, the emitter uses a _symbolic_ connection. Rather than connecting to a function, it is connected to an _object_ and a _method name_, thus the callback is retrieved from _object_ every time the emitter is invoked. Symbolic callbacks are registered by calling connect with an (object, method_name) tuple:
+5. The previous example is possible because, in that case, the emitter uses a _symbolic_ connection. Rather than connecting to a function, it is connected to an _object_ and a _method name_, thus the callback is retrieved from _object_ every time the emitter is invoked. Symbolic callbacks are registered by calling connect with an (object, method_name) tuple:
     
         class MyCanvas(Canvas):
             def __init__(self):
