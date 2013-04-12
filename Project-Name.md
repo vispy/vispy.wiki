@@ -27,8 +27,12 @@ Please add possible names here with a list of search hits, and vote on other nam
   * http://code.google.com/p/vispy/   The project is small and appears to be dormant, but has complete documentation. We should contact the project owners before using this name.
   * vispy.org is available
 
+*vipy* [CR]
+
+  * https://github.com/johndgiese/vipy  Small but recent project related to vim
+  * vipy.org is available
+
 *pyvisual* [LC]
 
   * Name does not exist in the internets
   * pyvisual.org is available
-
