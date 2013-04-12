@@ -22,6 +22,7 @@ Please add possible names here with a list of search hits, and vote on other nam
 
 *vispy* [LC]
 
+  * Motivation: this name fits the numpy / scipy naming scheme
   * http://code.google.com/p/vispy/   The project is small and appears to be dormant, but has complete documentation. We should contact the project owners before using this name.
   * vispy.org is available
 
