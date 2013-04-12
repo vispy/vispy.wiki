@@ -1,12 +1,30 @@
-I see an application as a collection of:
-  * Canvas class
-  * Timer class 
-  * functions to start/stop event loop, process events, call_later, ...
-  * The above function can be collected in an App class.
+This document describes the specification of the application API.
 
-If you create a Canvas, you also need the event loop to keep it running. Also, users are unlikely to use the event loop without a Canvas. Therefore it makes sense to put them thogether. The Timer class might also belong here, but perhaps also in event.py.
+## Interface
 
-Example use case:
+The `app` package defines three public classes:
+
+  * Application
+      * Represents (wraps) a backend application
+      * Has method `use` to select the backend.
+      * Has methods `run`, `quit`, `process_events`.
+      * Has property `native` to obtain the backend application object.
+  * Canvas
+      * Represents (wraps) a single widget or window.
+      * Can be subclassed or used as-is.
+      * Has user-modifiable hooks for window-system and input events: initialize, resize, paint, mouse, keyboard, etc.
+      * Provides basic widget/window interaction: show(), update(), resize(), close()
+      * Has a `native` attribute which points to the backend widget object.
+  * Timer
+      * Represents (wraps) a backend timer.
+      * Provides methods `start` and `stop`, and properties `running`, `interval`.
+      * Has an `timeout` event emitter (or is it `events.timeout`?)
+
+When `pyvis.app` is imported, a default Application instance is created. The package further contains a few functions that hook into this default app object: `use`, `run`, `quit`, `process_events`. This makes usage very simple when only one application is required (>95% of cases). 
+
+## Example use cases
+
+Example 1:
 
     from pyvis import app
     class MyCanvas(app.Canvas):
@@ -15,42 +33,31 @@ Example use case:
      canvas = MyCanvas()
      app.run()
 
+Example 2:
 
-``pyvis.app`` is a module/package that would look something like this:
+    from pyvis import app
+    app.use('qt')  # Select Qt as the backend
+    
+    canvas = app.Canvas()
+    canvas.resize(500, 500)
+    canvas.show() 
+    
+    @canvas.events.paint.connect
+    def paint(event):
+        glClear(GL_COLOR_BUFFER_BIT)
+        . . .
 
-    class App:
-        @property
-        def backend_module(self):
-            return self._backend_module  # Is None initially
-        
-        def use(backend_name=None):
-            """ Select a backend. Select automatically if backend_name is None.
-            It is an error to specify a backend if one is already selected.
-            """
-            ...
-            self._backend_module = ...
-            self._backend_app = self._backend_module.AppBackend(self)
-       
-        def run(self):
-            self._backend_app._pyvis_run()
-        
-        etc.
-     
-     class Canvas:
-         def __init__(self, *args, **kwargs):
-             ...
-             app = kwargs.pop('app', defaultapp)
-             app.use()  # Ensure that a backend is selected
-             self._backend_canvas = app.backend_module.CanvasBancked(*args, **kwargs)
-    
-    class Timer:
-         ... rather similar to Canvas I suppose
-     
-    def use(backend_name):
-        return defaultapp.use(backend_name)
-    
-     def run():
-        return defaultapp.run()
-    
-    defaultapp = App()
+    @canvas.events.mouse_press.connect
+    def mouse_event(event):        
+        print("clicked at:", event.pos)
 
+    app.run()  ## start event loop
+
+
+## Backends
+
+For each of the three classes mentioned above, there is a corresponding Backend class. Backends are required to mix these classes with the native backend application/widget/timer (or wrap it). These backend classes thus provide an abstraction layer that translates the backend-specific API's to Pyvis' generic API.
+
+To implement a backend, all stub methods of ApplicationBackend, CanvasBackend, and TimerBackend must be implemented, and all required events should be emitted from the corresponding EventEmitters.
+
+This approach makes it possible to subclass Canvas (and Application and Timer), enabling very easy creation of small applications.
