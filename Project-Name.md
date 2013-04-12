@@ -3,9 +3,10 @@ Our project needs a name. Selecting a name is often a time-consuming process bec
 1. The name is not similar to any trademarked software (required).
 2. The name is not already in use as a python module (required).
 3. There are no (significant) similar projects of the same name (highly recommended).
-4. projectname.org is available (highly recommended)
+4. projectname.org is available (highly recommended).
 5. The project must be easy to find on google (recommended).
-6. The name is appealing, is not too long, and can be pronounced (preferred). 
+6. The name is not too long and can be pronounced (preferred). 
+7. The name is appealing.
 
 
 Candidates
