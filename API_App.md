@@ -1,5 +1,12 @@
 This document describes the specification of the application API.
 
+## Overview
+
+The app package provides an abstraction designed to allow basic interaction with a variety of GUI toolkits. It provides simplicity, so users don't have to know about qt/wx/pyglet/... On the other hand, it provides flexibility to embed a visualization as a widget in an application, or e.g. use multiple application frameworks simultaneously.
+
+Note: this document is currently limited to GUI applications. Whether other backends (like VNC-to-browser, or WebGL) will fit into this picture or get a separate package is yet to be determined.
+
+
 ## Interface
 
 The `app` package defines three public classes:
