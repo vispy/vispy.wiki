@@ -23,7 +23,7 @@ Please add possible names here with a list of search hits, and vote on other nam
       * some crappy website: http://pyv.is/  (this is redirected from pyvis.org)
       * a bunch of small github projects
 
-*vispy* [LC,NR]
+*vispy* [LC]
 
   * Motivation: this name fits the numpy / scipy naming scheme
   * vispy.org is available
@@ -32,12 +32,12 @@ Please add possible names here with a list of search hits, and vote on other nam
       * https://github.com/MatzeB/vispy, very small and inactive for three years
 
 
-*vipy* [CR]
+*vipy* [CR] [LC]
 
-  * https://github.com/johndgiese/vipy  Small but recent project related to vim
+  * https://github.com/johndgiese/vipy  Small but recent project related to vim. Appears to be a plugin, probably won't cause package name conflicts?
   * vipy.org is available
 
-*vizpy* [CR]
+*vizpy* [CR] [LC]
   * vizpy.org is available
 
 *pyvisual* [LC]
