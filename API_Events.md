@@ -96,7 +96,7 @@ Disabling emitters, disconnecting callbacks, and claiming events
 Emitter groups
 --------------
 
-The EmitterGroup class mainly provides organization for large numbers of EventEmitters. However, it provides several other useful services:
+The EmitterGroup class mainly provides organization for large numbers of EventEmitters. It is usually found as the 'events' attribute on Canvas, Timer, and Visual instances. Additionally, EmitterGroup provides several other useful features:
     
 - EmitterGroup is itself a subclass of EventEmitter. Connecting a callback to an EmitterGroup causes the callback to receive _all_ events for any of the emitters in the group. 
 - Handles setting up default callbacks. For example, canvas.events.resize is automatically connected to canvas.on_resize
