@@ -23,7 +23,7 @@ Please add possible names here with a list of search hits, and vote on other nam
       * some crappy website: http://pyv.is/  (this is redirected from pyvis.org)
       * a bunch of small github projects
 
-*vispy* [LC]
+*vispy* [LC] [AK]
 
   * Motivation: this name fits the numpy / scipy naming scheme
   * vispy.org is available
