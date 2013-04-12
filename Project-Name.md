@@ -1,0 +1,32 @@
+Our project needs a name. Selecting a name is often a time-consuming process because four people will never all like the same name at the same time. To speed this up, I suggest we use these criteria for choosing a name, in order of importance:
+
+1. The name is not similar to any trademarked software (required).
+2. The name is not already in use as a python module (required).
+3. There are no (significant) similar projects of the same name (highly recommended).
+4. projectname.org is available (highly recommended)
+5. The project must be easy to find on google (recommended).
+N. The name is appealing, is not too long, and can be pronounced (preferred). 
+
+
+Candidates
+----------
+
+Please add possible names here with a list of search hits, and vote on other names with your initials.
+
+*pyvis* 
+
+  * http://pyvis.sourceforge.net/   [LC: I think this makes the name unusable for us]
+  * some crappy website: http://pyv.is/  (this is redirected from pyvis.org)
+  * a bunch of small github projects
+
+*vispy* [LC]
+
+  * http://code.google.com/p/vispy/   The project is small and appears to be dormant, but has complete documentation. We should contact the project owners before using this name.
+  * vispy.org is available
+
+*pyvisual* [LC]
+
+  * Name does not exist in the internets
+  * pyvisual.org is available
+
+
