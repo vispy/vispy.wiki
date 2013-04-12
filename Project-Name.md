@@ -16,16 +16,21 @@ Candidates
 Please add possible names here with a list of search hits, and vote on other names with your initials.
 
 *pyvis* 
-
-  * http://pyvis.sourceforge.net/   [LC: I think this makes the name unusable for us]
-  * some crappy website: http://pyv.is/  (this is redirected from pyvis.org)
-  * a bunch of small github projects
+  
+  * Current name, nice and short
+  * Clashes:
+      * http://pyvis.sourceforge.net/   [LC: I think this makes the name unusable for us]
+      * some crappy website: http://pyv.is/  (this is redirected from pyvis.org)
+      * a bunch of small github projects
 
 *vispy* [LC]
 
   * Motivation: this name fits the numpy / scipy naming scheme
-  * http://code.google.com/p/vispy/   The project is small and appears to be dormant, but has complete documentation. We should contact the project owners before using this name.
   * vispy.org is available
+  * Clashes:
+      * http://code.google.com/p/vispy/   The project is small and appears to be dormant, but has complete documentation. We should contact the project owners before using this name.
+      * https://github.com/MatzeB/vispy, very small and inactive for three years
+
 
 *vipy* [CR]
 
