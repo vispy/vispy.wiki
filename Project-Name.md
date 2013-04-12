@@ -3,6 +3,7 @@ Our project needs a name. Selecting a name is often a time-consuming process bec
 1. The name is not similar to any trademarked software (required).
 2. The name is not already in use as a python module (required).
 3. There are no (significant) similar projects of the same name (highly recommended).
+   See: http://wiki.python.org/moin/NumericAndScientific/Plotting
 4. projectname.org is available (highly recommended).
 5. The project must be easy to find on google (recommended).
 6. The name is not too long and can be pronounced (preferred). 
@@ -30,5 +31,4 @@ Please add possible names here with a list of search hits, and vote on other nam
 
   * Name does not exist in the internets
   * pyvisual.org is available
-
 
