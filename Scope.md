@@ -3,7 +3,7 @@ Scope of the project
 
 Here are some thoughts about the scope and long-term objectives of the project. There are a lot of crucial scope-level decisions that need to be made right now.
 
-What problems will pyvis solve? There are a few possible answers (non-exhaustive and non multually exclusive list):
+What problems will vispy solve? There are a few possible answers (non-exhaustive and non multually exclusive list):
 
   * Provide a fast, muti-platform, flexible, object-oriented, hardware-accelerated, multi-level canvas for interactive visualization in Python.
   * Provide a domain-specific language for fast hardware-accelerated interactive visualization that is implemented in Python and possibly other languages (like Javascript).

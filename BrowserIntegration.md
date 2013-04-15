@@ -1,15 +1,15 @@
 Browser Integration
 ===================
 
-Some ideas about how pyvis could make its way into the browser.
+Some ideas about how vispy could make its way into the browser.
 
 
 Why bother?
 -----------
 
-Pyvis is a Python library for hardware-accelerated visualization. Why would we want to have it working in the browser?
+Vispy is a Python library for hardware-accelerated visualization. Why would we want to have it working in the browser?
 
-  * The IPython notebook: it runs in the browser, and it would be great to have pyvis visualizations running in the notebook.
+  * The IPython notebook: it runs in the browser, and it would be great to have vispy visualizations running in the notebook.
   * Fully client-based visualizations would allow static IPython notebooks to embed interactive visualizations.
   * Visualizations written in Python could be ported on web applications, which is the place where people are spending more and more time.
   * For a lambda user, it is much easier to run a Javascript application than a Python application.
@@ -21,7 +21,7 @@ That being said, Python is the primary language of the library and remains the p
 Strategies
 ----------
 
-How to make pyvis run in the browser? There are several possibilities, grouped into two categories: those where there's a Python server running, and those where the visualizations are written in pure HTML/Javascript and do not require a Python process to run.
+How to make vispy run in the browser? There are several possibilities, grouped into two categories: those where there's a Python server running, and those where the visualizations are written in pure HTML/Javascript and do not require a Python process to run.
 
 The approaches are ordered as follows:
 
@@ -68,7 +68,7 @@ We could also have a Javascript API which would mimick the Python API, so that p
 
 ### Javascript backend
 
-Here we consider the backend system of pyvis and the implementation of a Javascript backend. This obviously requires a Python process running somewhere. Depending on what the backend has access to, it would work with the VNC or Python/WebGL approach.
+Here we consider the backend system of vispy and the implementation of a Javascript backend. This obviously requires a Python process running somewhere. Depending on what the backend has access to, it would work with the VNC or Python/WebGL approach.
 
 
 Summary

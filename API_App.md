@@ -27,13 +27,13 @@ The `app` package defines three public classes:
       * Provides methods `start` and `stop`, and properties `running`, `interval`.
       * Has an `timeout` event emitter (or is it `events.timeout`?)
 
-When `pyvis.app` is imported, a default Application instance is created. The package further contains a few functions that hook into this default app object: `use`, `run`, `quit`, `process_events`. This makes usage very simple when only one application is required (>95% of cases). 
+When `vispy.app` is imported, a default Application instance is created. The package further contains a few functions that hook into this default app object: `use`, `run`, `quit`, `process_events`. This makes usage very simple when only one application is required (>95% of cases). 
 
 ## Example use cases
 
 Example 1:
 
-    from pyvis import app
+    from vispy import app
     class MyCanvas(app.Canvas):
        def on_paint(self):
            ...
@@ -42,7 +42,7 @@ Example 1:
 
 Example 2:
 
-    from pyvis import app
+    from vispy import app
     app.use('qt')  # Select Qt as the backend
     
     canvas = app.Canvas()
@@ -63,7 +63,7 @@ Example 2:
 
 ## Backends
 
-For each of the three classes mentioned above, there is a corresponding Backend class. Backends are required to mix these classes with the native backend application/widget/timer (or wrap it). These backend classes thus provide an abstraction layer that translates the backend-specific API's to Pyvis' generic API.
+For each of the three classes mentioned above, there is a corresponding Backend class. Backends are required to mix these classes with the native backend application/widget/timer (or wrap it). These backend classes thus provide an abstraction layer that translates the backend-specific API's to vispy' generic API.
 
 To implement a backend, all stub methods of ApplicationBackend, CanvasBackend, and TimerBackend must be implemented, and all required events should be emitted from the corresponding EventEmitters.
 

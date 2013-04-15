@@ -1,7 +1,7 @@
 Usage examples
 ==============
 
-We put here several examples that pyvis should support. We should keep these examples in mind while designing the API.
+We put here several examples that vispy should support. We should keep these examples in mind while designing the API.
 
 
 [CR] Panning with momentum
@@ -15,13 +15,13 @@ This requires the event system to support several frame updates after the end of
 [CR] Dynamic sampling
 ---------------------
 
-When displaying a very long, high-resolution time-dependent signal, it should be possible to implement a dynamic undersampling method where only a subset of the samples are displayed if the view is zoomed out. When zooming in, the data is dynamically updated with more samples in the viewport, while excluding those samples that are outside the range of the view. This particular scenario does not need to be implemented directly in pyvis, but the architecture should make it easy to do (e.g. offer some custom hook in some Plot object which allows to update the data as soon as the view is changed).
+When displaying a very long, high-resolution time-dependent signal, it should be possible to implement a dynamic undersampling method where only a subset of the samples are displayed if the view is zoomed out. When zooming in, the data is dynamically updated with more samples in the viewport, while excluding those samples that are outside the range of the view. This particular scenario does not need to be implemented directly in vispy, but the architecture should make it easy to do (e.g. offer some custom hook in some Plot object which allows to update the data as soon as the view is changed).
 
 This scenario can be used to deal with low-memory graphics cards. Also, it would make possible the following application: visualizing large HDF5 datasets which don't fit in memory and need to be adaptively and dynamically fetched from the hard-drive while navigating.
 
 [AK] I think this is called "out of core visualization". I am interested in a similar case, rendering of very large volumetric datasets, an example paper is [here](http://maverick.inria.fr/Publications/2009/CNLE09/).
 
-[CR] Thanks for the pointer, I did not know this term actually. There's a [working prototype example here](https://github.com/rossant/spiky/blob/master/experimental/ephyview.py), the code is quite ugly as I need to bypass some limitations in Galry, but it works. The goal is to have this code much cleaner with pyvis! In this example, a HDF5 file containing a Nchannels x Nsamples array is displayed smoothly with a time window no larger than 5 seconds. One can pan and zoom freely, and the data is dynamically fetched from the hard drive. When zooming out, the data is undersampled, when zooming in, it's normally sampled so that the total number of vertices at any time is bounded. HDD accesses occur in an external thread so that the UI is not blocked.
+[CR] Thanks for the pointer, I did not know this term actually. There's a [working prototype example here](https://github.com/rossant/spiky/blob/master/experimental/ephyview.py), the code is quite ugly as I need to bypass some limitations in Galry, but it works. The goal is to have this code much cleaner with vispy! In this example, a HDF5 file containing a Nchannels x Nsamples array is displayed smoothly with a time window no larger than 5 seconds. One can pan and zoom freely, and the data is dynamically fetched from the hard drive. When zooming out, the data is undersampled, when zooming in, it's normally sampled so that the total number of vertices at any time is bounded. HDD accesses occur in an external thread so that the UI is not blocked.
 
 
 [CR] Custom shaders
@@ -40,13 +40,13 @@ It should be feasible to deal with aspect ratios when:
 
 When zooming in with right-click + mouse move (for example), the figure can be resized both horizontally and vertically in an independent manner, depending on the x/y mouse displacements. But sometimes, this behavior is unintended (example: with an photo) so it should be possible to have horizontal and vertical scaling constrained to a given aspect ratio. This behavior could be built in in the library, or a mechanism could be implemented that lets the user customize this.
 
-Relatedly, when resizing the window, two things can happen: the figure is simply stretched to the new size, or the aspect ratio is constrained. In the latter case, the figure could be aligned on the center, left, or right, or this behavior could be customized by the user. For example, imagine that I want to create a photo viewer on top of pyvis. When a photo is displayed and the window is resized, the aspect ratio should be fixed and:
+Relatedly, when resizing the window, two things can happen: the figure is simply stretched to the new size, or the aspect ratio is constrained. In the latter case, the figure could be aligned on the center, left, or right, or this behavior could be customized by the user. For example, imagine that I want to create a photo viewer on top of vispy. When a photo is displayed and the window is resized, the aspect ratio should be fixed and:
 
   * the photo can be scaled to fit entirely in the window,
   * or it can be scaled so that there is no hole on the screen (some parts of the photo may be lost),
   * or an other behavior could happen.
 
-Also, other visuals in the scene (e.g. text) could have a different behavior. Ideally, pyvis should offer a convenient way of dealing with this, either at the figure level, or at the visual level.
+Also, other visuals in the scene (e.g. text) could have a different behavior. Ideally, vispy should offer a convenient way of dealing with this, either at the figure level, or at the visual level.
 
 [AK] Robert and I have given this a lot of thought and are quite happy with how visvis currently handles this: each Axes object (i.e. subplot) has a ``daspect`` property that gives the relation between the dimensions. It can be set by the user. Zooming and resizing updates this value, unless the ``daspectauto`` property is False.
 
@@ -91,7 +91,7 @@ When designing these visuals, we want to make sure that 1) memory is conserved (
 
 Some events triggered by an user action may take some time to complete due to intensive CPU computations or hard drive access. So it should be possible to execute some event callbacks in a background thread, and have a mechanism to handle event completion. We should not rely on backend mechanisms like Qt signals and slots, at least not directly (we need a backend-independent way of doing this).
 
-Alternatively, we could have a mechanism letting the user implement that by himself instead of integrating it natively in pyvis.
+Alternatively, we could have a mechanism letting the user implement that by himself instead of integrating it natively in vispy.
 
 [LC] Publishable figure layout
 ------------------------------
@@ -127,7 +127,7 @@ It should be possible to place objects in the scenegraph hierarchy that change t
 
 I do not mean that we should create a GUI toolkit, but making a few simple widgets (like pushbuttons), and a few specialized widgets (e.g. a colormap editor, or contrast-scale editor) would be very valuable. Also allow user to create custom widgets relatively easy.
 
-In visvis, there's a strong separation between visuals that live in screen coordinates (i.e. widgets) and ones that live in "world coordinates". For pyvis, we would have to make sure that this all comes together in a nice way with e.g. the above two use cases.
+In visvis, there's a strong separation between visuals that live in screen coordinates (i.e. widgets) and ones that live in "world coordinates". For vispy, we would have to make sure that this all comes together in a nice way with e.g. the above two use cases.
 
 
 [LC] Reusing and serializing visuals

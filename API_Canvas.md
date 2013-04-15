@@ -36,7 +36,7 @@ CanvasBackend class:
 Examples
 --------
 
-    from pyvis.opengl.canvas import Canvas
+    from vispy.opengl.canvas import Canvas
     canvas = Canvas()  ## can optionally specify the backend name here
     canvas.resize(500, 500)
     canvas.show() 

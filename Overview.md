@@ -70,7 +70,7 @@ Finally, the high-level interface will be a glue layer, linking the different pa
 
 ### About Matplotlib
 
-Some parts of the code might be used for an OpenGL backend for Matplotlib. Such a backend would not be redundant with this new library as the goals are really not the same. Matplotlib is currently designed to generate figures, whereas pyvis is about interactive visualization.
+Some parts of the code might be used for an OpenGL backend for Matplotlib. Such a backend would not be redundant with this new library as the goals are really not the same. Matplotlib is currently designed to generate figures, whereas vispy is about interactive visualization.
 
 At least, the glwrap layer could be used as is in the Matplotlib backend. The visuals layer might be used too.
 
@@ -84,21 +84,21 @@ Here is a proposition for the high-level code structure.
 
 Sub-packages should be as independent as possible.
 
-  * /pyvis/glwrap/: the low-level OpenGL wrapper.
-  * /pyvis/glwrap/shaders(.py): handles the generation of shaders from code snippets, and automatically generates the shader variable declarations.
-  * /pyvis/glwrap/...
+  * /vispy/glwrap/: the low-level OpenGL wrapper.
+  * /vispy/glwrap/shaders(.py): handles the generation of shaders from code snippets, and automatically generates the shader variable declarations.
+  * /vispy/glwrap/...
   
-  * /pyvis/events/: the interaction system (event manager).
+  * /vispy/events/: the interaction system (event manager).
   
-  * /pyvis/visuals/: the object-oriented visuals layer.
+  * /vispy/visuals/: the object-oriented visuals layer.
   
-  * /pyvis/utils/: utility functions that can be used anywhere in the project.
+  * /vispy/utils/: utility functions that can be used anywhere in the project.
   
-  * /pyvis/highlevel/: high-level interface.
+  * /vispy/highlevel/: high-level interface.
 
-  * /pyvis/backends/: different GUI backends, with a unified interface for creating the window, etc. so that it's easy to switch between glut/qt/etc.
+  * /vispy/backends/: different GUI backends, with a unified interface for creating the window, etc. so that it's easy to switch between glut/qt/etc.
 
-  * /pyvis/apps/: external modules based on the lower layers: 2D plotting,
+  * /vispy/apps/: external modules based on the lower layers: 2D plotting,
   3D rendering, etc.
   
   * /examples/: code examples, both as scripts using the mlab-like high-level interface, and as GUI widgets with a more object-oriented approach.
@@ -115,7 +115,7 @@ We should force ourselves to write as many unit tests as possible and target a h
 
 In practice, each sub-package will have a `tests` folder containing `test_xxx.py` functions. I propose to use `nose` as a unit testing framework.
 
-There should not be a `/pyvis/tests/` folder.
+There should not be a `/vispy/tests/` folder.
 
 It may not be obvious to do unit testing in some parts of the code, especially those related to OpenGL rendering and interaction system. But we should take the time to design a testing framework for those cases.
 
@@ -141,13 +141,13 @@ We should use this service from the beginning.
 
 We should follow strict conventions to target high-quality code. In particular, sticking to pep8, using a linter, writing docstrings for all classes and methods, carefully chosing variable and function names, etc.
 
-We should make it a custom that any code included in pyvis is at least reviewed by one (other) core member. 
+We should make it a custom that any code included in vispy is at least reviewed by one (other) core member. 
 
 We should also take our time to get the (API) design of the different components figured out really well.
 
 ### Python versions
 
-The code should be compatible with both Python 2.x and Python 3.x, without the use of 2to3. The [six](https://pypi.python.org/pypi/six) module is a good help to deal with for instance byte/unicode; we can copy six.py to `pyvis/utils`.
+The code should be compatible with both Python 2.x and Python 3.x, without the use of 2to3. The [six](https://pypi.python.org/pypi/six) module is a good help to deal with for instance byte/unicode; we can copy six.py to `vispy/utils`.
 
 The only case where a 2.x/3.x compatible codebase is problematic (in my experience (Almar)), is catching exception objects. The way that has worked for me in other projects is:
 

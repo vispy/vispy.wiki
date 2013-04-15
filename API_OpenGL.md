@@ -54,7 +54,7 @@ This example displays a triangle with a gradient of colors between each corner.
 3. Assign buffer data to shader attributes
 4. Draw primitives
 
-        import pyvis.opengl as opengl
+        import vispy.opengl as opengl
 
         def init_gl():
             program = opengl.ShaderProgram(

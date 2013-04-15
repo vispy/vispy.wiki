@@ -1,4 +1,4 @@
-In Pyvis we are going to rely heavily on shaders, and want to expose to users an easy way to use their own shading code (GLSL).
+In vispy we are going to rely heavily on shaders, and want to expose to users an easy way to use their own shading code (GLSL).
 
 ## Rationale
 
