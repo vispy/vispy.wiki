@@ -13,6 +13,7 @@ Meta
 API specification
 -----------------
 
+  * [Style guide](wiki/API_Guide)
   * [OpenGL wrapper](wiki/API_OpenGL)
   * [Shader system](wiki/API_Shaders)
   * [Visuals layer](wiki/API_Visuals)
