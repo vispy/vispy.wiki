@@ -19,7 +19,7 @@ Any other dependencies should be considered very carefully, including availabili
 
 If possible, avoid using any compiled code (shaders excluded). This helps to ensure the library is accessible and easy to develop for all, and reduces the workload for packaging.
 
-ak: we should consider using Cython for intensive algorithms
+ak: we should consider using Cython or Numba for intensive algorithms. The latter would allow for an elegant (though slow) fallback to pure Python.
 
 ## Thin Framework
 
