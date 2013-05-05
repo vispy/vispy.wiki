@@ -64,3 +64,53 @@ I prefer the middle one, but the last one makes sense as well.
 
 Use of private attributes should ideally be limited to within the class that defines them and classes that are defined in the same module. Private attributes are in no way part of the public API.
 
+
+### Code structure and comments
+
+Each module should contain different code sections: imports, different groups of classes and functions, etc. Putting salient comments to separate these sections make the code easier to read. We could use for example the following code section headers:
+
+    # -----------------------------------------------------------------------------
+    # Code section
+    # -----------------------------------------------------------------------------
+
+There should be 77 dashes so that the total number of characters per line is 79 (PEP8 recommandation). 
+
+The first section header should be `# Imports` with all imports in the following order:
+
+  * native Python modules
+  * third-party modules
+  * vispy modules
+
+A docstring explaining what the module does must appear before the first Imports section.
+
+Within a class containing many methods, we can also put subsections like this:
+
+    class A(object):
+        """Docstring..."""
+        
+        # Foo methods
+        # -----------
+        def foo1(self):
+            pass
+            
+        def foo2(self):
+            pass
+        
+        
+        # Bar methods
+        # -----------
+        def bar1(self):
+            pass
+        
+Comments should always start with a capital letter and end with a dot:
+
+    # We do this because we need to.
+    self.do_this()
+
+
+### Unit tests
+
+We should write as many unit tests as possible and target a high test coverage. Every sub-package must contains a `tests` subfolder with a `__init__.py` file, and a `test_mymodule.py` for each `mymodule.py` module in the sub-package. Each `test_mymodule.py` module should contain one or several `test_xxx` functions. Fixtures `setup` and `teardown` can be defined in the test modules or in the `tests` folder.
+
+
+
