@@ -57,7 +57,7 @@ Here are a few ways to use properties, we should pick one and use that throughou
          def bar(self, value):
               self._bar = value
 
-I prefer the middle one, but the last one makes sense as well.
+[AK] I prefer the middle one, but the last one makes sense as well.
 
 
 ### Private stuff
