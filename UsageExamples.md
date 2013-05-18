@@ -11,6 +11,7 @@ The API should make it easy to implement the following scenario. When panning, t
 
 This requires the event system to support several frame updates after the end of a user action.
 
+[LC] This is supported by the current event API.
 
 [CR] Dynamic sampling
 ---------------------
@@ -110,6 +111,7 @@ It should be possible to use the library to design and layout publishable figure
 There should exist a mechanism which allows any visual to be projected onto an arbitrary, non-rectilinear coordinate system. Since this is a relatively rare use-case, the mechanism should not interfere with the simplicity or performance of the common, rectilinear case. The coordinate projection itself should be defined in a specialized Visual such that its children specify their data in the untransformed coordinate system and the projection Visual orchestrates the conversion to rectilinear coordinates. An example scenegraph tree might look like:  scene -> polar projector -> plot line. In this case, the plot line specifies its data in polar coordinates and the projector converts the line to rectilinear coordinates (possibly involving data resampling?).
 
 [CR] Would this system handle 3D too?
+[LC] Tentatively yes; I don't see any reason to exclude 3D transforms from this facility.
 
 
 [LC] Scenegraph items that modify scene processing
@@ -145,3 +147,8 @@ It should be possible to copy / reuse / serialize visuals to provide a variety o
 ----------------------------------------------------------
 
 Not to specify one particular thing that I'd want, but more of an overall idea ... I'd like to be able to apply different volume rendering techniques, perhaps also customize these and somehow make them interactive. Render these together with other visuals (e.g. meshes or lines that represent segmentations or navigational information). The different objects may be partially transparent, which should be handled correctly (at least visually). Oh, and I want this in an augmented/virtual reality setting using a head-mounted display; so in stereo and framerates near 50Hz.
+
+[LC] Stereo display
+-------------------
+
+Would like to be able to take any Canvas and render it with a variety of stereoscopic methods: using left/right OpenGL buffers, red/blue anaglyph, side-by-side display, etc. It would be nice to provide some VR functionality with this--generate projection matrices by specifying eye locations + display location (this should allow variable interocular distance and oblique viewing angles).
