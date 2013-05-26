@@ -10,16 +10,28 @@ Overview
 This layer encapsulates raw OpenGL 2.0 features in a simpler object-oriented interface.
 
 
-Ideas
------
+Features
+--------
 
-Many OpenGL objects should be enabled before use, and disabled afterwards. This smells like a context handler! I propose something like this:
-   
-    def paint(self):
-        with enable(shader, texture):
-            ... OpenGL calls go here
+* ShaderProgram class
+    * Links multiple Shaders together
+    * Provides easy access (read/write) to attributes and uniforms
+    * Nicely formatted error messages
+    * Introspection--anything OpenGL will tell us about the shader should be wrapped (uniform/attribute names and types, function signatures, etc.)
+    * Debugging support--easy mechanism for returning data from GPU
+* VertexShader & FragmentShader classes
+    * Automatic shader compiling
+* VertexBuffer class
+    * Automatic conversion from numpy arrays
+    * 'View' objects for accessing (read/write) specific fields or sub-regions of the buffer
+    * glMapBuffer support
+    * Appendable
+* Texture class
+    * Image handling for standard texture use--image/video display
+    * For passing arbitrary arrays to shaders (like Nicolas's Collection class). This will be a common use case; needs to be as painless as possible
+* Picking support (occlusion queries: http://www.opengl.org/registry/specs/ARB/occlusion_query.txt)
+* Render to texture
 
-There are some loose ends, how to set the index of the textures, for instance, or how to define the uniforms. But something along these lines would be very helpful.
 
 Interface
 ---------
