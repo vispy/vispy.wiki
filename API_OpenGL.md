@@ -99,7 +99,7 @@ This example displays a triangle with a gradient of colors between each corner.
                 glDrawArrays(GL_LINE_STRIP, 0, len(vbo))
 
 
-### Example 3:
+### Example 3: Image class using a texture
    
     class Image(Visual):
         def __init__(self, data):
