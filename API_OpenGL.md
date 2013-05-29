@@ -99,7 +99,17 @@ This example displays a triangle with a gradient of colors between each corner.
                 glDrawArrays(GL_LINE_STRIP, 0, len(vbo))
 
 
-
+### Example 3:
+   
+    class Image(Visual):
+        def __init__(self, data):
+            self._texture = Texture2D()
+            self._texture.set_data(data)
+            self._progam = ShaderProgram(vertexAaShader, fragmentAAShader)
+            self._vertices = ...
+        def paint(self):
+            with enable(self._texture, self._program):
+                self._vertices.draw()  # or something similar
 
 Full specification
 ------------------
