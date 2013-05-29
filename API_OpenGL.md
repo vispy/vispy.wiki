@@ -30,10 +30,10 @@ Features
     * 'View' objects for accessing (read/write) specific fields or sub-regions of the buffer
     * glMapBuffer support
     * Appendable
-* Texture class
+* Texture classes (1D, 2D, 3D, cube?)
     * Image handling for standard texture use--image/video display
     * For passing arbitrary arrays to shaders (like Nicolas's Collection class). This will be a common use case; needs to be as painless as possible
-* Picking support 
+* Picking support (AK: depends on implementation whether this fits in this layer.)
    * Perhaps with occlusion queries: http://www.opengl.org/registry/specs/ARB/occlusion_query.txt
    * Perhaps with a pre-render pass in which all pickable objects are drawn in a specific color
 * Render to texture (FBO)
