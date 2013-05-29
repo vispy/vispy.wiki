@@ -13,6 +13,9 @@ This layer encapsulates raw OpenGL 2.0 features in a simpler object-oriented int
 Features
 --------
 
+* Make OpenGL API not suck
+    * Object-oriented access to GL objects
+    * No global variables--user never needs to bind() anything (LC: I _think_ this is possible without making any assumptions about the way GL API is used. Any counterexamples?)
 * ShaderProgram class
     * Links multiple Shaders together
     * Provides easy access (read/write) to attributes and uniforms
