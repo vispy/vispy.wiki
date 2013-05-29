@@ -15,7 +15,7 @@ Features
 
 * Make OpenGL API not suck
     * Object-oriented access to GL objects
-    * No global variables--user never needs to bind() anything (LC: I _think_ this is possible without making any assumptions about the way GL API is used. Any counterexamples?)
+    * No global variables--user never needs to bind() anything (context managers, hooray!) (LC: I _think_ this is possible without making any assumptions about the way GL API is used. Any counterexamples?)
 * ShaderProgram class
     * Links multiple Shaders together
     * Provides easy access (read/write) to attributes and uniforms
@@ -91,7 +91,7 @@ This example displays a triangle with a gradient of colors between each corner.
             vbo = Buffer(vertex_data)
 
         def paint_gl():
-            with program:
+            with enable(program, vbo):
                 ## program takes care of locating/setting attributes, while
                 ## vbo takes care of finding correct offset, stride, and data type
                 program['in_position'] = vbo['pos']
