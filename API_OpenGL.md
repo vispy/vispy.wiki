@@ -21,6 +21,7 @@ Features
     * Debugging support--easy mechanism for returning data from GPU
 * VertexShader & FragmentShader classes
     * Automatic shader compiling
+    * Simple way to combine multiple parts of code, allowing for code addition and code templating.
 * VertexBuffer class
     * Automatic conversion from numpy arrays
     * 'View' objects for accessing (read/write) specific fields or sub-regions of the buffer
@@ -29,8 +30,10 @@ Features
 * Texture class
     * Image handling for standard texture use--image/video display
     * For passing arbitrary arrays to shaders (like Nicolas's Collection class). This will be a common use case; needs to be as painless as possible
-* Picking support (occlusion queries: http://www.opengl.org/registry/specs/ARB/occlusion_query.txt)
-* Render to texture
+* Picking support 
+   * Perhaps with occlusion queries: http://www.opengl.org/registry/specs/ARB/occlusion_query.txt
+   * Perhaps with a pre-render pass in which all pickable objects are drawn in a specific color
+* Render to texture (FBO)
 
 
 Interface
