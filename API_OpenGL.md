@@ -116,4 +116,41 @@ Full specification
 
 ### `VertexBuffer` class
 
-...
+### `Texture` class
+
+    class Texture:
+        
+       def _enable(self):
+           # will be called from a context manager (e.g. the enable() function)
+           # no bind() method!
+
+       def _disable(self):
+           # dito
+
+       def set_data(self, data, rect=None):
+           # accept a numpy array, upload to opengl
+           # raise useful exception if data does not fit or if only 2**N size is allowed (on old systems)
+           # allow setting subimage by giving a rectangle
+
+      def destroy():
+          # Remove the texture from opengl
+          # is also called from __del__ method or a class that wraps a Texture object
+          # typically the user does not need this.
+       
+      @property  # read+wrie
+      def minmagfilter(self):
+          # accept a constant/enum or a string, or both?
+      
+      @property  # read+wrie
+      def wrapmode(self):
+          # accept a constant/enum or a string, or both?
+
+    class Texture1D(Texture):
+        pass
+    class Texture2D(Texture):
+        pass
+    class Texture3D(Texture):
+        pass
+    
+    
+
