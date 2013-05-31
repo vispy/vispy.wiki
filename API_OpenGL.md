@@ -121,10 +121,13 @@ Full specification
     class Texture:
        def __init__(self, ...):
            # Can be instantiated a few ways:
-               * Texture(shape, GL_Type)
-               * Texture(shape, dtype)
-               * Texture(data)
+               * Texture(shape, GL_Type, data_format, internal_format, target, level)
+               * Texture(shape, dtype, data_format, internal_format)
+               * Texture(data, data_format, internal_format)
            # If data is provided, it is automatically queued for upload.
+           # If data_format or internal_format are unspecified, can we guess something appropriate?
+           # If target is unspecified, we can probably guess it (but for example, GL_TEXTURE_1D_ARRAY
+             must be specified manually)
  
        def _enable(self):
            # will be called from a context manager (e.g. the enable() function)
