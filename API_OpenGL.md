@@ -119,7 +119,13 @@ Full specification
 ### `Texture` class
 
     class Texture:
-        
+       def __init__(self, ...):
+           # Can be instantiated a few ways:
+               * Texture(shape, GL_Type)
+               * Texture(shape, dtype)
+               * Texture(data)
+           # If data is provided, it is automatically queued for upload.
+ 
        def _enable(self):
            # will be called from a context manager (e.g. the enable() function)
            # no bind() method!
@@ -127,23 +133,37 @@ Full specification
        def _disable(self):
            # dito
 
-       def set_data(self, data, rect=None):
+       def set_data(self, data, rect=None, deferred=True):
            # accept a numpy array, upload to opengl
            # raise useful exception if data does not fit or if only 2**N size is allowed (on old systems)
            # allow setting subimage by giving a rectangle
+           # allow deferred uploads--the data is not uploaded until it is actually needed.
+             This allows the texture to be updated repeatedly between repaints without
+             incurring any extra upload cost.
 
-      def destroy():
-          # Remove the texture from opengl
-          # is also called from __del__ method or a class that wraps a Texture object
-          # typically the user does not need this.
+       def destroy():
+           # Remove the texture from opengl
+           # is also called from __del__ method or a class that wraps a Texture object
+           # typically the user does not need this.
        
-      @property  # read+wrie
-      def minmagfilter(self):
-          # accept a constant/enum or a string, or both?
+       @property  # read+wrie
+       def minmagfilter(self):
+           # accept a constant/enum or a string, or both?
       
-      @property  # read+wrie
-      def wrapmode(self):
-          # accept a constant/enum or a string, or both?
+       @property  # read+wrie
+       def wrapmode(self):
+           # accept a constant/enum or a string, or both?
+
+       @property  # read+wrie
+       def wrapmode(self):
+           # accept a constant/enum or a string, or both?
+
+       # further properties:
+           * TEXTURE_BASE/MAX_LEVEL
+           * TEXTURE_BORDER_COLOR
+           * TEXTURE_LOD_BIAS
+           * TEXTURE_MIN/MAX_LOD
+           * TEXTURE_SWIZZLE_*
 
     class Texture1D(Texture):
         pass
