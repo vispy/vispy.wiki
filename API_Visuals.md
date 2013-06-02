@@ -17,7 +17,7 @@ Visual classes are divided into two categories:
 Transformations
 ---------------
 
-As much as possible, all visuals should support arbitrary, user-defined coordinate transformations. 
+As much as possible, all visuals should support arbitrary, user-defined coordinate transformations. These may come in the form of vertex shaders or python functions (generally, both should be available).
 
 Optimization
 ------------
