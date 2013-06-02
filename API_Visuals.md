@@ -10,10 +10,14 @@ Overview
 Visual classes are divided into two categories: 
 
 * _low-level visuals_ are responsible only for translating data into graphics. This means taking care of most OpenGL calls, preparing data and sending it to the GPU, supporting user-defined transformations, and supporting a range of optimization modes. These may be used in the absence of a scenegraph. For example: lines, triangles, particles, images.
-* _high-level visuals_ are scenegraph objects that generally make use of one or more low-level visuals (although they are permitted to make their own OpenGL calls directly, if desired).  For example: surface plots, histograms, combined line+marker+errorbar plots, etc.
+* _high-level visuals_ are scenegraph objects that generally make use of one or more low-level visuals (although they are permitted to make their own OpenGL calls directly, if desired). High-level visuals provide more data management and analysis than low-level. They provide a more 'forgiving' API--whereas low-level visuals may require a particular data format, high-level visuals 'just work' with any reasonable data.  For example: surface plots, histograms, spectrograms, combined line+marker+errorbar plots, etc.
 
-[Should one of these categories be given different names entirely?]
+[Should one of these categories be given a different name entirely?]
 
+Transformations
+---------------
+
+As much as possible, all visuals should support arbitrary, user-defined coordinate transformations. 
 
 Optimization
 ------------
