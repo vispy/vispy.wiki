@@ -18,7 +18,12 @@ Visual classes are divided into two categories:
 Low-level Visuals
 -----------------
  
-Low-level visuals are primarily concerned with the difficult task of getting data on-screen with a variety of constraints: visual appearance, performance, latency, and memory usage. In general, all of these constraints interact. If we optimize for best visual appearance, we are usually forced to give up performance, latency, and memory efficiency. If we optimize for latency (time duration from arrival of new data to display on-screen), we may need to sacrifice appearance, performance, and memory usage, and so on. 
+Low-level visuals are primarily concerned with the difficult task of getting data on-screen with a variety of constraints: visual appearance, performance, latency, and memory usage. In general, all of these constraints interact. If we optimize for best visual appearance, we are usually forced to give up performance, latency, and memory efficiency. If we optimize for latency (time duration from arrival of new data to display on-screen), we may need to sacrifice appearance, performance, and memory usage, and so on.
+
+Thus, we have two possibilities to choose from:
+
+* Each Visual implements multiple rendering pipelines and selects the best one based on user-specified criteria (eg, user wants to maximize quality and minimize latency at the cost of performance and memory).
+* Each Visual implements a single rendering pipeline, and it is the job of high-level Visuals (or the user) to decide which low-level Visuals to select from. 
 
 
 
