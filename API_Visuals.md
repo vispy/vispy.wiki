@@ -15,15 +15,21 @@ Visual classes are divided into two categories:
 [Should one of these categories be given different names entirely?]
 
 
-Low-level Visuals
------------------
+Optimization
+------------
  
-Low-level visuals are primarily concerned with the difficult task of getting data on-screen with a variety of constraints: visual appearance, performance, latency, and memory usage. In general, all of these constraints interact. If we optimize for best visual appearance, we are usually forced to give up performance, latency, and memory efficiency. If we optimize for latency (time duration from arrival of new data to display on-screen), we may need to sacrifice appearance, performance, and memory usage, and so on.
+Visuals are primarily concerned with the difficult task of getting data on-screen with a variety of constraints: visual appearance, performance (frame rate for drawing static data already residing in VRAM), latency (time duration from arrival of new data to display on-screen), and memory usage (both RAM and VRAM). In general, all of these constraints interact. If we optimize for best visual appearance, we are usually forced to give up performance, latency, and memory efficiency. If we optimize for latency, we may need to sacrifice appearance, performance, and memory usage, and so on.
 
-Thus, we have two possibilities to choose from:
+Thus, we have two architectural possibilities to choose from:
 
-* Each Visual implements multiple rendering pipelines and selects the best one based on user-specified criteria (eg, user wants to maximize quality and minimize latency at the cost of performance and memory).
-* Each Visual implements a single rendering pipeline, and it is the job of high-level Visuals (or the user) to decide which low-level Visuals to select from. 
+* Each Visual implements multiple rendering pipelines and selects the best one based on some criteria.
+* Each Visual implements a single rendering pipeline, and it is the job of high-level Visuals (or the user) to decide which low-level Visuals to select from.
+
+..and in either case, pipelines may be selected based on a few different criteria:
+
+* user input (eg, user requests highest possible quality of lowest possible latency)
+* data heuristics (we guess which method to use based on the properties of the data)
+* rendering heuristics (we monitor performance and adjust as needed to keep the interface responsive)
 
 
 
@@ -42,5 +48,4 @@ Examples
 
 Full specification
 ------------------
-
 
