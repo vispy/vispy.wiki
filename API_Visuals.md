@@ -23,14 +23,13 @@ Visuals are primarily concerned with the difficult task of getting data on-scree
 Thus, we have two architectural possibilities to choose from:
 
 * Each Visual implements multiple rendering pipelines and selects the best one based on some criteria.
-* Each Visual implements a single rendering pipeline, and it is the job of high-level Visuals (or the user) to decide which low-level Visuals to select from.
+* Each low-level Visual implements a single rendering pipeline, and it is the job of high-level Visuals (or the user) to decide which low-level Visuals to select from.
 
 ..and in either case, pipelines may be selected based on a few different criteria:
 
-* user input (eg, user requests highest possible quality of lowest possible latency)
+* user input (eg, user requests highest possible quality or lowest possible latency)
 * data heuristics (we guess which method to use based on the properties of the data)
 * rendering heuristics (we monitor performance and adjust as needed to keep the interface responsive)
-
 
 
 Interface
