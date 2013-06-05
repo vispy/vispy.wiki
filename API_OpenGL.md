@@ -144,7 +144,7 @@ Full specification
              This allows the texture to be updated repeatedly between repaints without
              incurring any extra upload cost.
 
-       def destroy():
+       def destroy(): # or clear() sounds a bit more friendly
            # Remove the texture from opengl
            # is also called from __del__ method or a class that wraps a Texture object
            # typically the user does not need this.
@@ -153,10 +153,6 @@ Full specification
        def minmagfilter(self):
            # accept a constant/enum or a string, or both?
       
-       @property  # read+wrie
-       def wrapmode(self):
-           # accept a constant/enum or a string, or both?
-
        @property  # read+wrie
        def wrapmode(self):
            # accept a constant/enum or a string, or both?
@@ -175,5 +171,21 @@ Full specification
     class Texture3D(Texture):
         pass
     
+    class LazyTexture(Texture):
+        # I don't think we need an extra class, but here I write it
+        # as a subclass to indicate/explore what would be needed extra.
+        
+        def set_data(self, data, rect=None, deferred=True):
+            if deferred:
+                # Store references, which are cleared after data is uploaded to opengl. 
+                self._pending_data = data  # Cannot be a weakref
+                self._pending_rect = rect
+            else:
+                # Called from _enable method if data is pending
+                # Upload data, etc. Errors with regard to invalid data etc. are raised *now*,
+                # which will usually be in a paint callback
+       
+        def clear(self):
+            # Remove texture from OpenGl memory. Context need to be current.
     
 
