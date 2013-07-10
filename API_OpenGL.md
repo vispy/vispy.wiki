@@ -126,10 +126,32 @@ Done (more or less).
 ### `FrameBuffer` class
 
 ### `Shader` class
-
+    
     class Shader:
-       def __init__(self):
-           pass
+        def __init__(self, type, source=None):
+          if source is not None:
+              self.set_source(source)
+
+        def _compile(self):
+           # private method called by shaderProgram at the right time
+
+        def set_source(self, source):
+            ....
+        
+        def add_source(self, source):
+            ... for later 
+
+    class FragmentShader(Shader):
+        def __init__(self, source):
+            Shader.__init__(self, gl.GL_FRAGMENT_SHADER)
+    
+    Dito for VertexShader
+
+    class ShaderProgram:
+       def __init__(self, *shaders):
+           self._shaders = []
+           for shader in shaders:
+               self.add_shader(shader)
 
        def _enable(self):
            # will be called from a context manager (e.g. "with shader")
@@ -140,25 +162,21 @@ Done (more or less).
        def _disable(self):
            # dito
        
-       def set_vertex_shader(self, source, deferred=True):
-           ...
-       
-       def set_fragment_shader(self, source, deferred=True):
-           ...
-       
-       def add_vertex_shader(self, source, deferred=True):
-           # Later we may want a way to template shaders,
-           # so that we can reuse snippets of code.
-       
-       def add_fragment_shader(self, source, deferred=True):
-           # Later we may want a way to template shaders,
-           # so that we can reuse snippets of code.
-    
        def delete():
            # Remove the program and shaders from opengl
            # is also called from __del__ method.
            # typically the user does not need this.
-       
+      
+      def add_shader(self, shader):
+          self._shaders.append(shader)
+          ...
+      
+      def get_vertex_shader(self, index=0):
+          # Pick index-th shader from self._shader that is a Vertex shader
+      
+      def get_fragment_shader(self, index=0):
+          # Pick index-th shader from self._shader that is a Fragment shader
+      
       def set_uniform(self, *arg):
           ... # Deal with lazy as well as direct mode.
       
