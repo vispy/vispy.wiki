@@ -1,3 +1,5 @@
+_The project was named vispy!_
+
 Our project needs a name. Selecting a name is often a time-consuming process because four people will never all like the same name at the same time. To speed this up, I suggest we use these criteria for choosing a name, in order of importance:
 
 1. The name is not similar to any trademarked software (required).
