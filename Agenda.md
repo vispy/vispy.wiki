@@ -14,8 +14,26 @@ These layers should be handled in priority (by decreasing order):
 
 Also: building a unit testing framework for the low-level layers.
 
+## Topics to discuss and work at during EuroScipy
 
-## List of topics to discuss
+(more or less in order of importance)
+
+  * [AK] Scope:
+      * Should vispy be pure Python?
+      * Integration with our respective toolkits
+      * -> Or focus on the visuals layer and beyond?
+  * [AK] Visuals layer
+  * [AK] Where does the scenegraph go?
+  * [AK] Shader chaining/templating
+  * [AK] vispy and skimage (skimage people also have a sprint):
+      * Data types for pointset, aarray, mesh? 
+      * Can we become default visalization tool for skimage? 
+  * [AK] Should we write our own OpenGL wrapper (i.e. not depend on PyOpenGL)
+  * [AK] How can we make use of ANGLE (on Windows)?
+  * [AK] How can we move towards a browser backend?
+
+
+## List of topics to discuss over time
 
 Here's a lot of topics to discuss (more or less in order). Please add topics to this list (please put your initials in front).
 
