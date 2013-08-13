@@ -30,6 +30,8 @@ Also: building a unit testing framework for the low-level layers.
       * What would be needed to make Vispy a visalization tool for skimage?
   * [AK] How can we make use of ANGLE (on Windows)?
   * [AK] How can we move towards a browser backend?
+  * [CR] What would be needed to make Vispy a visalization tool for matplotlib? 
+  * [CR] How to write unit tests for the OOGL layer?
 
 
 ## List of topics to discuss over time
