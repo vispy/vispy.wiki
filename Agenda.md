@@ -27,8 +27,7 @@ Also: building a unit testing framework for the low-level layers.
   * [AK] Shader chaining/templating
   * [AK] vispy and skimage (skimage people also have a sprint):
       * Data types for pointset, aarray, mesh? 
-      * Can we become default visalization tool for skimage? 
-  * [AK] Should we write our own OpenGL wrapper (i.e. not depend on PyOpenGL)
+      * What would be needed to make Vispy a visalization tool for skimage?
   * [AK] How can we make use of ANGLE (on Windows)?
   * [AK] How can we move towards a browser backend?
 
