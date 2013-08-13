@@ -3,7 +3,6 @@ Meta
 
   * [Overview of the project](wiki/Overview)
   * [Scope of the project](wiki/Scope)
-  * [Project name](wiki/Project-Name)
   * [Agenda](wiki/Agenda)
   * [Design principles](wiki/DesignPrinciples)
   * [Use cases](wiki/UseCases)
