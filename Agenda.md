@@ -32,6 +32,9 @@ Also: building a unit testing framework for the low-level layers.
   * [AK] How can we move towards a browser backend?
   * [CR] What would be needed to make Vispy a visalization tool for matplotlib? 
   * [CR] How to write unit tests for the OOGL layer?
+  * [NR] Code review and good practice
+  * [NR] Start organizing examples/data/etc
+  * [NR] Many questions around corner cases for shader/VBO
 
 
 ## List of topics to discuss over time
