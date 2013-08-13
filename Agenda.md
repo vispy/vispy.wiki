@@ -35,6 +35,8 @@ Also: building a unit testing framework for the low-level layers.
   * [NR] Code review and good practice
   * [NR] Start organizing examples/data/etc
   * [NR] Many questions around corner cases for shader/VBO
+  * [NR] High-level API "a la matplotlib" (compatible ?)
+
 
 
 ## List of topics to discuss over time
