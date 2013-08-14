@@ -28,5 +28,8 @@ The VisPy could receive user events, and output GL commands to send to OpenGL. W
 
 Note the similarity with the offline approach. We may need to think about a nice abstract and general way of representing the "user events ==> GL commands" transformation in VisPy.
 
+There's also a difference with Matplotlib where the rendering happens on the Python side. The drawback is the bandwith: a bitmap image needs to be sent at every time step, which is slow. I'm not sure about the performance of the Web backend in Matplotlib at this point. A sophisticated compression method (based on successive image differences?) might help.
+
+With the method described here, only a small amount of information needs to be sent back and forth between Python and Javascript: the user events on one end (e.g. delta mouse position, etc.), and a small GL command on the other end (e.g. only glUniform for zooming/panning in a plot, as there's no need to update the data in general). Both bandwith and latency should be satisfying.
 
 
