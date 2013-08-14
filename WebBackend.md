@@ -32,4 +32,4 @@ There's also a difference with Matplotlib where the rendering happens on the Pyt
 
 With the method described here, only a small amount of information needs to be sent back and forth between Python and Javascript: the user events on one end (e.g. delta mouse position, etc.), and a small GL command on the other end (e.g. only glUniform for zooming/panning in a plot, as there's no need to update the data in general). Both bandwith and latency should be satisfying.
 
-
+What's more, the Python server could run on a different machine **which would not need OpenGL** (e.g. headless server). The rendering would only occur client-side. This could also enable multi-user scenarios.
