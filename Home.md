@@ -27,5 +27,5 @@ Technical topics
   * [Notes about the window manager](wiki/GLWindow)
   * [Integration with IPython](wiki/IPythonintegration)
   * [Notes about shading code templating](wiki/ShaderTemplating)
-  * [Notes about browser integration](wiki/BrowserIntegration)
-
+  * [Notes about a possible web-based backend](wiki/WebBackend)
+  * [Older notes about browser integration](wiki/BrowserIntegration)
