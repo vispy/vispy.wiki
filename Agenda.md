@@ -22,21 +22,23 @@ Also: building a unit testing framework for the low-level layers.
       * Should vispy be pure Python?
       * Integration with our respective toolkits
       * -> Or focus on the visuals layer and beyond?
+  * OOGL layer:
+    * [CR] How to write unit tests for the OOGL layer?
+    * [AK] Review / cleanup
+    * [AK] Work on remaining tasks
+  * [NR] Code review and good practice
+  * [NR] Start organizing examples/data/etc
+  * [NR] Many questions around corner cases for shader/VBO
   * [AK] Visuals layer
+  * [NR] High-level API "a la matplotlib" (compatible ?)
   * [AK] Where does the scenegraph go?
   * [AK] Shader chaining/templating
   * [AK] vispy and skimage (skimage people also have a sprint):
       * Data types for pointset, aarray, mesh? 
       * What would be needed to make Vispy a visalization tool for skimage?
+  * [CR] What would be needed to make Vispy a visalization tool for matplotlib? 
   * [AK] How can we make use of ANGLE (on Windows)?
   * [AK] How can we move towards a browser backend?
-  * [CR] What would be needed to make Vispy a visalization tool for matplotlib? 
-  * [CR] How to write unit tests for the OOGL layer?
-  * [NR] Code review and good practice
-  * [NR] Start organizing examples/data/etc
-  * [NR] Many questions around corner cases for shader/VBO
-  * [NR] High-level API "a la matplotlib" (compatible ?)
-
 
 
 ## List of topics to discuss over time
