@@ -69,3 +69,11 @@ After we have reached some form of agreement on a certain topic, the summary (de
     * Follow PEP 8 recommendations
     * Documentation in Sphinx
     * Prefer properties/attributes over get/set style methods
+
+## Who works on what
+
+  * [AK]
+  * [LC]
+  * [NR]
+  * [CR] unit tests, code quality, examples, web backend
+
