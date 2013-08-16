@@ -73,7 +73,7 @@ After we have reached some form of agreement on a certain topic, the summary (de
 ## Who works on what
 
   * [AK]
-  * [LC]
+  * [LC] visuals, scenegraph, stylesheets
   * [NR]
   * [CR] unit tests, code quality, examples, web backend
 
