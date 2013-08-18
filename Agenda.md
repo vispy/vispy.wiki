@@ -27,8 +27,10 @@ Also: building a unit testing framework for the low-level layers.
     * [AK] Review / cleanup
     * [AK] Work on remaining tasks
     * [AK] Collection class
+    * [AK] Fix incompatibilities of OpenGL vs ES 2.0
   * [NR] Code review and good practice
   * [NR] Start organizing examples/data/etc
+  * [AK] Website, docs, examples, domain names: where to put and host
   * [NR] Many questions around corner cases for shader/VBO
   * [AK] Visuals layer
   * [NR] High-level API "a la matplotlib" (compatible ?)
