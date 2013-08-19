@@ -34,6 +34,7 @@ Also: building a unit testing framework for the low-level layers.
   * [NR] Many questions around corner cases for shader/VBO
   * [AK] Visuals layer
   * [NR] High-level API "a la matplotlib" (compatible ?)
+  * [AK] Git repo cleanup
   * [AK] Where does the scenegraph go?
   * [AK] Shader chaining/templating
   * [AK] vispy and skimage (skimage people also have a sprint):
