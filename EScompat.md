@@ -1,4 +1,4 @@
-# Compatibility between normal OpenGL and OpenGL ES 2.0
+# Normal OpenGL vs OpenGL ES 2.0
 
 OpenGL ES 2.0 is designed to be mostly compatible with normal OpenGL.
 At this page we list the incompatibilities. We should try to "fix"
@@ -18,6 +18,11 @@ In ES one can use the `#version` pragma using `#version 100`, since the GLSL spe
 The gold book (p. 79) says that the GLSL ES is more strict on types, and one cannot even do `1 + 1.0`.
 We cannot do much about this one.
 
+## Forloops restrictions
+There are some restrictions on for-loops in GLSL ES, because implementations must be able to unroll them. Most restrictions are ok (e.g. the counter can only be updated in the loop spec). 
+
+However, the number of iterations must be known at compile time. So no uniform for instance!
+
 ### Precision qualifiers 
 (p. 97 and 212)
 
@@ -33,7 +38,7 @@ In ES you need to specify if an extension is used. Is this the case for normal G
 ### The invariant keyword?
 (p.99) of the gold book.
 
-### Memory availabl of uniforms and attributes
+### Memory available of uniforms and attributes
 Memory and the packing mechanisms. I suppose that this is similar in GL, but we should check. (p. 94).
 
 ### Anything else?
