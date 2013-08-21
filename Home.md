@@ -21,7 +21,7 @@ API specification
 
 Technical topics
 ----------------
-
+  * [Incompatibilities between normal OpenGL and ES 2.0](wiki/EScompat)
   * [Methods for antialiasing](wiki/Antialiasing)
   * [Notes about transparency](wiki/Transparency)
   * [Notes about the window manager](wiki/GLWindow)
