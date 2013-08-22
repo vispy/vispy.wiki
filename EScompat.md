@@ -12,19 +12,28 @@ These cases should be clearly documented.
 ## GLSL related
 
 ### Version pragma in GLSL
-In ES one can use the `#version` pragma using `#version 100`, since the GLSL spec is called "OpenGL ES shading language v1.00". However, this version corresponds best with version 1.20 of normal GLSL. So when we run on normal GL we want to use `#version 120`. We can replace these pragmas.
+In ES one can use the `#version` pragma using `#version 100`, since the GLSL spec is called "OpenGL ES shading language v1.00". However, this version corresponds best with version 1.20 of normal GLSL. So when we run on normal GL we want to use `#version 120`. 
+
+Resolution: We can replace these pragmas.
 
 ### Stricter types
 The gold book (p. 79) says that the GLSL ES is more strict on types, and one cannot even do `1 + 1.0`.
-We cannot do much about this one.
+
+Resolution: Take this into account when writing shading code. Not really a problem. We need a *real* ES implementation at some point to test our code.
 
 ### For-loops restrictions
 There are some restrictions on for-loops in GLSL ES, because implementations must be able to unroll them. Most restrictions are ok (e.g. the counter can only be updated in the loop spec). See p. 154,
 
 However, the number of iterations must be known at compile time. So the `N` in `for (i=0; i<N; i++)` should be a constant or literal; it cannot be a uniform or a computed value. It is not clear to me whether it is an error to use a uniform value, or that it simply might not be supported (I'm guessing the latter).
 
+Resolution: Document this (or just refer people to GLSL ES documentation). If people write code for normal GL they can just use any for-loop. And there is a big chance that it will be possible on WebGL as well.
+
+
 ### Indexing uniform arrays
-In the fragment shader uniform arrays cannot be indexed with a computed index. Well, it may be possible, but it is not guaranteed to be possible. (p. 212)
+In the fragment shader uniform arrays cannot be indexed with a computed index. Well, it may be possible, but it is not guaranteed to be possible. (p. 212)  Not that big a problem, I guess.
+
+Resolution: avoid doing this. If really necessary the code may simply not work on real ES.
+
 
 ### Precision qualifiers 
 (p. 97 and 212)
@@ -33,39 +42,61 @@ ES 2.0 provides precision qualifiers so the implementation can reduce power and 
 
 The default precision of a vertex shader is `highp` so no problem here. For the fragment shader, however, there is no default precision for floats, so it should be specified explicitly. With e.g. `precision highp float`. Note that we need to check whether `highp` is supported for fragments and use `mediump` if they are not (`mediump` is guaranteed to be supported).
 
-We can prepend the fragment shader code with the precision qualifier. But we should tell our users not to use precision qualifiers if the code should run on normal OpenGL. Or perhaps we can find and remove the qualifiers?
+Resolution: We can prepend the fragment shader code with the precision qualifier. But we should tell our users not to use precision qualifiers if the code should run on normal OpenGL. Or perhaps we can find and remove the qualifiers?
 
 ### Specifying extensions
-In ES you need to specify if an extension is used. Is this the case for normal GL as well? We can probably prepend these automatically (e.g. `#extension GL_OES_texture_3D : enable`).  
+In ES you need to specify if an extension is used. Is this the case for normal GL as well? 
+
+Resolution: We can probably prepend these automatically (e.g. `#extension GL_OES_texture_3D : enable`).  
 
 ### The invariant keyword?
 (p.99) of the gold book.
 
+Resoultion: need checking. Document if necessary
+
 ### Memory available of uniforms and attributes
 Memory and the packing mechanisms. I suppose that this is similar in GL, but we should check. (p. 94).
 
-### Anything else?
+Resolution: It sorts of means code that uses too many uniforms or attributes will not compile. But my guess is that on WebGL the number of uniforms and attributes would be similar to normal GL.
+
+
+### Builtin functions
 The gold book mentions all the builtin functions. We should check how that matches up with version 1.20 of normal GLSL. 
+
+Resolution: Document all builtin functions.
 
 
 
 ## GL related
 
 ### Non power of two textures
-With ES, a texture can only be non-power of two if the clamping is `GL_TEXTURE_CLAMP_TO_EDGE`, and mipmapping cannot be used (p. 277). That is, unless the GL_OES_texture_npot extension is available (p. 214), which will probably be the case for WEBGL anyway.
+With ES, a texture can only be non-power of two if the clamping is `GL_TEXTURE_CLAMP_TO_EDGE`, and mipmapping cannot be used (p. 277). That is, unless the GL_OES_texture_npot extension is available (p. 214). 
+
+Resolution: On all PC-implementations (e.g. WebGL) this extension will probably be available, so I do not think we have to worry about this one.
 
 ### GL_DITHER is enabled by default in ES
 That is said on p. 17. Although p. 238 says its not. Needs testing I guess.
 
+Resolutions: We can disable it on startup or something.
+
 ### Only one vertex shader and one vertex shader are allowed per program 
 (p. 63 in the gold book, also in the online docs of glAttachShader.)
+
+Resolutions: Either we support an API that really support one of each shader, or we support multiple shaders and warn if more than one is used on real ES 2.0.
 
 ### All attributes are floats
 So no integers or other special types.
 
+Resolution: Does not seem like such a big problem; you can still upload the data in different formats. It's just that in GLSL only float types are allowed. Perhaps we can check for that and warn if necessary.
+
+
 ### Limitations of types for a texture
-In particular, GL_FLOAT is available as an extension. ES has GL_HALF_FLOAT, but PyOpenGL does not know what to do with that. 
+In particular, GL_FLOAT is available as an extension. ES has GL_HALF_FLOAT, but PyOpenGL does not know what to do with that. There are no types to explicitly state that a texture should be stored with float32 precision. 
+
+Resolution: For most use-cases this should not be a problem, but there may be specific cases where it is. If we find this necessary, we can perhaps support GL_RGBA_32F and others on non-ES systems.
+
 
 ### Need to enable point sprites on normal GL
-`GL_POINT_SPRITE` and `GL_VERTEX_PROGRAM_POINT_SIZE`. We can probably detect the use of point sprites by analyzing the shading code and then enabled these if necessary.
- 
+`GL_POINT_SPRITE` and `GL_VERTEX_PROGRAM_POINT_SIZE`. 
+
+Resolution: We can probably detect the use of point sprites by analyzing the shading code and then enabled these if necessary.
