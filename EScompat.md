@@ -8,6 +8,8 @@ real ES 2.0.
 There are cases where the incompatibility cannot really be fixed or hidden.
 These cases should be clearly documented.
 
+Note that quite a few of the incompatibilities are related to shaders and there is a chance that even a real ES 2.0 system will still allow the feature. Especially WebGL, which uses proper hardware when used on a PC anyway (but this needs testing). 
+
 
 ## GLSL related
 
