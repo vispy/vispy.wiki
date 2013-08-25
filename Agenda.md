@@ -20,31 +20,111 @@ Also: building a unit testing framework for the low-level layers.
 
   * [AK] Scope:
       * Should vispy be pure Python?
+            Yes, at least for the beginning. Maybe later: Cython, ctypes, cffi or Numba for tesselation, transparency, etc.
+      * We need a way to draw lots of primitives in a single GL call. glMultiDrawArrays is not part of ES, so we need something else.
+          * Multiple lines: GL_LINES + index buffer and we're fine: no copy during backing.
+          * Multiple lines: GL_LINES + double the number of points (+ extra point at the end of every line?)
+          * (Multiple lines: two GL_LINES calls without index buffer (+ extra point)?)
+          * For GL_LINE_STRIP, maybe a "discard" in the fragment shader, with a varying variable specifying whether we are between two primitives (no integer). Or alpha between primitives.
+          * For GL_TRIANGLE_STRIP, use degenerate triangles between primitives.
+          * With tick lines (GL_TRIANGLES and index buffer), no problem.
+          * TODO: some experiments with that in Vispy.oogl
       * Integration with our respective toolkits
       * -> Or focus on the visuals layer and beyond?
+      * Vispy: real toolkit in the future all-in-one (as soon as visuals layer is ready)
   * OOGL layer:
     * [CR] How to write unit tests for the OOGL layer?
+        * Nicolas started, no need for gl context except for visualization
+            see skimage
     * [AK] Review / cleanup
+        * TODO
     * [AK] Work on remaining tasks
+        * some remaining tasks in OOGL
+        * also for web backend
+        * not priority
     * [AK] Collection class
+        * visuals layer: baking + OpenGL tricks (see above)
     * [AK] Fix incompatibilities of OpenGL vs ES 2.0
+        * put #version automatically
+        * automatically do some glEnable to make like the user is using ES
+        * see wiki page extensions, try to do most of the stuff automatically + documentation
+        * let the user use stuff not in ES (geometry shader), maybe separate namespace with non-ES stuff, or just documentation if not much stuff
+        * add in the wiki the important features in OpenGL 3/4 not at all in ES 2.0 (geometry shaders)
   * [NR] Code review and good practice
+       * style guide
   * [NR] Start organizing examples/data/etc
+       * already started: resources ==> data
+       * aleady github.com/vispy/experimental
+       * how to organize the examples?
+           * OOGL examples separate with Visuals examples, etc.
+           * examples/oogl/, ...?
   * [AK] Website, docs, examples, domain names: where to put and host
+      * add link to http://api.vispy.org/en/latest/examples.html in menu
+      * create automatically screenshots from examples and upload them on the website
   * [NR] Many questions around corner cases for shader/VBO
-  * [AK] Visuals layer
+      * sanitize type: throw exception if attribute does not match VBO (e.g. there should be no possibility to upload array of vec2 if attribute is vec3, and so on)
+      * document VertexBuffer(...)
+      * default ndarray to VBO simply with what we have in nicolas code
+      * ClientArray = inefficient way without VBO
+      * document that * = VBO(array) is better than = array
+  * [AK] Visuals layer (not imported by default, notably in the early versions)
+      * Priority:
+          * Lines
+          * Grid
+          * Marker
+          * General collections      
+      * Text
+      * Mesh
+      * 2D Image
+      * Volume
+      * Bézier curve
+      * NURBS?
+  * Data transformation
+      * We need to design a flexible and clean API to deal with arbitrary transformations between the CPU and GPU
+      * it should come right above the low level visuals layer
+      * should also be done in the shader
+      * normalization of the data like "pixel transfer": scale and bias
+      * look transfo tutorial on matplotlib
   * [NR] High-level API "a la matplotlib" (compatible ?)
-  * [AK] Git repo cleanup
-  * [AK] Where does the scenegraph go?
+      * later, once we have made some experiments on low-level visuals
+      * see scenegraph later
   * [AK] Shader chaining/templating
+      * Luke started this
   * [AK] vispy and skimage (skimage people also have a sprint):
+      * LATER
       * Data types for pointset, aarray, mesh? 
       * What would be needed to make Vispy a visalization tool for skimage?
-  * [CR] What would be needed to make Vispy a visalization tool for matplotlib? 
+  * [CR] What would be needed to make Vispy a backend for matplotlib? 
+      * lowest level in MPL: draw a text, a line, a polygon, linecollection
+      * use the scene graph from MPL and write a VisPy plot from that?
   * [AK] How can we make use of ANGLE (on Windows)?
+      * generate ctypes code from GLES header, use ANGLE
   * [AK] How can we move towards a browser backend?
+      * 1. Batch all GL commands and send them to Javascript at the end of initGL and paintGL. Need to specify the variable dependency between output of GL commands and inputs of following commands.
+      * 2. Communication at each GL command, blocking when an output is required.
+      * 3. OOGL.JS, exact same API than Python, Python-JS communication at a higher level than raw OpenGL.
+      * Do some experiments with 1 and 2.
+  
+TRANSFORMATION
+window: 0-1
+canvas: 0-1
+data: Xmin-Xmax
+pixel: 0px-600px
+  
+1000000-1000010 (64 bits)
+==> a, b
+(-1, +1)
 
 
+PT(X-10000)+10000 != X
+
+
+## TODO
+
+  * [CR] check GL_LINE_STRIP trick to render a lot of small primitives with a single VBO and single call to glDrawArrays (discard or alpha), and check the FPS
+  * [NR] experiment with thick lines
+  
+  
 ## List of topics to discuss over time
 
 Here's a lot of topics to discuss (more or less in order). Please add topics to this list (please put your initials in front).
