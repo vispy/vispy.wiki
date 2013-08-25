@@ -84,6 +84,7 @@ Also: building a unit testing framework for the low-level layers.
       * it should come right above the low level visuals layer
       * should also be done in the shader
       * normalization of the data like "pixel transfer": scale and bias
+      * world wind jitter problem: loss of precision with 32-bit floating points at high values ==> need to normalize the data on the CPU (64 bit) before converting in 32 bit.
       * look transfo tutorial on matplotlib
   * [NR] High-level API "a la matplotlib" (compatible ?)
       * later, once we have made some experiments on low-level visuals
@@ -104,25 +105,6 @@ Also: building a unit testing framework for the low-level layers.
       * 2. Communication at each GL command, blocking when an output is required.
       * 3. OOGL.JS, exact same API than Python, Python-JS communication at a higher level than raw OpenGL.
       * Do some experiments with 1 and 2.
-  
-TRANSFORMATION
-window: 0-1
-canvas: 0-1
-data: Xmin-Xmax
-pixel: 0px-600px
-  
-1000000-1000010 (64 bits)
-==> a, b
-(-1, +1)
-
-
-PT(X-10000)+10000 != X
-
-
-## TODO
-
-  * [CR] check GL_LINE_STRIP trick to render a lot of small primitives with a single VBO and single call to glDrawArrays (discard or alpha), and check the FPS
-  * [NR] experiment with thick lines
   
   
 ## List of topics to discuss over time
