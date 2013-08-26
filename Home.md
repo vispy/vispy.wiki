@@ -14,6 +14,7 @@ API specification
 
   * [Style guide](wiki/API_Guide)
   * [OpenGL wrapper](wiki/API_OpenGL)
+  * [Transforms](wiki/API_Transforms)
   * [Shader system](wiki/API_Shaders)
   * [Visuals layer](wiki/API_Visuals)
   * [Event system](wiki/API_Events)
