@@ -42,6 +42,8 @@ A Transformer defines how data are changed when they're represented in a new coo
 
 A Transformer object contains direct and inverse Python functions to transform a NumPy n*d array from the old to the new coordinate system. The same functions can be obtained in GLSL too so that transformations can be done either on the CPU or GPU.
 
+LC: I have basically the same concept implemented in shaders/transforms.py. There is a Transform class which defines a GLSL function (forward mapping only; usually inverse mapping is not needed on the GPU?) as well as map() and imap() methods which perform the forward/inverse mapping in python. Each Transform subclass may define a different type of transformation such as scale/translate, affine, log, polar, etc. 
+
 ## Defining a transformation
 
 We can specify a transformation with two equations: the direct and indirect formulas, which should be provided in Python and GLSL. For example, the transformation from the canonical base to a cartesian system:
@@ -74,3 +76,12 @@ LC: This is how I organize coordinate systems:
 
 Even though we conceptualize all coordinates as being expressed in one of these coordinate systems, all of the work is in transforming _between_ the systems. Between each system is one or more transformations, and to map a coordinate from one system to another requires mapping through each transformation in the chain, one at a time (although it is often possible to merge together adjacent transformations for efficiency). 
 
+## Chaining transforms
+
+Drawing a visual with the correct transformation requires mapping the visual's data through each of the transformations in the chain until the desired coordinate system is reached (normalized device coords for OpenGL rendering, document coords for SVG/PDF export). Thus each visual is provided a list of transformations (the "chain"), and ideally the GPU will handle all of the transformations. Each transformation defines a single GLSL function; to map data through the entire chain, we must generate GLSL code which calls each function in order (for example, see TransformChain in shaders/transforms.py). It may also be desirable to compute all or part of the transformation on the CPU.
+
+In many cases, it will be necessary for both the vertex and fragment shaders to have access to vertex locations in multiple coordinate systems. To allow this, we may break up the transform chain into multiple pieces to allow access to each coordinate system. For example, consider a plot line with 3px line width. It is possible to represent the mapping from data coordinates to normalized device coordinates with a single transform chain, but the shader program will need some knowledge of the document coordinate system as well in order to correctly interpret the 3px line width. Thus, we would provide the program with _two_ chains--one that maps from data coordinates to document coordinates, and a second mapping from document to normalized device coordinates. 
+
+Since each Transform subclass provides a single GLSL function for performing its transformation, chains of transforms are achieved by generating custom GLSL code which calls each transform function in order. For systems that can link multiple vertex shaders together, we may pre-compile one shader for each Transform and simply link in the necessary transforms when producing the final program. For ES2, only a single vertex shader is allowed, so we would instead simply append the GLSL code for each Transform to the end of the main vertex shader code. In later OpenGL versions (I think beginning in 4), function pointers have been added, which would make it unnecessary to generate any custom GLSL code to achieve transform chaining.
+
+ 
