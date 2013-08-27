@@ -64,4 +64,13 @@ We define the following cartesian systems:
     viewport: -1 to 1, includes zoom/pan
     window: 0 to width/height pixels
 
+LC: This is how I organize coordinate systems:
+
+* **data**: original data, arbitrary coordinates (possibly non-cartesian).
+* **viewport**: position of data within a scale/zoomable viewport. Usually this has cartesian coordinates which are offset relative to the document coordinate system, but shares the same scaling. In the case that a single viewport fills the entire canvas (such as in most of the examples we have written), the offset will be (0,0) and the viewport coordinates are exactly the same as document coordinates.
+* **document**: cartesian coordinate system. Scaled such that values are expressed in physical units (px, cm, etc.). In most cases, the "document" is the Canvas we are drawing into, the origin is at one of the corners of the canvas, and units are in pixels. This is the coordinate system in which line widths, marker sizes, and tick lengths are specified. It is also the coordinate system in which we specify the position and size of viewports (imagine a figure with multiple plots). For export to SVG / PDF, etc., this is the final coordinate system; once data coordinates are mapped to this system, they may be written out to disk.
+* **normalized device coordinates**: (cartesian; -1 to 1). When drawing with openGL, this is the final coordinate system (the values which are ultimately returned by the vertex shader). Usually, the corners of this box (at -1 or 1) will map exactly to the corners of the document. However, extra scaling / translation may take place if the entire document is placed inside a zoomable viewport (for example, imagine writing an application like inkscape/illustrator in which the user may zoom and pan over the document.)
+* **device coordinates**: actual pixel locations on the window. We never deal directly with this coordinate system; OpenGL handles the transformation from normalized device coordinates based on calls to glViewport(). In most (but not all!) cases, the device coordinate system will be the same as the document coordinate system (it is somewhat irritating that we need to convert to normalized device coordinates first).
+
+Even though we conceptualize all coordinates as being expressed in one of these coordinate systems, all of the work is in transforming _between_ the systems. Between each system is one or more transformations, and to map a coordinate from one system to another requires mapping through each transformation in the chain, one at a time (although it is often possible to merge together adjacent transformations for efficiency). 
 
