@@ -44,6 +44,8 @@ A Transformer object contains direct and inverse Python functions to transform a
 
 LC: I have basically the same concept implemented in shaders/transforms.py. There is a Transform class which defines a GLSL function (forward mapping only; usually inverse mapping is not needed on the GPU?) as well as map() and imap() methods which perform the forward/inverse mapping in python. Each Transform subclass may define a different type of transformation such as scale/translate, affine, log, polar, etc. 
 
+CR: we might need the inverse mapping on the GPU for a Grid/Tick visual implemented in the shader, that would need to have access to the data coordinate system (e.g. to show the x=0, y=0 lines)...?
+
 ## Defining a transformation
 
 We can specify a transformation with two equations: the direct and indirect formulas, which should be provided in Python and GLSL. For example, the transformation from the canonical base to a cartesian system:
