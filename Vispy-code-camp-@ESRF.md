@@ -10,9 +10,10 @@
 
 * Talks (1/2 day)
 * Discussions
-  * Things to discuss: ...
+  * Design of visuals layer and scenegraph, transformations, etc.
 * Code
   * [CR] WebGL backend
+  * [AK] Visuals, scenegraph
 
 
 
