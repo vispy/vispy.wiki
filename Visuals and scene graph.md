@@ -12,7 +12,7 @@ Very often, visualization libraries impose a particular way of thinking that is 
    
 This is a strong requirement: if we agree on this, it means that we should *not* have words such as lights, axes, etc. at these levels. Of course, high-level layers such as `plot` will implement these abstractions. But Vispy would have much more impact if it could be used by scientists, game developers, and artists at a level strictly higher than GLOO (visuals and even scene graph).
 
-Here is a crazy idea, which we don't have to think about right now, but that illustrates how I think about the project. We could have vispy stop at the scene graph layer (i.e. it would contain what we have now, + visuals and scene graph). Then, we'd have a *separate* package called *vispy.plot* that would implement scientific plotting features on top of vispy. Maybe one day we'd have *vispy.modelling*, *vispy.game*, etc. We could create a special standalone installer for scientific visualization so that this would be transparent for the scientific user. But a game developer does not necessarily want to ship scientific visualization stuff with his 3D engine.
+Here is a crazy idea, which we don't have to decide right now, but that illustrates how I think about the project. We could have vispy stop at the scene graph layer (i.e. it would contain what we have now, + visuals and scene graph). Then, we'd have a *separate* package called *vispy.plot* that would implement scientific plotting features on top of vispy. Maybe one day we'd have *vispy.modelling*, *vispy.game*, etc. We could create a special standalone installer for scientific visualization so that this would be transparent for the scientific user. But a game developer does not necessarily want to see scientific visualization stuff in his 3D game engine.
 
 
 ## Visuals
@@ -32,7 +32,7 @@ Here is a crazy idea, which we don't have to think about right now, but that ill
 
     * But how to share data between visuals in this case? A possibility: assume a visual expects a NumPy array for a property. Normally, during the visual initialization, a VBO is created and this array is uploaded there. To share data, instead of a NumPy array, we pass an existing VBO instead (defined in another visual). No new VBO is created, the existing VBO is used instead.
 
-* There are built-in visuals, and user-defined visuals.
+* There are **built-in visuals**, and **user-defined visuals**.
 
 * The built-in visuals are:
 
@@ -72,7 +72,13 @@ Here is a crazy idea, which we don't have to think about right now, but that ill
     
 * The `BaseVisual` should be usable by itself in simplest cases. For instance, the default `paint()` method could bind all OpenGL objects, and call `ShaderProgram.draw()`. The BaseVisual could be used to plot e.g. a bunch of points or triangles using GL_POINTS or GL_TRIANGLES, with no antialiasing, rich properties, etc.
 
-* The visual's properties include the *data* describing the visual (NumPy arrays of arbitrary data type, or lists of native Python objects like numbers, tuples, strings...), as well as *options* influencing how it is rendered.
+* The visual's properties include the *data* describing the visual (NumPy arrays of arbitrary data type, or lists of native Python objects like numbers, tuples, strings...), as well as *options* influencing how it is rendered. Example:
+
+    disc = DiscVisual()
+    disc.center = (0., 0.)
+    disc.radius = 20.
+    disc.color = (1., 0., 0.)
+    disc.border = Border(2., style='dashed', color=(0., 0., 1.))
 
 * The `initialize()` method creates the OpenGL objects (VBOs, textures, shaders...) required for rendering the visual. These objects are created using data and options specified by the visual's properties. In particular, the code of the shaders can be modified by these options using a generic templating system that is part of another independent layer.
 
