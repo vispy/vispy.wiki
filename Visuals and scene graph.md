@@ -17,7 +17,7 @@
 
 * Principle 1: a visual is rendered independently from the other visuals. It has no knowledge of the rest of the scene. The inter-visual relations are handled by the *scene graph*, which is another separate layer.
 
-    * But how to share data between visuals in this case??
+    * But how to share data between visuals in this case? A possibility: assume a visual expects a NumPy array for a property. Normally, during the visual initialization, a VBO is created and this array is uploaded there. To share data, instead of a NumPy array, we pass an existing VBO instead (defined in another visual). No new VBO is created, the existing VBO is used instead.
 
 * There are built-in visuals, and user-defined visuals.
 
@@ -57,7 +57,7 @@
     * `initialize()`
     * `paint()`
     
-* The `BaseVisual` should be usable by itself for the most simple cases. For instance, the default `paint()` method could bind all OpenGL objects, and call `ShaderProgram.draw()`. The BaseVisual could be used to plot e.g. a bunch of points or triangles using GL_POINTS or GL_TRIANGLES, with no antialiasing, rich properties, etc.
+* The `BaseVisual` should be usable by itself in simplest cases. For instance, the default `paint()` method could bind all OpenGL objects, and call `ShaderProgram.draw()`. The BaseVisual could be used to plot e.g. a bunch of points or triangles using GL_POINTS or GL_TRIANGLES, with no antialiasing, rich properties, etc.
 
 * The visual's properties include the *data* describing the visual (NumPy arrays of arbitrary data type, or lists of native Python objects like numbers, tuples, strings...), as well as *options* influencing how it is rendered.
 
@@ -81,14 +81,20 @@
 
 ### Technical notes
 
+* TODO
 
-### Things to take into consideration
+### Ideas and things to take into consideration
 
 * See [usage examples](UsageExamples).
     
     * Custom aspect ratio
     * Arbitrary coordinate system transformation
     * Jitter at high zoom/pan level due to single precision floating point issues
+
+* Transformations can happen on the CPU and/or on the GPU. The coordinate system should be synchronized between the CPU and the GPU.
+    
+* Layers like Photoshop (e.g. a 3D scene and a 2D overlay with text and icons) with independent coordinate systems.
+
 
 
 
