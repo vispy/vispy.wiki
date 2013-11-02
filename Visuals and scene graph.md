@@ -12,6 +12,8 @@ Very often, visualization libraries impose a particular way of thinking that is 
    
 This is a strong requirement: if we agree on this, it means that we should *not* have words such as lights, axes, etc. at these levels. Of course, high-level layers such as `plot` will implement these abstractions. But Vispy would have much more impact if it could be used by scientists, game developers, and artists at a level strictly higher than GLOO (visuals and even scene graph).
 
+Here is a crazy idea, which we don't have to think about right now, but that illustrates how I think about the project. We could have vispy stop at the scene graph layer (i.e. it would contain what we have now, + visuals and scene graph). Then, we'd have a *separate* package called *vispy.plot* that would implement scientific plotting features on top of vispy. Maybe one day we'd have *vispy.modelling*, *vispy.game*, etc. We could create a special standalone installer for scientific visualization so that this would be transparent for the scientific user. But a game developer does not necessarily want to ship scientific visualization stuff with his 3D engine.
+
 
 ## Visuals
 
