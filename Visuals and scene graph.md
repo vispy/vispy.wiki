@@ -1,0 +1,83 @@
+* This document contains a few notes about the upcomping visuals and scene graph layers. We outline the scope of these layers and problems that will need to be solved.
+
+* See [usage examples](UsageExamples.md), which absolutely need to be taken into consideration while designing the visuals and scene graph layers.
+
+## Visuals
+
+* Visuals are previously known as "low-level visuals". We should drop this expression. We'll see later if we really need an abstraction for "high-level visuals", and if so, find a name that does not have "visuals" in it!
+
+
+### Definition and scope
+
+* Visuals form an abstraction layer right above GLOO. Whereas GLOO wraps OpenGL in an object-oriented interface, visuals offer an interface that is closer to what the user expects to *see*. They tackle the "what" rather than the "how".
+
+* Broadly speaking, a **visual** is simply a visual object appearing on the scene.
+
+* We should decide about core principles for visuals that will guide us while working on the spec.
+
+* Principle 1: a visual is rendered independently from the other visuals. It has no knowledge of the rest of the scene. The inter-visual relations are handled by the *scene graph*, which is another separate layer.
+
+    * But how to share data between visuals in this case??
+
+* There are built-in visuals, and user-defined visuals.
+
+* The built-in visuals are:
+
+    * DiscVisual (a filled or empty disc, with a border or not)
+    * LineVisual (a line segment, with a width, possible single or double arrow, border style like dashed, dotted...)
+    * LineStripVisual (like LineVisual, but with a succession of points)
+    * TextVisual (antialias, choice of font, color...)
+    * to complete...
+
+* There are two ways of rendering multiple visuals of the same type:
+    
+    * By creating multiple instances of Visual objects and rendering them one by one (slow).
+    * By creating a **Collection** that allows for highly efficient batch rendering. For example, a DiscCollection renders a large number of discs quite efficiently: one VBO for all disc properties, one rendering call (glMulti or an ES-compatible alternative).
+
+* Transformations can be specified either at the Visual level (scaling, rotation around the center of the visual) or at the scene graph level (e.g. in relation to the whole scene or to the other visuals).
+
+
+### Technical notes
+
+* Technically, a visual is an instance of a **visual class** that derives from `BaseVisual`.
+
+* A visual has properties and the following methods at least:
+    
+    * `initialize()`
+    * `paint()`
+    
+* The `BaseVisual` should be usable by itself for the most simple cases. For instance, the default `paint()` method could bind all OpenGL objects, and call `ShaderProgram.draw()`. The BaseVisual could be used to plot e.g. a bunch of points or triangles using GL_POINTS or GL_TRIANGLES, with no antialiasing, rich properties, etc.
+
+* The visual's properties include the *data* describing the visual (NumPy arrays of arbitrary data type, or lists of native Python objects like numbers, tuples, strings...), as well as *options* influencing how it is rendered.
+
+* The `initialize()` method creates the OpenGL objects (VBOs, textures, shaders...) required for rendering the visual. These objects are created using data and options specified by the visual's properties. In particular, the code of the shaders can be modified by these options using a generic templating system that is part of another independent layer.
+
+* The `paint()` method calls OpenGL rendering calls to display the visual. It can use the objects created in `initialize()` as well as the properties.
+
+* The properties should be "intelligent": changing them should trigger the adequate OpenGL commands to update the rendering calls and the underlying OpenGL objects. For example, calling `circle.color = (1., 0., 0.)` in `on_paint()` should change the color instantaneously, without forcing the user to call something like `updateGL()`. This method is called transparently by the visuals layer. One possibility is to use a pure Python traits implementation (see IPython) but that might be overkill.
+
+* Properties that are NumPy arrays should be yet more intelligent. For example, imagine a LineStripVisual with a `points` properties (Npoints x 2 array). Doing `mylinestrip.points[:,1] += 1` should instantaneously update the VBO and the visual object in the scene. Such properties would need to be instances of a custom class (e.g. "ArrayTrait") that overrides `__setitem__`, etc.
+
+
+## Scene graph
+
+### Definition and scope
+
+* The scene graph manages the visuals, their positions, the transformations, the rendering order. It knows which object is at any pixel.
+
+* Think about how the scene graph relates to the [transform API](API_Transforms.md). The transform API could just implement pure functions that are conveniently called from the scene graph.
+
+
+### Technical notes
+
+
+### Things to take into consideration
+
+* See [usage examples](UsageExamples.md).
+    
+    * Custom aspect ratio
+    * Arbitrary coordinate system transformation
+    * Jitter at high zoom/pan level due to single precision floating point issues
+
+
+
