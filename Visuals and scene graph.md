@@ -74,11 +74,11 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
 
 * The visual's properties include the *data* describing the visual (NumPy arrays of arbitrary data type, or lists of native Python objects like numbers, tuples, strings...), as well as *options* influencing how it is rendered. Example:
 
-    disc = DiscVisual()
-    disc.center = (0., 0.)
-    disc.radius = 20.
-    disc.color = (1., 0., 0.)
-    disc.border = Border(2., style='dashed', color=(0., 0., 1.))
+      disc = DiscVisual()
+      disc.center = (0., 0.)
+      disc.radius = 20.
+      disc.color = (1., 0., 0.)
+      disc.border = Border(2., style='dashed', color=(0., 0., 1.))
 
 * The `initialize()` method creates the OpenGL objects (VBOs, textures, shaders...) required for rendering the visual. These objects are created using data and options specified by the visual's properties. In particular, the code of the shaders can be modified by these options using a generic templating system that is part of another independent layer.
 
