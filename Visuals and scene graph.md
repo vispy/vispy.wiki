@@ -1,6 +1,6 @@
 * This document contains a few notes about the upcomping visuals and scene graph layers. We outline the scope of these layers and problems that will need to be solved.
 
-* See [usage examples](UsageExamples.md), which absolutely need to be taken into consideration while designing the visuals and scene graph layers.
+* See [usage examples](UsageExamples), which absolutely need to be taken into consideration while designing the visuals and scene graph layers.
 
 ## Visuals
 
@@ -65,7 +65,7 @@
 
 * The scene graph manages the visuals, their positions, the transformations, the rendering order. It knows which object is at any pixel.
 
-* Think about how the scene graph relates to the [transform API](API_Transforms.md). The transform API could just implement pure functions that are conveniently called from the scene graph.
+* Think about how the scene graph relates to the [transform API](API_Transforms). The transform API could just implement pure functions that are conveniently called from the scene graph.
 
 
 ### Technical notes
@@ -73,7 +73,7 @@
 
 ### Things to take into consideration
 
-* See [usage examples](UsageExamples.md).
+* See [usage examples](UsageExamples).
     
     * Custom aspect ratio
     * Arbitrary coordinate system transformation
