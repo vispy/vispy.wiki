@@ -2,6 +2,17 @@
 
 * See [usage examples](UsageExamples), which absolutely need to be taken into consideration while designing the visuals and scene graph layers.
 
+## Keeping these layers generic
+
+Very often, visualization libraries impose a particular way of thinking that is specific to a given application. For instance, 3D game engines implement abstractions like cameras, lights, maybe a scene graph with different rooms, etc. Scientific libraries implement things like axes, 2D coordinate systems (cartesian, polar), plots... Yet, some 3D visualizations may be quite different from a 3D video game (e.g. 3D modeling software, 3D scientific visualization...). Similarly, 2D visualizations might not be easily implemented on top of a scientific library. I think it is important that Vispy stays generic enough at the level of:
+
+    * GLOO
+    * visuals
+    * if possible, scene graph
+    
+This is a strong requirement: if we agree on this, it means that we should *not* have words such as lights, axes, etc. at these levels. Of course, high-level layers such as `plot` will implement these abstractions. But Vispy would have much more impact if it could be used by scientists, game developers, and artists at a level strictly higher than GLOO (visuals and even scene graph).
+
+
 ## Visuals
 
 * Visuals are previously known as "low-level visuals". We should drop this expression. We'll see later if we really need an abstraction for "high-level visuals", and if so, find a name that does not have "visuals" in it!
