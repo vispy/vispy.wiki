@@ -27,6 +27,17 @@
     * LineVisual (a line segment, with a width, possible single or double arrow, border style like dashed, dotted...)
     * LineStripVisual (like LineVisual, but with a succession of points)
     * TextVisual (antialias, choice of font, color...)
+    * PolygonVisual (filled or empty, border or not, texture or solid color, custom shader...)
+    * MeshVisual
+    * PointSprite
+    * GraphVisual (nodes = point sprites, edges = line visuals)
+    * to complete...
+    
+  and with lower priority: 
+  
+    * BezierCurveVisual
+    * NurbsSurfaceVisual
+    * VolumeVisual (volume rendering)
     * to complete...
 
 * There are two ways of rendering multiple visuals of the same type:
