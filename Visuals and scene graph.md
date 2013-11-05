@@ -91,6 +91,49 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
 * Properties that are NumPy arrays should be yet more intelligent. For example, imagine a LineStripVisual with a `points` properties (Npoints x 2 array). Doing `mylinestrip.points[:,1] += 1` should instantaneously update the VBO and the visual object in the scene. Such properties would need to be instances of a custom class (e.g. "ArrayTrait") that overrides `__setitem__`, etc.
 
 
+## Shader composition
+
+* Each visual comes with shader snippets rather than full-blown shaders. This makes it possible to compose multiple shader snippets into a single shader (essential for transformations).
+
+* Shader snippets are composed through a directed acyclic graph.
+
+* Each shader snippet is defined by:
+
+    * input variables
+    * output variables
+    * a code body
+    
+* A shader snippet can be defined with the following syntax:
+
+        // panning and zooming
+        in vec2 i_pos;
+        in vec2 i_pan;
+        in vec2 i_zoom;
+        out vec2 o_pos;
+        void main(){
+            o_pos = u_zoom * (a_position + u_pan);
+        }
+    
+* Shader snippet A can always be linked to B.
+
+* If an output of A is named `o_myvar` or `v_myvar` and has type `mytype`, and if 
+  an input of B is named `i_myvar` and has type `mytype` too, then these variables
+  are **linked**.
+  
+* The root of the graph has no inputs, and many outputs: attributes, textures and
+  uniforms for the vertex shader, and attributes, textures, uniforms and varying
+  variables for the fragment shader.
+  
+* If A -> B, output variables of A that are not linked to input variables of B
+  are **passed through** as output variables of B.
+  
+* The last node (in the sense of topological sorting order) of the vertex shader
+  can have varying variables as output: they are passed to the root of the fragment
+  shader.
+  
+* The last node of the vertex shader is connected to the first node of the fragment shader.
+
+
 ## Scene graph
 
 ### Definition and scope
@@ -98,11 +141,6 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
 * The scene graph manages the visuals, their positions, the transformations, the rendering order. It knows which object is at any pixel.
 
 * Think about how the scene graph relates to the [transform API](API_Transforms). The transform API could just implement pure functions that are conveniently called from the scene graph.
-
-
-### Technical notes
-
-* TODO
 
 ### Ideas and things to take into consideration
 
@@ -117,5 +155,78 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
 * Layers like Photoshop (e.g. a 3D scene and a 2D overlay with text and icons) with independent coordinate systems.
 
 * The scene graph should implement a method to find which visual is at any pixel (ray picking).
+
+
+### Coordinate systems and transformations
+
+* The scene graph maintains a list of coordinate systems.
+
+* There are 2 built-in coordinate systems, and custom coordinate systems (custom = external to this layer, for example the plotting interface will define its own coordinate systems).
+
+* Every coordinate system has the following properties:
+
+      * a unique name
+      * an integer D>1: the dimension of this system (typically 2 or 3).
+      * optionally, a set of uniform variables
+
+* A coordinate system is defined by a transformation from/to an existing system to this system.
+
+* The *master coordinate system* (builtin system) is called the UnitCoordinateSystem: it represents the OpenGL world coordinates between -1 and 1. Vispy will transform any visual from any coordinate system into this master coordinate system.
+
+* The WindowCoordinateSystem is the other builtin system: it corresponds to pixel units (depends on the width and height of the window). It is updated at every window resize. It has a few parameters, including `ratio` that influences the transformation from the master coordinate system. This is where to put things like "keep window ratio constant", etc. (think about an image viewer, how the image should be centered, cropped, resized when the window is resized).
+
+* The set of all coordinate systems with their transformations form an acyclic directed graph.
+
+* A coordinate system is said *admissible* if it belongs to the same (weak) connected component as the master coordinate system.
+
+* There are predefined types of coordinate systems, notably a CartesianSystem, and predefined types of transformations, notably LinearTransforms.
+
+* Every transform is defined by:
+
+      * a parent class (i.e. it must derive directly or indirectly from BaseTransform)
+      * a `from` property which is a CoordinateSystem with dimension Df
+      * a `to` property which is a CoordinateSystem with dimension Dt
+      * a `from_python`, Python function that transforms a NxDf array into a NxD array
+      * a `to_python`, Python function that transforms a NxD array into a NxDt array
+      * a `from_glsl`, shader snippet that transforms a vecDf point into a vecD point
+      * a `to_glsl`, shader snippet that transforms a vecD point into a vecDt point
+        
+## Scene graph, visuals, and transformations
+
+* The scene graph also maintains a list of visuals.
+
+* When adding a visual to the scene graph, one needs to provide:
+
+      * an instance of a Visual class (derives from BaseVisual)
+      * a unique name
+      * an existing coordinate system (specified by its name)
+      
+* When all visuals have been added, the scene graph asks the ShaderComposer to 
+  take the shader snippets of the visuals, the shader snippets of the transformations,
+  and compile them into full shaders, for each visual. The goal is for any vertex shader, to end up with `gl_Position = something in the master UnitCoordinateSystem`.
+
+* From Python, we want to know, at any time, where any visual is, and conversely, which visual(s) is/are at every given pixel or at any given point in any coordinate system. The scene graph can give this information thanks to the chain of transformations.
+  
+
+### Interactivity in the scene graph
+
+* Some coordinate systems need to be dynamic.
+
+* For example, the plotting library will implement a ViewCoordinateSystem that depends on user pan/zoom.
+
+* The way it works is that any coordinate system can have properties (here, `pan` and `zoom` which contain 2 values each).
+
+* Changing these values updates the coordinate system and the associated uniform variables.
+
+* There's a SceneInterface instance that responds to user actions. It has access to the scene graph: it can access to the coordinate systems and change the public properties `pan` and `zoom`. This is how interactive navigation with the mouse and keyboard can be implemented.
+
+
+### Non-OpenGL representations
+
+The APIs described above are specific to OpenGL, since OpenGL is the main target of Vispy. However, it may be possible, in the future, to "export" a visualization into a different backend (e.g. SVG, PDF, etc.). To see that, consider the scene graph. It contains a hierarchy of visuals, each having an abstract (i.e. not specific to OpenGL) graphical meaning (Disc, Line...), high-level attributes (color, border...) and numerical data. Coordinate systems also have an abstract meaning (CartesianSystem, PolarSystems) with properties, and so do Transforms (LinearTransforms, etc.). Thus, the scene graph contains all the information required to define a visualization in its entirety.
+
+We could imagine an external backend take this scene graph and compiles an other representation.
+
+
 
 
