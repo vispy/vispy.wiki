@@ -111,7 +111,7 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
         in vec2 i_zoom;
         out vec2 o_pos;
         void main(){
-            o_pos = u_zoom * (a_position + u_pan);
+            o_pos = i_zoom * (i_pos + i_pan);
         }
     
 * Shader snippet A can always be linked to B.
@@ -140,7 +140,6 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
 
 * The scene graph manages the visuals, their positions, the transformations, the rendering order. It knows which object is at any pixel.
 
-* Think about how the scene graph relates to the [transform API](API_Transforms). The transform API could just implement pure functions that are conveniently called from the scene graph.
 
 ### Ideas and things to take into consideration
 
@@ -173,7 +172,7 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
 
 * The *master coordinate system* (builtin system) is called the UnitCoordinateSystem: it represents the OpenGL world coordinates between -1 and 1. Vispy will transform any visual from any coordinate system into this master coordinate system.
 
-* The WindowCoordinateSystem is the other builtin system: it corresponds to pixel units (depends on the width and height of the window). It is updated at every window resize. It has a few parameters, including `ratio` that influences the transformation from the master coordinate system. This is where to put things like "keep window ratio constant", etc. (think about an image viewer, how the image should be centered, cropped, resized when the window is resized).
+* The WindowCoordinateSystem is the other builtin system: it corresponds to pixel units (depends on the width and height of the window). It is updated at every window resize. It has a few parameters, including `ratio` that influences the transformation from the master coordinate system. This is where to put things like "keep window ratio constant", etc. (think about an image viewer, how the image should be centered, cropped, stretched, resized when the window is resized).
 
 * The set of all coordinate systems with their transformations form an acyclic directed graph.
 
@@ -188,7 +187,7 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
       * a `to` property which is a CoordinateSystem with dimension Dt
       * a `from_python`, Python function that transforms a NxDf array into a NxD array
       * a `to_python`, Python function that transforms a NxD array into a NxDt array
-      * a `from_glsl`, shader snippet that transforms a vecDf point into a vecD point
+      * a `from_glsl`, shader snippet that transforms a vecDf point into a vecD point. It can have additional input variables that correspond to the origin coordinate system's uniform variables.
       * a `to_glsl`, shader snippet that transforms a vecD point into a vecDt point
         
 ## Scene graph, visuals, and transformations
@@ -226,6 +225,15 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
 The APIs described above are specific to OpenGL, since OpenGL is the main target of Vispy. However, it may be possible, in the future, to "export" a visualization into a different backend (e.g. SVG, PDF, etc.). To see that, consider the scene graph. It contains a hierarchy of visuals, each having an abstract (i.e. not specific to OpenGL) graphical meaning (Disc, Line...), high-level attributes (color, border...) and numerical data. Coordinate systems also have an abstract meaning (CartesianSystem, PolarSystems) with properties, and so do Transforms (LinearTransforms, etc.). Thus, the scene graph contains all the information required to define a visualization in its entirety.
 
 We could imagine an external backend take this scene graph and compiles an other representation.
+
+
+## Additional things to think about
+
+* Templating system based on jinja2: each shader snippet code can have thinks like `{{visual.myproperty}}` or `{{scenegraph.myproperty}}`. Those variables will be automatically set after the full shader code has been compiled from the snippets.
+
+* Python interface to add shader snippets at any level (e.g., there's a PolygonVisual, and I want to add GLSL code at the end of the fragment shader to display a fractal with gl_FragColor).
+
+* See [usage examples](wiki/UsageExamples).
 
 
 
