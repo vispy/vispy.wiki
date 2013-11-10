@@ -17,6 +17,7 @@ API specification
   * [Transforms](wiki/API_Transforms)
   * [Shader system](wiki/API_Shaders)
   * [Visuals layer](wiki/API_Visuals)
+  * [Collections](wiki/API_Collections)
   * [Event system](wiki/API_Events)
   * [App system](wiki/API_App)
 
