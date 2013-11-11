@@ -4,6 +4,17 @@
 
 * See also [these notes](https://github.com/vispy/experimental/blob/master/visuals/notes.md) that contain random thoughts about these layers.
 
+## Overview
+
+To keep an overview for discussing the visual (and associated) layers, here is a list of topics that we need to discuss:
+  
+  * scenegraph - how to create a hierarchy of visuals and how to deal with (sub) transformations?
+  * arbitrary transformations - how to implement log, polar, user-defined? transformations?
+  * shader composition - how can we reuse our GLSL and allow users to be flexible with GLSL as well?
+  * visuals layer structure - e.g. distinguish between low and high level visuals?
+  * ...
+
+
 ## Keeping these layers generic
 
 Very often, visualization libraries impose a particular way of thinking that is specific to a given application. For instance, 3D game engines implement abstractions like cameras, lights, maybe a scene graph with different rooms, etc. Scientific libraries implement things like axes, 2D coordinate systems (cartesian, polar), plots... Yet, some 3D visualizations may be quite different from a 3D video game (e.g. 3D modeling software, 3D scientific visualization...). Similarly, 2D visualizations might not be easily implemented on top of a scientific library. I think it is important that Vispy stays generic enough at the level of:
