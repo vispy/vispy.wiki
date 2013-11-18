@@ -182,30 +182,30 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
 
 * Each Visual has a `transform` attribute, which must be an instance of BaseTransform (see below). This determines the relationship between the Visual's local coordinate system and its parent's coordinate system. For example:
 
-      visual.transform = ST2DTransform()  # 2D scale+translate
-      visual.transform.scale(0.5, 0.3)
-      visual.transform.translate(3, 4)
+        visual.transform = ST2DTransform()  # 2D scale+translate
+        visual.transform.scale(0.5, 0.3)
+        visual.transform.translate(3, 4)
 
-      visual2.transform = AffineTransform()
-      visual2.transform.rotate(30, (1, 0, 0))  # rotate 30 deg around x axis
+        visual2.transform = AffineTransform()
+        visual2.transform.rotate(30, (1, 0, 0))  # rotate 30 deg around x axis
 
-      visual3.transform = ChainTransform(LogTransform(), PolarTransform())
-      visual3.transform[0].set_base(2)
-      visual3.transform[1].rotate(180)
+        visual3.transform = ChainTransform(LogTransform(), PolarTransform())
+        visual3.transform[0].set_base(2)
+        visual3.transform[1].rotate(180)
 
-      # perhaps a shorthand would look like:
-      visual.T.rotate(180)
+        # perhaps a shorthand would look like:
+        visual.T.rotate(180)
 
 * To map coordinates from one system to another, Visuals will have a variety of mapping methods:
 
-      # map from local coordinate system of visual1 to visual2
-      y = visual2.map_to_visual(visual2, x)  
+        # map from local coordinate system of visual1 to visual2
+        y = visual2.map_to_visual(visual2, x)  
 
-      # map from named visual's coordinate system to local visual coordinates
-      local_click_pos = visual.map_from_visual('document', mouse_event.pos)
+        # map from named visual's coordinate system to local visual coordinates
+        local_click_pos = visual.map_from_visual('document', mouse_event.pos)
 
-      # map from visual coordinates to the coordinates of the viewport that contains the visual
-      y = visual.map_to_view(y)
+        # map from visual coordinates to the coordinates of the viewport that contains the visual
+        y = visual.map_to_view(y)
 
 * It may also be a good idea to separate the transform for each visual into an external transform, which the user would manipulate to change the appearance of the visual, and an internal transform, which the visual could use to set up its local coordinate system. Alternately, the `transform` attribute could simply be defined as a list, where the last element is always assumed to be the "internal" transform, and all others are handled externally.
 
