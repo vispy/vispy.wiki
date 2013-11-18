@@ -23,6 +23,7 @@ API specification
 
 Technical topics
 ----------------
+  * [Visuals and scene graph] (wiki/Visuals-and-scene-graph)
   * [Incompatibilities between normal OpenGL and ES 2.0](wiki/EScompat)
   * [Methods for antialiasing](wiki/Antialiasing)
   * [Notes about transparency](wiki/Transparency)
