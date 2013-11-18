@@ -72,7 +72,7 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
     * By creating multiple instances of Visual objects and rendering them one by one (slow).
     * By creating a **Collection** that allows for highly efficient batch rendering. For example, a DiscCollection renders a large number of discs quite efficiently: one VBO for all disc properties, one rendering call (glMulti or an ES-compatible alternative).
 
-* Transformations can be specified either at the Visual level (scaling, rotation around the center of the visual) or at the scene graph level (e.g. in relation to the whole scene or to the other visuals).
+* The scene graph is a hierarchy of visuals, and each visual defines the coordinate transformation between itself and its parent coordinate system.
 
 
 ### Technical notes
@@ -167,41 +167,55 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
 
 * The scene graph should implement a method to find which visual is at any pixel (ray picking).
 
+* Multiple cameras viewing the same scene
+
 
 ### Coordinate systems and transformations
 
-* The scene graph maintains a list of coordinate systems.
+* The scene graph maintains a hierarchy of Visuals, with each Visual defining its own 'local' coordinate system. This local coordinate system is defined as the transformation between that Visual and its parent. By joining multiple transformations along links in the hierarchy, it is possible to determine the coordinate transformation between any two Visuals. 
 
-* There are 2 built-in coordinate systems, and custom coordinate systems (custom = external to this layer, for example the plotting interface will define its own coordinate systems).
+* Some Visuals may have nothing to draw, but simply exist as a named coordinate system in the scene graph hierarchy. 
 
-* Every coordinate system has the following properties:
+    * The "window" or "document" coordinate system will have physical units (px, mm, etc.) and is the system which must be referenced in order to draw elements that are specified with physical units, such as line widths or fonts measured in pt. 
+ 
+    * "Normalized device coordinates" is the system from -1 to 1 which fills an opengl viewport. Although it should be possible to operate in this coordinate system, Visuals will be strongly discouraged from doing so because it does not exist in other contexts, such as during SVG export. 
 
-      * a unique name
-      * an integer D>1: the dimension of this system (typically 2 or 3).
-      * optionally, a set of uniform variables
+* Each Visual has a `transform` attribute, which must be an instance of BaseTransform (see below). This determines the relationship between the Visual's local coordinate system and its parent's coordinate system. For example:
 
-* A coordinate system is defined by a transformation from/to an existing system to this system.
+      visual.transform = ST2DTransform()  # 2D scale+translate
+      visual.transform.scale(0.5, 0.3)
+      visual.transform.translate(3, 4)
 
-* The *master coordinate system* (builtin system) is called the UnitCoordinateSystem: it represents the OpenGL world coordinates between -1 and 1. Vispy will transform any visual from any coordinate system into this master coordinate system.
+      visual2.transform = AffineTransform()
+      visual2.transform.rotate(30, (1, 0, 0))  # rotate 30 deg around x axis
 
-* The WindowCoordinateSystem is the other builtin system: it corresponds to pixel units (depends on the width and height of the window). It is updated at every window resize. It has a few parameters, including `ratio` that influences the transformation from the master coordinate system. This is where to put things like "keep window ratio constant", etc. (think about an image viewer, how the image should be centered, cropped, stretched, resized when the window is resized).
+      visual3.transform = ChainTransform(LogTransform(), PolarTransform())
+      visual3.transform[0].set_base(2)
+      visual3.transform[1].rotate(180)
 
-* The set of all coordinate systems with their transformations form an acyclic directed graph.
+      # perhaps a shorthand would look like:
+      visual.T.rotate(180)
 
-* A coordinate system is said *admissible* if it belongs to the same (weak) connected component as the master coordinate system.
+* To map coordinates from one system to another, Visuals will have a variety of mapping methods:
 
-* There are predefined types of coordinate systems, notably a CartesianSystem, and predefined types of transformations, notably LinearTransforms.
+      # map from local coordinate system of visual1 to visual2
+      y = visual2.map_to_visual(visual2, x)  
+
+      # map from named visual's coordinate system to local visual coordinates
+      local_click_pos = visual.map_from_visual('document', mouse_event.pos)
+
+      # map from visual coordinates to the coordinates of the viewport that contains the visual
+      y = visual.map_to_view(y)
+
+* It may also be a good idea to separate the transform for each visual into an external transform, which the user would manipulate to change the appearance of the visual, and an internal transform, which the visual could use to set up its local coordinate system. Alternately, the `transform` attribute could simply be defined as a list, where the last element is always assumed to be the "internal" transform, and all others are handled externally.
 
 * Every transform is defined by:
 
-      * a parent class (i.e. it must derive directly or indirectly from BaseTransform)
-      * a `from` property which is a CoordinateSystem with dimension Df
-      * a `to` property which is a CoordinateSystem with dimension Dt
-      * a `from_python`, Python function that transforms a NxDf array into a NxD array
-      * a `to_python`, Python function that transforms a NxD array into a NxDt array
-      * a `from_glsl`, shader snippet that transforms a vecDf point into a vecD point. It can have additional input variables that correspond to the origin coordinate system's uniform variables.
-      * a `to_glsl`, shader snippet that transforms a vecD point into a vecDt point
-        
+      * map() and imap() methods which map coordinates forward or backward through the transform
+      * GLSL code which provides exactly the same mapping on the GPU
+
+* To render a Visual, the coordinates of its data must be mapped through several transforms into normalized device coordinates, which are output to OpenGL. For efficiency, any compatible transforms may be joined together. For example, multiple affine transformation matrices may be combined into a single matrix.
+
 ## Scene graph, visuals, and transformations
 
 * The scene graph also maintains a list of visuals.
@@ -209,35 +223,33 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
 * When adding a visual to the scene graph, one needs to provide:
 
       * an instance of a Visual class (derives from BaseVisual)
-      * a unique name
-      * an existing coordinate system (specified by its name)
+      * the parent to which this visual should be added (the scene will have an empty, top-level Visual as the default parent)
+      * an optional transform
       
 * When all visuals have been added, the scene graph asks the ShaderComposer to 
   take the shader snippets of the visuals, the shader snippets of the transformations,
-  and compile them into full shaders, for each visual. The goal is for any vertex shader, to end up with `gl_Position = something in the master UnitCoordinateSystem`.
+  and compile them into full shaders, for each visual. The goal is for any vertex shader, to end up with `gl_Position = something in normalized device ViewCoordinateSystem`.
 
-* From Python, we want to know, at any time, where any visual is, and conversely, which visual(s) is/are at every given pixel or at any given point in any coordinate system. The scene graph can give this information thanks to the chain of transformations.
+* From Python, we want to know, at any time, where any visual is, and conversely, which visual(s) is/are at every given pixel or at any given point in any coordinate system. The scene graph can give this information thanks to the chain of transformations. 
   
 
 ### Interactivity in the scene graph
 
 * Some coordinate systems need to be dynamic.
 
-* For example, the plotting library will implement a ViewCoordinateSystem that depends on user pan/zoom.
+* For example, some Visuals will behave as zoom/pannable viewports. These will handle mouse interaction from the user and will determine what part of their local coordinate system is visible. Thus, all children of a viewport will be zoomed/panned together. Viewport will also allow setting aspect ratio constraints, automatically zooming to display their children, and numerous other tasks.
 
-* The way it works is that any coordinate system can have properties (here, `pan` and `zoom` which contain 2 values each).
+* The scene graph receives mouse events from the Canvas that is displaying it, and then forwards these events on to the appropriate Visuals in the scene. A Viewport Visual would then receive these mouse events and update its `transform` attribute accordingly. 
 
-* Changing these values updates the coordinate system and the associated uniform variables.
-
-* There's a SceneInterface instance that responds to user actions. It has access to the scene graph: it can access to the coordinate systems and change the public properties `pan` and `zoom`. This is how interactive navigation with the mouse and keyboard can be implemented.
-
+* Viewport Visuals will also implement clipping.
 
 ### Non-OpenGL representations
 
-The APIs described above are specific to OpenGL, since OpenGL is the main target of Vispy. However, it may be possible, in the future, to "export" a visualization into a different backend (e.g. SVG, PDF, etc.). To see that, consider the scene graph. It contains a hierarchy of visuals, each having an abstract (i.e. not specific to OpenGL) graphical meaning (Disc, Line...), high-level attributes (color, border...) and numerical data. Coordinate systems also have an abstract meaning (CartesianSystem, PolarSystems) with properties, and so do Transforms (LinearTransforms, etc.). Thus, the scene graph contains all the information required to define a visualization in its entirety.
+The APIs described above are specific to OpenGL, since OpenGL is the main target of Vispy. However, it may be possible, in the future, to "export" a visualization into a different backend (e.g. SVG, PDF, etc.). To see that, consider the scene graph. It contains a hierarchy of visuals, each having an abstract (i.e. not specific to OpenGL) graphical meaning (Disc, Line...), high-level attributes (color, border...) and numerical data. Likewise, Transforms (LinearTransforms, etc.) have a specific graphical meaning. Thus, the scene graph contains all the information required to define a visualization in its entirety.
 
-We could imagine an external backend take this scene graph and compiles an other representation.
+* We could imagine an external backend take this scene graph and compiles an other representation.
 
+* Visuals will have the option to change their behavior depending on their output medium. For example, an EllipseVisual may draw a large number of line segments when rendering to OpenGL, but output a simple `<ellipse .../>` tag when rendering to SVG. 
 
 ## Additional things to think about
 
