@@ -131,6 +131,9 @@ I do not mean that we should create a GUI toolkit, but making a few simple widge
 
 In visvis, there's a strong separation between visuals that live in screen coordinates (i.e. widgets) and ones that live in "world coordinates". For vispy, we would have to make sure that this all comes together in a nice way with e.g. the above two use cases.
 
+[NR] AntTweakBar can be used before we come with a solution. I've made bindings and it's quite easy to integrate it to a toolkit (made it for glut and glfw).
+
+
 
 [LC] Reusing and serializing visuals
 ------------------------------------
