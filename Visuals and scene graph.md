@@ -9,11 +9,14 @@
 To keep an overview for discussing the visual (and associated) layers, here is a list of topics that we need to discuss:
   
   * scenegraph - how to create a hierarchy of visuals and how to deal with (sub) transformations?
+  * visuals layer structure - e.g. distinguish between low and high level visuals?
   * arbitrary transformations - how to implement log, polar, user-defined? transformations?
   * shader composition - how can we reuse our GLSL and allow users to be flexible with GLSL as well?
   * collections - how to make lots of visuals of the same type be drawn with one call.
-  * visuals layer structure - e.g. distinguish between low and high level visuals?
+  * event propagation 
+  * picking
   * ...
+
 
 
 ## Keeping these layers generic
