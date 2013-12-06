@@ -155,3 +155,23 @@ Not to specify one particular thing that I'd want, but more of an overall idea .
 -------------------
 
 Would like to be able to take any Canvas and render it with a variety of stereoscopic methods: using left/right OpenGL buffers, red/blue anaglyph, side-by-side display, etc. It would be nice to provide some VR functionality with this--generate projection matrices by specifying eye locations + display location (this should allow variable interocular distance and oblique viewing angles).
+
+[EL] Visualization of data on surface meshes
+--------------------------------------------
+
+Would like to have control of displaying multiple datasets on a high-resolution mesh. A specific use case of interest is to provide a backend for PySurfer (see examples of ideal output [here](http://pysurfer.github.io/examples/index.html)) but functionality easily generalizes to other packages. Beyond basic colored triangular mesh display capability, this use case requires at a minimum:
+
+  * Lighting control
+  * Control over drawing the outline of a triangular mesh in addition to the surface itself (left hemisphere [here](http://pysurfer.github.io/examples/plot_parcellation.html))
+  * Colormapping support
+  * Colorbar and annotation (this could easily be done at the PySurfer level)
+  * Ability to take "screenshots" / capture current image, esp. if it can be done at a higher resolution than the current display
+  * (Optional) offscreen rendering support
+  * Multiple views of the same object, as well as multiple "worlds" for showing different objects simultaneously (something like [this](http://pysurfer.github.io/examples/plot_resting_correlations.html))
+
+The following things would be great as they would enhance our current capabilities, but are not essential (ordered by presumed difficulty):
+
+  * High-quality antialiasing
+  * Support for generating graphics/"screenshots" in headless mode (i.e., on systems without a display)
+  * Volumetric plotting 
+  * WebGL support
