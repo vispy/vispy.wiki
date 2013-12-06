@@ -162,7 +162,7 @@ Would like to be able to take any Canvas and render it with a variety of stereos
 Would like to have control of displaying multiple datasets on a high-resolution mesh. A specific use case of interest is to provide a backend for PySurfer (see examples of ideal output [here](http://pysurfer.github.io/examples/index.html)) but functionality easily generalizes to other packages. Beyond basic colored triangular mesh display capability, this use case requires at a minimum:
 
   * Lighting control
-  * Control over drawing the outline of a triangular mesh in addition to the surface itself (left hemisphere [here](http://pysurfer.github.io/examples/plot_parcellation.html))
+  * Control over drawing the outline of a triangular mesh in addition to the surface itself (hemisphere shown on the left [here](http://pysurfer.github.io/examples/plot_parcellation.html))
   * Colormapping support
   * Colorbar and annotation (this could easily be done at the PySurfer level)
   * Ability to take "screenshots" / capture current image, esp. if it can be done at a higher resolution than the current display
