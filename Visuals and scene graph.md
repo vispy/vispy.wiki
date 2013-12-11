@@ -32,6 +32,43 @@ This is a strong requirement: if we agree on this, it means that we should *not*
 Here is a crazy idea, which we don't have to decide right now, but that illustrates how I think about the project. We could have vispy stop at the scene graph layer (i.e. it would contain what we have now, + visuals and scene graph). Then, we'd have a *separate* package called *vispy.plot* that would implement scientific plotting features on top of vispy. Maybe one day we'd have *vispy.modelling*, *vispy.game*, etc. We could create a special standalone installer for scientific visualization so that this would be transparent for the scientific user. But a game developer does not necessarily want to see scientific visualization stuff in his 3D game engine.
 
 
+## Definitions
+
+We need rigorous definitions in a mathematical language to ensure we are all talking about the same objects.
+
+* **Scene graph**: a weakly connected directed acyclic graph such that any node has at most 1 parent. There's a special node called the *root*. This graph represents the hierarchy of transforms.
+
+* **Entity**: a node in the scene graph. Each entity comes with an integer $d$ which is the dimensionality of the entity (typically 2 or 3).
+
+* **Transform**: each edge, connecting parent entity $(E', d')$ to child entity $(E, d)$ comes with a bijective function $f: \R^{d'} \to \R^{d}$. This function is called the transform. Equivalently, we can associate a transform to each entity (except the root) instead of each edge, since each non-root entity has exactly one parent (so exactly one edge pointing to that entity).
+
+* **Visual**: an optional attribute to each entity. It allows to draw something in normalized coordinates $[-1, 1]$. The scene processor takes care of transforming these coordinates in final coordinates (root). These visuals should be elementary, *atomic*. A collection of lines, of points, a combination of axes and ticks. A visual should be in a single coordinate system.
+
+* **Composition of transforms**: given two entities $E$ and $E'$, there is a path from one entity to the other in the undirected version of the graph. The composition of the transforms along the path is a new transform (composition of the transform functions, reversed if the edge is in the opposite direction). Something like $f_1 \circ f_2 \circ f_3^{-1}$. This compound transform is probably independent of the specific path taken (thanks to the properties of the graph, notably the acyclic property).
+
+* **Transform relation**: an equivalence relation between entities. $E \equiv E'$ iff the composed transform from $E$ to $E'$ is the identity.
+
+* **Coordinate system**: an equivalence class of the transform relation. All entities in the same equivalence class are in the same coordinate system.
+
+* The root represents the screen coordinate system (in pixels), in the canvas.
+
+* **Camera**: a pointer to an entity in the graph. Two cameras pointing to entities in the same coordinate system are equivalent. In other words, cameras and coordinate systems are synonymous terms.
+
+* **Viewbox**: each entity can be surrounded by a bounding box in 2D or 3D. This box is transformed in the scene graph up to the root, in the windows coordinate system (pixels). This 2D shape is the viewbox of the entity.
+
+* Take a given point in any entity. This point has coordinates in that entity's coordinate system. Let's follow this point through the transforms along the path linking that entity to the root. In the end, we get the $(x, y)$ coordinates of that point, in pixels.
+
+
+### Example.
+
+Take [this example from PyQtGraph](http://pyqtgraph.org/images/plotting.png).
+
+There are nine plots. Each plot is an entity, direct child of the root. Each of those nine edges is a linear transformation, composition of an $1/3$-homothety and a translation.
+
+Each plot is made of multiple entities, including abstract (non-visual) entities that contain transformations between different coordinate systems (data coordinates to normalized coordinates).
+
+
+
 ## Visuals
 
 * Visuals are previously known as "low-level visuals". We should drop this expression. We'll see later if we really need an abstraction for "high-level visuals", and if so, find a name that does not have "visuals" in it!
