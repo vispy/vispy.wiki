@@ -61,11 +61,11 @@ We need rigorous definitions in a mathematical language to ensure we are all tal
    3. Its +Y-axis defines the direction "up"
    4. Its +X-axis defines the direction "right"
 
-* **Viewbox**: a rectangle in the top-level canvas, in normalized coordinates ([-1, 1]). It is represented by four numbers (x0, y0, x1, y1).
+* **Viewport**: A rectangular area of a Canvas defined by four numbers: (x1, y1, x2, y2). Viewports render the Entities in a scenegraph, using the normalized device coordinates as defined by a call to glViewport() to define their boundaries and ensure proper clipping. To avoid confusion with "Viewbox" defined below, the name "SubCanvas" might be a better choice.
 
-* **Viewport**: a combination of a *viewbox* and a *camera* (or, equivalently, of a coordinate system, that is, an equivalence relation of entities living in the same coordinate system). It specifies the currently active view.
+Take a given point in any entity. This point has coordinates in that entity's coordinate system. Let's follow this point through the transforms along the path linking that entity to the root. In the end, we get the $(x, y)$ coordinates of that point, in normalized device coordinates. OpenGL then renders this coordinate (unless clipped) to a specific pixel of the Viewport.
 
-Take a given point in any entity. This point has coordinates in that entity's coordinate system. Let's follow this point through the transforms along the path linking that entity to the root. In the end, we get the $(x, y)$ coordinates of that point, in normalized coordinates. The viewport maps it to pixel coordinates.
+* **Viewbox**: An Entity whose purposes are to 1) provide a user-definable transformation for rendering the scene within the viewbox, and 2) provide clipping when rendering. Viewports define a clipping boundary (usually rectangular, but not necessarily corresponding exactly to a Viewport), and the internal scene is transformed such that the visible region defined by a camera in the scene is mapped to this boundary. One implementation detail to work out is whether the scene that *contains* the Viewbox is contiguous with the scene *inside* the Viewbox--is the top-level Entity of the internal scene a *child* of the Viewbox, or does it have no parent?
 
 
 ### Example.
