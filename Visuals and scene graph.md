@@ -40,6 +40,8 @@ We need rigorous definitions in a mathematical language to ensure we are all tal
 
 * **Entity**: a node in the scene graph. Each entity comes with an integer $d$ which is the dimensionality of the entity (typically 2 or 3).
 
+* **Scene**: the collection of all entities.
+
 * **Transform**: each edge, connecting parent entity $(E', d')$ to child entity $(E, d)$ comes with a bijective function $f: \R^{d'} \to \R^{d}$. This function is called the transform. Equivalently, we can associate a transform to each entity (except the root) instead of each edge, since each non-root entity has exactly one parent (so exactly one edge pointing to that entity).
 
 * **Visual**: an optional attribute to each entity. It allows to draw something in normalized coordinates $[-1, 1]$. The scene processor takes care of transforming these coordinates in final coordinates (root). These visuals should be elementary, *atomic*. A collection of lines, of points, a combination of axes and ticks. A visual should be in a single coordinate system.
@@ -50,13 +52,15 @@ We need rigorous definitions in a mathematical language to ensure we are all tal
 
 * **Coordinate system**: an equivalence class of the transform relation. All entities in the same equivalence class are in the same coordinate system.
 
-* The root represents the screen coordinate system (in pixels), in the canvas.
+* The root represents the top-level coordinate system in normalized coordinates ([-1, 1]).
 
-* **Camera**: a pointer to an entity in the graph. Two cameras pointing to entities in the same coordinate system are equivalent. In other words, cameras and coordinate systems are synonymous terms.
+* **Camera**: a synonymous for entity. Any entity is a camera. There is probably no need for this term here.
 
-* **Viewbox**: each entity can be surrounded by a bounding box in 2D or 3D. This box is transformed in the scene graph up to the root, in the windows coordinate system (pixels). This 2D shape is the viewbox of the entity.
+* **Viewbox**: a rectangle in the top-level canvas, in normalized coordinates ([-1, 1]). It is represented by four numbers (x0, y0, x1, y1).
 
-* Take a given point in any entity. This point has coordinates in that entity's coordinate system. Let's follow this point through the transforms along the path linking that entity to the root. In the end, we get the $(x, y)$ coordinates of that point, in pixels.
+* **Viewport**: a combination of a *viewbox* and a *camera* (or, equivalently, of a coordinate system, that is, an equivalence relation of entities living in the same coordinate system). It specifies the currently active view.
+
+Take a given point in any entity. This point has coordinates in that entity's coordinate system. Let's follow this point through the transforms along the path linking that entity to the root. In the end, we get the $(x, y)$ coordinates of that point, in normalized coordinates. The viewport maps it to pixel coordinates.
 
 
 ### Example.
