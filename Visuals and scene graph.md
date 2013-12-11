@@ -42,7 +42,7 @@ We need rigorous definitions in a mathematical language to ensure we are all tal
 
 * **Scene**: the collection of all entities.
 
-* **Transform**: each edge, connecting parent entity $(E', d')$ to child entity $(E, d)$ comes with an invertible function $f: \R^{d'} \to \R^{d}$. This function is called the transform. Equivalently, we can associate a transform to each entity (except the root) instead of each edge, since each non-root entity has exactly one parent (so exactly one edge pointing to that entity).
+* **Transform**: each edge, connecting parent entity $(E', d')$ to child entity $(E, d)$ comes with a function $f: \R^{d'} \to \R^{d}$. This function is called the transform. Equivalently, we can associate a transform to each entity (except the root) instead of each edge, since each non-root entity has exactly one parent (so exactly one edge pointing to that entity).
 
 * **Visual**: an optional attribute to each entity. It allows to draw something in normalized coordinates $[-1, 1]$. The scene processor takes care of transforming these coordinates in final coordinates (root). These visuals should be elementary, *atomic*. A collection of lines, of points, a combination of axes and ticks. A visual should be in a single coordinate system.
 
