@@ -54,7 +54,12 @@ We need rigorous definitions in a mathematical language to ensure we are all tal
 
 * The root represents the top-level coordinate system in normalized coordinates ([-1, 1]).
 
-* **Camera**: a synonymous for entity. Any entity is a camera. There is probably no need for this term here.
+* **Camera**: An entity that is configured such that:
+
+   1. Its unit box (-1, -1, -1) - (1, 1, 1) defines a visible region of the scene it lives in
+   2. Its +Z-axis (if applicable) defines the direction of view, with Z=-1 closest to the observer
+   3. Its +Y-axis defines the direction "up"
+   4. Its +X-axis defines the direction "right"
 
 * **Viewbox**: a rectangle in the top-level canvas, in normalized coordinates ([-1, 1]). It is represented by four numbers (x0, y0, x1, y1).
 
@@ -302,7 +307,6 @@ The APIs described above are specific to OpenGL, since OpenGL is the main target
 * Python interface to add shader snippets at any level (e.g., there's a PolygonVisual, and I want to add GLSL code at the end of the fragment shader to display a fractal with gl_FragColor).
 
 * See [usage examples](wiki/UsageExamples).
-
 
 
 
