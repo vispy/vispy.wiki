@@ -38,7 +38,7 @@ We need rigorous definitions in a mathematical language to ensure we are all tal
 
 * **Scene graph**: a weakly connected directed acyclic graph such that any node has at most 1 parent. There's a special node called the *root*. This graph represents the hierarchy of transforms.
 
-* **Entity**: a node in the scene graph. Each entity comes with an integer $d$ which is the dimensionality of the entity (typically 2 or 3).
+* **Entity**: a node in the scene graph. Conceptually, an Entity represents a coordinate system with an integer $d$ which is the dimensionality of the entity (typically 2 or 3). 
 
 * **Scene**: the collection of all entities.
 
@@ -307,6 +307,5 @@ The APIs described above are specific to OpenGL, since OpenGL is the main target
 * Python interface to add shader snippets at any level (e.g., there's a PolygonVisual, and I want to add GLSL code at the end of the fragment shader to display a fractal with gl_FragColor).
 
 * See [usage examples](wiki/UsageExamples).
-
 
 
