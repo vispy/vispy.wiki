@@ -36,11 +36,11 @@ Here is a crazy idea, which we don't have to decide right now, but that illustra
 
 We need rigorous definitions in a mathematical language to ensure we are all talking about the same objects.
 
-* **Scene graph**: a weakly connected directed acyclic graph such that any node has at most 1 parent. There's a special node called the *root*. This graph represents the hierarchy of transforms.
+* **Scene graph**: a weakly connected directed acyclic graph such that any node has at most [to be determined] parent . There's a special node called the *root*. This graph represents the hierarchy of transforms.
 
 * **Entity**: a node in the scene graph. Conceptually, an Entity represents a coordinate system with an integer $d$ which is the dimensionality of the entity (typically 2 or 3). 
 
-* **Scene**: the collection of all entities.
+* **Scene**: The part of the scenegraph that is within a ViewBox. Any ViewBox is itself part of a scene (except the root ViewBox). The children of a ViewBox make up its "sub-scene". The "total scene" would be analogous to the whole scene graph.  
 
 * **Transform**: each edge, connecting parent entity $(E', d')$ to child entity $(E, d)$ comes with a function $f: \R^{d'} \to \R^{d}$. This function is called the transform. Equivalently, we can associate a transform to each entity (except the root) instead of each edge, since each non-root entity has exactly one parent (so exactly one edge pointing to that entity).
 
