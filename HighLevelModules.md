@@ -2,6 +2,10 @@ This page describes some rather independent modules that may be useful for futur
 
 I think Vispy should eventually be a batteries-included library, containing many utilities to make it very easy to create beautiful, dynamic and interactive hardware-accelerated animations. Something a bit like d3js, but hardware-accelerated (for big data), and in Python (even though a web backend may come in the future).
 
+## Config
+
+Most of GL parameters can be accessed by querying a specific parameter usign the glGet command. For example, to know the maximum texture size allowed byt the GPU, one can write: size = gl.glGet(GL_MAX_TEXTURE_SIZE). This operation has some cost and it wulmd be nice to cache these values once they have been queried. The idea would thus to be able to write: size = vispy.config("max_texture_width"). This requires to know what are the "static" value, their type, etc. These information can be found at https://www.khronos.org/opengles/sdk/docs/man3/xhtml/glGet.xml
+
 
 ## Colors
 
@@ -24,7 +28,6 @@ In the future, it will be possible to create dynamic animations easily (like d3j
 * Animation system: this sytems lets us specify an animation in the form of a mathematical formula or a differential equation. Then, a Python function or a GLSL function implementing this animation may be automatically generated. Animations may execute on the CPU or on the GPU. We also need a system to compose different animations, to trigger then following specific actions (based on the existing Vispy's event system).
 
 * Library of animations ([easing](http://easings.net), like in jQuery): linear, quadratic, cubic, exponential, sinusoidal, circular...
-
 
 
 
