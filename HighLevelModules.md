@@ -4,7 +4,9 @@ I think Vispy should eventually be a batteries-included library, containing many
 
 ## Config
 
-Most of GL parameters can be accessed by querying a specific parameter usign the glGet command. For example, to know the maximum texture size allowed byt the GPU, one can write: size = gl.glGet(GL_MAX_TEXTURE_SIZE). This operation has some cost and it wulmd be nice to cache these values once they have been queried. The idea would thus to be able to write: size = vispy.config("max_texture_width"). This requires to know what are the "static" value, their type, etc. These information can be found at https://www.khronos.org/opengles/sdk/docs/man3/xhtml/glGet.xml
+Most GL parameters can be accessed using the glGet command with a specific parameter. For example, to know the maximum texture size allowed by the GPU, one can write: size = gl.glGet(GL_MAX_TEXTURE_SIZE). This operation has some cost and it would be better to cache these values once they have been queried. The idea would thus to be able to write: size = vispy.config("max_texture_width") or size = vispy.config.max_texture_width
+
+This requires to know what are the "static" value, their type, etc. These information can be found at https://www.khronos.org/opengles/sdk/docs/man3/xhtml/glGet.xml. The cache mechanism should be fast, of course.
 
 
 ## Colors
