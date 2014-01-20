@@ -28,7 +28,7 @@
 * Technical talks
     * AK: Presentation of Vispy, flavors of OpenGL (ES 2.0, 3.0...)
     * LC: transforms, shader chaining, scenegraphs, Qt GraphicsView
-    * CR: WebGL backend
+    * CR: WebGL backend, visualization of HDF5 files
     * NR: gl-agg, antialiasing, MPL backend
 
 * Use cases
