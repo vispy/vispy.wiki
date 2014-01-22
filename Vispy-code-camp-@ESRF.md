@@ -32,7 +32,7 @@ Presentation of the developers (field, interest to scientific graphics, previous
   * shaders, GLSL, VBOs, PyOpenGL, importance of batch calls
 3. GLOO. (NR or AK?, 10 min)
 4. Visuals. (CR, 10 min)
-5. Transforms, shader chaining, scenegraphs, Qt GraphicsView. (LC, 10 min)
+5. Transforms, shader chaining, scenegraphs, Qt GraphicsView. (LC, 20 min)
 6. High-level interfaces. (CR, 10 min)
 
 
