@@ -7,6 +7,29 @@
     * ESRF staff
     * Potential users
 
+
+## Goals
+
+We set a few goals that we hope to achieve during this code camp. We distinguish between implementation, design, and discussion.
+
+* visuals (design & implementation)
+* Scene layer (design & implementation)  When this layer is established, it becomes 
+  much easier for other people to use vispy.
+* How to integrate collections into the scene layer (design & implementation)
+* webgl interface (discussing & design, maybe implementation)
+* out-of-core plotting (discussion & design)
+
+Further, there are some goals that do not have our priority, but which may be nice for participants to work on:
+
+* More GUI backends: wx, gtk, ...  - a template is provided.
+* Increase test coverage - let's reach 100%!
+* Functionality to test a rendered image with a reference. Some image processing required. Also incorporate this in Travis CI.
+* Pick one of the [issues](https://github.com/vispy/vispy/issues?state=open).
+* Add visuals, i.e. encapsulate existing code (e.g. antialiased lines) in Visual classes.
+* ...
+
+
+
 ## Program
 
 ### Wednesday 19
@@ -68,27 +91,6 @@ Any participant can come and expose its use case in 5-10 min.
 ### Friday 21
 
 * Design, discussions, coding.
-
-
-## Goals
-
-We set a few goals that we hope to achieve during this code camp. We distinguish between implementation, design, and discussion.
-
-* visuals (design & implementation)
-* Scene layer (design & implementation)  When this layer is established, it becomes 
-  much easier for other people to use vispy.
-* How to integrate collections into the scene layer (design & implementation)
-* webgl interface (discussing & design, maybe implementation)
-* out-of-core plotting (discussion & design)
-
-Further, there are some goals that do not have our priority, but which may be nice for participants to work on:
-
-* More GUI backends: wx, gtk, ...  - a template is provided.
-* Increase test coverage - let's reach 100%!
-* Functionality to test a rendered image with a reference. Some image processing required. Also incorporate this in Travis CI.
-* Pick one of the [issues](https://github.com/vispy/vispy/issues?state=open)
-* ...
-
 
 
 
