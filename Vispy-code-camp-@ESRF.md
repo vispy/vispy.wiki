@@ -69,3 +69,15 @@ Any participant can come and expose its use case in 5-10 min.
 
 * Design, discussions, coding.
 
+
+## Goals
+
+We set a few goals that we hope to achieve during this code camp. We distinguish between implementation, design, and discussion.
+
+* visuals (design & implementation)
+* scene layer (design & implementation)  When this layer is established, it becomes 
+  much easier for other people to use vispy.
+* webgl interface (discussing & design, maybe implementation)
+* out-of-core plotting (discussion & design, maybe implementation)
+
+
