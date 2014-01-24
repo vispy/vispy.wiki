@@ -67,21 +67,19 @@ Presentation of the developers and the ESRF (field, interest to scientific graph
 
 #### Session 3: Advanced topics (1h30)
 
-Lighting talks (a few minutes each).
-
-1. gl-agg, antialiasing. (NR, 5-10 min)
-2. MPL backend. (NR, 5-10 min)
+1. gl-agg, antialiasing. (NR, 10 min)
+2. MPL backend. (NR, 10 min)
 3. WebGL backend. (CR, 10 min)
-4. Visualization of HDF5 files. (CR, 5 min)
-5. GUIs, traits, MVC & visuals...  (CR, 5 min)
+4. Visualization of HDF5 files. (CR, 10 min)
+5. GUIs, traits, MVC & visuals...  (CR, 10 min)
 6. ...
 
 
 #### Session 4: Use cases (30+ min)
 
-Any participant can come and expose its use case in 5-10 min.
+Any participant can come and expose its use case in 10 min.
 
-1. Visualization and manipulation of electrophysiological recordings. (CR, 5 min)
+1. Visualization and manipulation of electrophysiological recordings. (CR, 10 min)
 2. ESRF staff?
 3. ...
 
