@@ -18,15 +18,16 @@ We set a few goals that we hope to achieve during this code camp. We distinguish
 * How to integrate collections into the scene layer (design & implementation)
 * webgl interface (discussing & design, maybe implementation)
 * out-of-core plotting (discussion & design)
+* discussing dependencies for fast code (like isosurface extraction)
 
 Further, there are some goals that do not have our priority, but which may be nice for participants to work on:
 
 * More GUI backends: wx, gtk, ...  - a template is provided.
-* Increase test coverage - let's reach 100%!
+* Increase test coverage - let's aim for 100%!
 * Functionality to test a rendered image with a reference. Some image processing required. Also incorporate this in Travis CI.
 * Pick one of the [issues](https://github.com/vispy/vispy/issues?state=open).
 * Add visuals, i.e. encapsulate existing code (e.g. antialiased lines) in Visual classes.
-* ...
+* OpenCL interoperability
 
 
 
