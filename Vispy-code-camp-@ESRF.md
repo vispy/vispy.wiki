@@ -35,17 +35,19 @@ Further, there are some goals that do not have our priority, but which may be ni
 
 ### Wednesday 19
 
-#### Session 1: The Developers (30 min)
+#### Session 1: Individual presentations (9h-10h30)
 
-Presentation of the developers (field, interest to scientific graphics, previous work in graphics, interest in vispy). (5 min each)
+Presentation of the developers and the ESRF (field, interest to scientific graphics, previous work in graphics, interest in vispy). (15-20 min each)
     
 1. AK
 2. LC
 3. CR
 4. NR
+5. ESRF
 
+#### Coffee break (10h30-11h)
 
-#### Session 2: Introduction to Vispy (2h00)
+#### Session 2: Introduction to Vispy (11h-12h30)
 
 1. What is Vispy? (AK, 10 min)
   * Why?
@@ -60,7 +62,7 @@ Presentation of the developers (field, interest to scientific graphics, previous
 6. High-level interfaces. (CR, 10 min)
 
 
-#### Lunch?
+#### Lunch
 
 
 #### Session 3: Advanced topics (1h30)
@@ -75,7 +77,7 @@ Lighting talks (a few minutes each).
 6. ...
 
 
-#### Session 4: Use cases (30 min)
+#### Session 4: Use cases (30+ min)
 
 Any participant can come and expose its use case in 5-10 min.
 
