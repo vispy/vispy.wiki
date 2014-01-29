@@ -47,19 +47,19 @@ Presentation of the developers and the ESRF (field, interest to scientific graph
 
 #### Coffee break (10h30-11h)
 
-#### Session 2: Introduction to Vispy (11h-12h30)
+#### Session 2: Introduction to Vispy (11h-12h45)
 
-1. What is Vispy? (AK, 10 min)
+1. What is Vispy? (AK, 15 min)
   * Why?
   * What users are we targeting? (scientists, engineers, game developers...)
   * Possibilities and use cases? (scientific plotting, computer art/demo scene, data visualization, games...)
   * Rough overview of the different layers (which ones have been done, which ones remain to be done?)
 2. Introduction to modern OpenGL (NR or AK?, 20 min)
   * shaders, GLSL, VBOs, PyOpenGL, importance of batch calls
-3. GLOO. (NR or AK?, 10 min)
-4. Visuals. (CR, 10 min)
+3. GLOO. (NR or AK?, 15 min)
+4. Visuals, GUIs, and MVC. (CR, 20 min)
 5. Transforms, shader chaining, scenegraphs, Qt GraphicsView. (LC, 20 min)
-6. High-level interfaces. (CR, 10 min)
+6. High-level interfaces. (CR, 15 min)
 
 
 #### Lunch
@@ -67,12 +67,11 @@ Presentation of the developers and the ESRF (field, interest to scientific graph
 
 #### Session 3: Advanced topics (1h30)
 
-1. gl-agg, antialiasing. (NR, 10 min)
-2. MPL backend. (NR, 10 min)
-3. WebGL backend. (CR, 10 min)
+1. gl-agg, antialiasing. (NR, 15 min)
+2. MPL backend. (NR, 15 min)
+3. WebGL backend. (CR, 20 min)
 4. Visualization of HDF5 files. (CR, 10 min)
-5. GUIs, traits, MVC & visuals...  (CR, 10 min)
-6. ...
+5. ...
 
 
 #### Session 4: Use cases (30+ min)
