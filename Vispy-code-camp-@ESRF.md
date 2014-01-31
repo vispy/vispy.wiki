@@ -54,7 +54,7 @@ Presentation of the developers and the ESRF (field, interest to scientific graph
   * What users are we targeting? (scientists, engineers, game developers...)
   * Possibilities and use cases? (scientific plotting, computer art/demo scene, data visualization, games...)
   * Rough overview of the different layers (which ones have been done, which ones remain to be done?)
-2. Introduction to modern OpenGL (NR)
+2. Introduction to modern OpenGL (AK)
   * shaders, GLSL, VBOs, PyOpenGL, importance of batch calls
 3. GLOO. (NR)
 4. Visuals, GUIs, and MVC. (CR, 20 min)
