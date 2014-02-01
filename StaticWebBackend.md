@@ -34,31 +34,128 @@ There may be corner cases where it won't be possible to use this layer to implem
 
 But the idea is that most things can be done with this system.
 
-A quick example about how this system may look like (we need to find a better name than "context" for this layer).
 
-    # This serializable object contains everything we need to 
-    # generate Javascript code on top of vispy.js (vispy.js 
-    # basically reimplements GLOO in Javascript)
-    ctx = vispy.context.Context()
-    # Any GLOO object as a unique id
-    ctx.add("myVBO1", vispy.gloo.VBO(...))
-    ctx.add("myShader1", vispy.gloo.Shader(...))
-    ctx.add(...)  # add all GLOO objects
-    
-    @ctx.event()
-    def mouse_move(self, e):
-        # The context needs to understand precisely what to update
-        # in the GLOO objects, and how these updates relate
-        # to the user actions.
-        ctx.update("myShader1", "u_myuniform1", "e.position[0]*2")
-        
-    @ctx.paint()
-    def paint(self):
-        ctx.bind("myVBO1")
-        ctx.draw(...)
-        
-Basically, the idea is that this context should be aware of all GLOO objects, and what we do with them during painting and during events. Having to specify all these steps manually seems cumbersome. Maybe there's a way to automate that with AST parsing, but we need to specify a small set of functions that we'll support and that we'll be able to use when we write Vispy. A challenging task is to detect the operations performed on the `event` objects passed in the event functions (think about how zoom uniforms are updated with the mouse in a 2D plot, for example).
+## Intermediate representation
 
-Also, maybe there's already a way to automatically make a list at runtime of all GLOO objects defined in the script. In this case we would not have to add the objects by hand in the context. The more we can automate this, the better.
+Here is a proposition about how things could work. We define a sort of language-independent **intermediate representation** that describes how data is displayed, and how the user interacts with it. This representation is then compiled in a backend language: mainly Javascript, possibly C++ too. The challenge is to have a sufficiently rich representation to allow most of Vispy use-cases (primarily interactive data visualization), but not too rich so that it can be converted to non-Python language without too much hassle.
 
-Finally, generating Javascript code from this context should be straightforward. We could either convert in JSON, write a JS parser, or directly generate Javascript code from Python based on WebGL vispy.gloo.js.
+There are two elements in this representation: **objects** and **functions**.
+
+### Objects
+
+An object is defined by:
+
+* A globally unique identifier (GUID).
+* A type.
+* Data associated to the type's fields.
+
+The type is one of the following:
+
+* VBO
+* Shader
+* Texture
+* other GLOO types...
+* other user-defined types
+
+Each type comes with a set of fields (attributes) and methods.
+
+There can be custom objects: for example, an object containing data in the original coordinate system (whereas the VBO might contain transformed data). We should restrict the data types to basic types + arrays of basic types.
+
+
+### Functions
+
+There are several functions:
+
+* init (GL function, mandatory)
+* paint (GL function, mandatory)
+* resize (GL function, mandatory)
+* mouse_move
+* mouse_click
+* timer (for fixed-clock animations)
+* other vispy.app events
+
+The three mandatory GL functions describe how the scene is rendered. The other functions describe how the objects are updated following user or automatic events. This information describes with perfect accuracy the entire interactive visualization.
+
+Now the tricky part. Each of these functions needs to be represented in a language-independent way. Yet, in our use-case, it will be provided as a Python function. We need to convert a Python function into an abstract representation that could be compiled in Javascript or C++. Not particularly easy.
+
+With static compilation, we would take the Python code of Vispy and the user script, and we would convert that to an abstract representation that could be easily compiled in other languages. This seems quite unrealistic to achieve.
+
+With Just-In-Time (JIT) compilation, we would execute the Python script (Vispy + user script), and we would capture all GLOO actions at runtime. Those would be compiled into a language-independent intermediate representation. I think this is an interesting direction.
+
+## Intermediate language
+
+The language is defined by **variables**, **memory** and **instructions**. The memory contains the objects belonging to the current Context. The objects are collections of elementary variables (numbers, arrays, strings). The functions of our representation are made of elementary instructions.
+
+### Instruction set
+
+What can each function do? As far as the three GL functions are concerned, it is most of the time sufficient to allow them to:
+
+* consider an object from its GUID
+* call a method (`VBO.bind()`, `Shader.compile()`, `draw()`, etc.)
+
+User actions are harder, because virtually anything could be done (think about a complex video game...). We need to restrict the possibilities. A solution could be to pre-specify the list of functions that can be called here:
+
+* consider an object from its GUID
+* retrieve data from a field of this object
+* call a method of one of these objects (update part of VBO, update value of uniform, etc.)
+* retrieve an argument of the function (with mouse position, key pressed, etc.)
+* call one function among those defined in some **instruction set**
+
+The instruction set could contain just the pure functions we'd need. Plus, it would be easy to add new functions to the set as we add new features/layers to Vispy, and as users use the library. To convert a visualization to Javascript, one would notably need to convert all these functions to Javascript as well. But this would only be done once. Then, any visualization could be converted "for free".
+
+Here are examples of such functions:
+
+* create a new variable
+* update an existing variable
+* arithmetic operations (Python syntax: +, x, -, /, mod...)
+* bitwise operations (Python syntax)
+* comparisons (Python syntax: equality, less-than, greater-than...)
+* a few mathematical functions (cos, sin, exp...)
+* control flow (*special syntax*: `testif(condition, then, else)`, for loops, etc.)
+
+Basically, we need to create the simplest language possible that allows us to write Vispy.
+
+### JIT compilation from Python to the intermediate language
+
+We need a **frontend compiler** from Python to this intermediate language, and a **backend compiler** from this intermediate language to Javascript (and possibly C++, much later...). Although we can defer the backend to later, we still need the frontend before we write Vispy. At the very least, we should have a minimal instruction set. We probably need to have a working prototype to ensure that the intermediate language is sufficient.
+
+Let's detail how the frontend compiler works. This compiler will convert all functions (GL functions and user action callbacks) to the intermediate language. At the top, we have Python code on top of GLOO (Vispy, user code). At the bottom, we have code written in the intermediate language.
+
+Since I expect our GL functions to be quite simple, we have nothing particular to do for them. We will write Vispy normally in Python. To convert those functions, we will execute the code, execute these functions by rerouting dynamically all GLOO calls to the compiler. The compiler will track all created GLOO objects, assign GUIDs on the fly, and will register the lists of GLOO functions and methods called. **This will only work if there is no complicated control flow in these functions**. In other words, the init, paint and resize functions should only do simple things, such as looping through all GL objects, calling their methods, etc. There should not be conditional statements, or loops with an arbitrary number of iterations (that would change after initialization).
+
+User actions are harder to tackle. Here are a few real-world examples:
+
+* Zooming in a plot: in `mouse_move`, take `e.mouse_position`, take the exponential of it, and then update the uniform called `translate` with this value.
+* Tooltip text when clicking on a data point: in `mouse_click`, take `e.mouse_position`, take the array `user_data.transformed`, find the index `i` of the closest point from the mouse position, take `user_data.tooltip_text[i]`, convert that in GL data using some Vispy functions, and update a specific VBO with this data.
+* Video game: the sequence of elementary operations performed on the scene when a user action is done can be arbitrarily complicated.
+
+The instruction set could contain low-level operations (such as arithmetic operations, vector operations) and also high-level operations (for example, obtaining GPU data from a text string). There is a trade-off: with only low-level operations, we would have many things to re-implement in Javascript (some of NumPy functionality). With high-level operations, we would have high-level functionality to re-implement (like converting text to GPU data).
+
+How to track these operations? One possibility would be to create a `Drop` class in Python: we would call the event functions with an instance of these classes instead of an actual number (like an actual mouse position). This function would implement `__add__`, `__leq__` and all the other functions that can override most of the operations of our instruction set. Then, each operation would record it in an internal list.
+
+For control flow, we **could not** use standard `if` statements with an object *depending* (directly or indirectly) on an `event` object. Rather, we would need to call our own `testif(condition, then, else)` function on this object. This severely restricts what we can do with event objects. However, sticking to these strong requirements ensures that everything we build on top of Vispy will be automatically convertable to pure Javascript for free!
+
+If we need some complicated algorithm, it may be simpler to simply encapsulate it in a specific function that we add to our instruction set. As long as this function is not converted in Javascript, we won't be able to use the static WebGL backend.
+
+
+### Backend compiler
+
+The Javascript backend compiler will take the intermediate representation, and generate Javascript code. This code will call GLOO functions that will need to be reimplemented (in other words, we'll need to rewrite GLOO in Javascript). Hopefully, this should not be too complicated, as this layer is quite thin. In addition, this Javascript module can be useful on its own.
+
+We will also probably need a very lightweight Javascript module that handles array-like variables, and replicate a tiny portion of NumPy (mainly vectorized computations). There already are Javascript types for that ([Typed arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Typed_arrays)).
+
+## Conclusion
+
+In conclusion, it is critical to think about these issues right now **before we write Vispy on top of GLOO**. Otherwise, it will be extremely difficult to implement a static WebGL backend *after* the higher-layer have been developed.
+
+What do we need to do then?
+
+* Design the minimal instruction set we need for now (we can extend it later).
+* Write a `Drop` class that records every operation that is done on the event objects, during user actions.
+* Create a sort of hijacked GLOO that does not execute the GLOO operations, but records them carefully. It should also track all GLOO objects that are created.
+* Write a battery of tests that define some visualization using functions from a higher-level layer, and then call the GL functions init, paint and resize and the user action callbacks with Drop instances. This will ensure that only operations from our instruction set are being used.
+* Later, write a Javascript backend compiler for our intermediate language.
+
+This represents a lot of work, and puts some constraints while we work on pure Python Vispy. However, I think that ending up in an automatic way of generating a static pure HTML/JS WebGL visualization from Python would be extremely valuable. Think about the IPython notebook: you would do some data analysis with Vispy in the notebook, then convert it in HTML with nbconvert or nbviewer. You will continue to see your interactive plots without the need for a Python server. The plot would still be interactive, with any kind of interactivity we could imagine (pan/zoom, tooltips, etc.).
+
+Finally, I should add that this whole approach may be advantageously decoupled from OpenGL visualization, as it is probably much more general. The reason is that the only OpenGL-related stuff is in GLOO, which is already abstracted away in this approach (we just call GLOO through a small set of functions). The same approach could work for non-OpenGL visualization applications. Then, we could have contributors that know nothing about OpenGL.
