@@ -29,7 +29,11 @@ Further, there are some goals that do not have our priority, but which may be ni
 * Add visuals, i.e. encapsulate existing code (e.g. antialiased lines) in Visual classes.
 * OpenCL interoperability
 
+## Technical notes to be aware of
 
+* [WebGL backend](https://github.com/vispy/vispy/wiki/WebBackend)
+* [Static WebGL backend](https://github.com/vispy/vispy/wiki/StaticWebBackend)
+* [Visuals & scene graph](https://github.com/vispy/vispy/wiki/Visuals-and-scene-graph)
 
 ## Program
 
