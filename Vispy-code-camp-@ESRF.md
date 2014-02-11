@@ -24,10 +24,15 @@ Further, there are some goals that do not have our priority, but which may be ni
 
 * More GUI backends: wx, gtk, ...  - a template is provided.
 * Increase test coverage - let's aim for 100%!
-* Functionality to test a rendered image with a reference. Some image processing required. Also incorporate this in Travis CI.
+* Functionality to test a rendered image with a reference. Some image processing required. Also incorporate this in Travis CI. See issue #89.
 * Pick one of the [issues](https://github.com/vispy/vispy/issues?state=open).
 * Add visuals, i.e. encapsulate existing code (e.g. antialiased lines) in Visual classes.
 * OpenCL interoperability
+* More examples/use-cases (with issue #89, these can become tests as well).
+* Make vispy.gloo standalone (issue #52)
+* webgl backend implementation (but needs design first, see above)
+* ... Whatever you think is useful :)
+
 
 ## Technical notes to be aware of
 
