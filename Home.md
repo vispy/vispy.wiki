@@ -1,3 +1,9 @@
+Current
+-------
+
+  * [Code camp](Vispy-code-camp-@ESRF)
+  * [Google summer of code 2014](GSoC-2014)
+
 Meta
 ----
 
