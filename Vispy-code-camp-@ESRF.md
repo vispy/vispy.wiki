@@ -29,6 +29,7 @@ Further, there are some goals that do not have our priority, but which may be ni
 * OpenCL interoperability
 * More examples/use-cases (with issue #89, these can become tests as well).
 * Make vispy.gloo standalone (issue #52)
+* How to draw multiple curves efficiently (in a single pass), i.e. re-implement old glMultiDrawArrays
 * webgl backend implementation (but needs design first, see above)
 * Pick one of the [issues](https://github.com/vispy/vispy/issues?state=open), e.g. #97.
 * ... Whatever you think is useful :)
