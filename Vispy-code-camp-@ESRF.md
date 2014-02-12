@@ -22,6 +22,7 @@ We set a few goals that we hope to achieve during this code camp. We distinguish
 
 Further, there are some goals that do not have our priority, but which may be nice for participants to work on:
 
+* Test new PyOpenGL 3.1.0 (beta)
 * More GUI backends: wx, gtk, ...  - a template is provided.
 * Increase test coverage - let's aim for 100%!
 * Functionality to test a rendered image with a reference. Some image processing required. Also incorporate this in Travis CI. See issue #89.
