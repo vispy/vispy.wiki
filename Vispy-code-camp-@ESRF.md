@@ -81,7 +81,7 @@ Presentation of the developers and the ESRF (field, interest to scientific graph
 2. MPL backend. (NR, 15 min)
 3. WebGL backend. (CR, 20 min)
 4. Visualization of HDF5 files. (CR, 10 min)
-5. ...
+5. OpenGL/OpenCL interoperability. (CR, 10 min)
 
 
 #### Session 4: Use cases (30+ min)
