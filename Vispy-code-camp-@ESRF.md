@@ -19,6 +19,7 @@ We set a few goals that we hope to achieve during this code camp. We distinguish
 * webgl interface (discussing & design, maybe implementation)
 * out-of-core plotting (discussion & design)
 * discussing dependencies for fast code (like isosurface extraction)
+* Discussing update on gloo API
 
 Further, there are some goals that do not have our priority, but which may be nice for participants to work on:
 
