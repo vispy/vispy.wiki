@@ -79,8 +79,8 @@ Presentation of the developers and the ESRF (field, interest to scientific graph
 
 #### Session 3: Advanced topics (1h30)
 
-1. gl-agg, antialiasing. (NR, 15 min)
-2. MPL backend. (NR, 15 min)
+1. Collection objects. (NR, 15 min)
+2. gl-agg, antialiasing. (NR, 15 min)
 3. WebGL backend. (CR, 20 min)
 4. Visualization of HDF5 files. (CR, 10 min)
 5. OpenGL/OpenCL interoperability. (CR, 10 min)
