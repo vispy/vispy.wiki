@@ -35,8 +35,5 @@ API specification
 Web backend
 -----------
   
-  * [Static backend](wiki/WebGL. StaticWebBackend)
-  * [Strategies about a possible web-based backend](wiki/WebGL. WebBackend)
-  * [Older notes about browser integration](wiki/WebGL. BrowserIntegration)
-  * [Integration with IPython](wiki/WebGL. IPythonintegration)
+  * [Overview](wiki/WebGL. Overview)
   
