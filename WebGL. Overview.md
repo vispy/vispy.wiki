@@ -1,4 +1,4 @@
-The WebGL backend allows you to render interactive visualizations in the browser. There are several web backends, sorted here by increasing difficulty.
+The WebGL backend allows you to render interactive visualizations in the browser. There are several web backends, sorted here by increasing difficulty of implementation.
 
 
 ### Server-side online backend

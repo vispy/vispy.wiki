@@ -1,0 +1,1 @@
+[Redirection](wiki/Project. Vispy-code-camp-@ESRF).
