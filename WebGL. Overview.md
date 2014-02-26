@@ -3,7 +3,7 @@ The WebGL backend allows you to render interactive visualizations in the browser
 
 ### Server-side online backend
 
-Issue #134.
+[Issue #134](https://github.com/vispy/vispy/issues/134).
 
 In this backend, the Python server does the rendering, and streams PNG images to the browser via WebSockets. The browser just displays them. In return, the browser streams user actions to Python.
 
@@ -13,7 +13,7 @@ In this backend, the Python server does the rendering, and streams PNG images to
 
 ### Client-side online backend
 
-Issue #133.
+[Issue #133](https://github.com/vispy/vispy/issues/133).
 
 In this backend, the Python server streams gloo commands to the browser via WebSockets. The browser interprets them with WebGL. In return, the browser streams user actions to Python.
 
@@ -23,7 +23,7 @@ In this backend, the Python server streams gloo commands to the browser via WebS
 
 ### Offline backend
 
-Issue #130.
+[Issue #130](https://github.com/vispy/vispy/issues/130).
 
 In this backend, Python compiles an interactive visualization to a JSON representation. This string contains the list of gloo objects, organized within visuals, themselves organized within a scene graph (including transformations). The data is contained in PNG images (that could be stored separately and not in the JSON file).
 
