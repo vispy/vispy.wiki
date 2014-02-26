@@ -1,49 +1,54 @@
-Current
--------
-
-  * [Code camp](Vispy-code-camp-@ESRF)
-  * [Google summer of code 2014](GSoC-2014)
-
-Meta
-----
-
-  * [Overview of the project](wiki/Overview)
-  * [Scope of the project](wiki/Scope)
-  * [Agenda](wiki/Agenda)
-  * [Design principles](wiki/DesignPrinciples)
-  * [Use cases](wiki/UseCases)
-  * [Interesting links](wiki/Links)
-  * [Usage Examples](wiki/UsageExamples)
-  
-API specification
+About the project
 -----------------
 
-  * [Style guide](wiki/API_Guide)
-  * [OpenGL wrapper](wiki/API_OpenGL)
-  * [Transforms](wiki/API_Transforms)
-  * [Shader system](wiki/API_Shaders)
-  * [Visuals layer](wiki/API_Visuals)
-  * [Collections](wiki/API_Collections)
-  * [Event system](wiki/API_Events)
-  * [App system](wiki/API_App)
+  * [Overview of the project](wiki/Project. Overview)
+  * [Scope of the project](wiki/Project. Scope)
+  * [Code camp](Project. Vispy-code-camp-@ESRF)
+  * [Google summer of code 2014](Project. GSoC-2014)
+  * [Agenda](wiki/Project. Agenda)
+  * [Interesting links](wiki/Links)
 
+Code
+----
+
+  * [Design principles](wiki/Code. DesignPrinciples)
+  * [Guide](wiki/Code. Guide)
+  
 Technical topics
 ----------------
 
-  * [Visuals and scene graph] (wiki/Visuals-and-scene-graph)
-  * [Incompatibilities between normal OpenGL and ES 2.0](wiki/EScompat)
-  * [Methods for antialiasing](wiki/Antialiasing)
-  * [Notes about transparency](wiki/Transparency)
-  * [Notes about the window manager](wiki/GLWindow)
-  * [Integration with IPython](wiki/IPythonintegration)
-  * [Notes about shading code templating](wiki/ShaderTemplating)
-  * [High level modules](wiki/HighLevelModules)
-  * [Code generation](wiki/CodeGeneration)
+  * [Visuals and scene graph] (wiki/Tech. Visuals-and-scene-graph)
+  * [Incompatibilities between normal OpenGL and ES 2.0](wiki/Tech. EScompat)
+  * [Methods for antialiasing](wiki/Tech. Antialiasing)
+  * [Notes about transparency](wiki/Tech. Transparency)
+  * [Notes about the window manager](wiki/Tech. GLWindow)
+  * [Notes about shading code templating](wiki/Tech. ShaderTemplating)
+  * [High level modules](wiki/Tech. HighLevelModules)
+  * [Code generation](wiki/Tech. CodeGeneration)
+
+Usage
+-----
+
+  * [Usage Examples](wiki/Usage. UsageExamples)
+  * [Use cases](wiki/Usage. UseCases)
 
 Web backend
 -----------
   
-  * [Static backend](wiki/StaticWebBackend)
-  * [Strategies about a possible web-based backend](wiki/WebBackend)
-  * [Older notes about browser integration](wiki/BrowserIntegration)
+  * [Static backend](wiki/WebGL. StaticWebBackend)
+  * [Strategies about a possible web-based backend](wiki/WebGL. WebBackend)
+  * [Older notes about browser integration](wiki/WebGL. BrowserIntegration)
+  * [Integration with IPython](wiki/WebGL. IPythonintegration)
   
+API specification
+-----------------
+
+  * [Style guide](wiki/API. Guide)
+  * [OpenGL wrapper](wiki/API. OpenGL)
+  * [Transforms](wiki/API. Transforms)
+  * [Shader system](wiki/API. Shaders)
+  * [Visuals layer](wiki/API. Visuals)
+  * [Collections](wiki/API. Collections)
+  * [Event system](wiki/API. Events)
+  * [App system](wiki/API. App)
+
