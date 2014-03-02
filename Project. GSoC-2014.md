@@ -1,6 +1,6 @@
 ## Overview
 
-* Look at [this blog post](cyrille.rossant.net/back-from-our-first-vispy-code-camp-at-esrf/) for an up-to-date project status.
+* Look at [this blog post](http://cyrille.rossant.net/back-from-our-first-vispy-code-camp-at-esrf/) for an up-to-date project status.
 
 * Look at [the open issues on GitHub](https://github.com/vispy/vispy/issues?state=open) to get a sense of the ongoing tasks.
 
