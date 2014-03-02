@@ -1,8 +1,9 @@
+[**Google summer of code 2014**](Project. GSoC-2014)
+
 About the project
 -----------------
 
   * [Code camp](Project. Vispy-code-camp-@ESRF)
-  * [Google summer of code 2014](Project. GSoC-2014)
   * [Interesting links](wiki/Links)
 
 Usage
@@ -36,4 +37,3 @@ Web backend
 -----------
   
   * [Overview](wiki/WebGL. Overview)
-  

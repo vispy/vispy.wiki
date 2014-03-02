@@ -1,3 +1,10 @@
+## Overview
+
+* Look at [this blog post](cyrille.rossant.net/back-from-our-first-vispy-code-camp-at-esrf/) for an up-to-date project status.
+
+* Look at [the open issues on GitHub](https://github.com/vispy/vispy/issues?state=open) to get a sense of the ongoing tasks.
+
+
 ## What is Vispy?
 
 [Vispy](http://vispy.org) is a high-performance interactive visualization library in Python that brings the power of graphics cards (modern OpenGL: shaders, vertex buffer objects, etc.) to the masses. While Vispy primarily targets scientific visualization of very large datasets, it also offers a powerful and flexible infrastructure for building beautiful and fast data-intensive graphical applications in Python. We also plan to create a browser HTML/Javascript backend based on WebGL.
@@ -5,9 +12,9 @@
 
 ## Status of the project
 
-Vispy is still a very young library. The most fundamental building blocks have been created. We are now focusing our efforts on the next critical modules that will form the core of the library. There are also multiple side modules and features of great interest that could be developed in parallel.
+Vispy is still a very young library. The most fundamental building blocks have been created, we have a testing infrastructure, and we are now focusing our efforts on the core modules: visuals, transforms, shader chaining, scene graph. There are also multiple side modules, features, and examples of interest that could be developed in parallel.
 
-The current version of Vispy (0.2) is only useful to OpenGL-aware users. However, the upcoming modules we are currently working on will remove this requirement. Eventually, we want to hide the whole complexity of OpenGL to most end-users. Yet, expert users will always have the possibility to get their hands dirty on raw OpenGL commands and shaders.
+The current version of Vispy (0.2) is only useful to OpenGL-aware users. However, the upcoming modules we are currently working on will remove this requirement. Eventually, we want to hide most of the complexity of OpenGL to end-users. Yet, expert users will always have the possibility to get their hands dirty on raw OpenGL commands and shaders.
 
 We have yet to reach the critical mass of code required to enable scientific developers to use Vispy. GSoC would be a great opportunity to achieve this goal.
 
@@ -40,7 +47,7 @@ The goal is to make progress on the three fundamental modules of Vispy:
 * Shader chaining
 * Transforms
 
-Very good experience of modern OpenGL, GLSL and Python is required. A solid mathematical background is a plus.
+Initial work has been done by Luke Campagnola. We have to thoroughly test the API with multiple real-world use cases. Very good experience of modern OpenGL, GLSL and Python is required. A solid mathematical background is a plus.
 
 
 ### High-level interfaces
@@ -63,9 +70,9 @@ Very good experience of Python, Javascript and client-server architectures is re
 
 #### Offline backend
 
-An entire interactive visualization script written in Python is entirely compiled into a standalone HTML/Javascript document. This is a challenging task because it requires to develop a domain-specific language that can be understood by both Python and Javascript. Most of the project will consist in developing a way to translate Python functions in Javascript.
+An entire interactive visualization script written in Python is entirely compiled into a standalone HTML/Javascript document. To this end, we need to make sure all classes can be exported in JSON: gloo objects, visuals, transforms, the scene graph, etc.
 
-This project is highly technical. The student needs to be highly skilled in Python, NumPy and Javascript. A background in mathematics or theoretical computer science, including theory of programming languages (semantics, parsers, abstract syntax trees, control flow graphs, abstract interpretation, compilers, interpreters, JIT compilers, etc.) is a *big* plus. Experience with PyPy, LLVM, emscripten, asm.js, and Python->Javascript libraries such as Brython, pyjs, Pythonium, PythonJS is a plus.
+This project is highly technical. The student needs to be highly skilled in Python, NumPy and Javascript.
 
 
 #### IPython notebook integration
@@ -115,7 +122,7 @@ Note: most of us are likely to be at [EuroSciPy 2014](https://www.euroscipy.org/
 
 * Nicolas Rougier: Unavailable during Euroscipy period (late August).
 * Almar Klein: Unavailable one week (will fill in date), and August is a bit busy.
-* Cyrille Rossant: Unavailable in early August.
+* Cyrille Rossant: Unavailable during the first two weeks of August.
 
 
 ### Links
