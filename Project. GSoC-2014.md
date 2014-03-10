@@ -1,3 +1,5 @@
+![Molecular viewer in Vispy](http://i1.ytimg.com/vi/uOSrplCF4kU/mqdefault.jpg)
+
 ## Overview
 
 * Look at [this blog post](http://cyrille.rossant.net/back-from-our-first-vispy-code-camp-at-esrf/) for an up-to-date project status.
