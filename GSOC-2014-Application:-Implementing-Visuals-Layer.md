@@ -20,9 +20,12 @@
 Implementing Visuals layer and related functionality in vispy
 
 ## Proposal Abstract
-A short description of your proposed project
+Vispy currently offers a Pythonic interface to OpenGL, gloo, which requires the knowledge of OpenGL and shaders. The next step towards achieving Vispy's primary goal, ie  providing independence from OpenGL for the end-users, is the visuals layer. The visuals layer provides an abstraction layer over gloo and lets you create and modify visual objects on the scene with a Pythonic interface. The objective of this proposal is to implement high-priority visuals with the visuals architecture and related functionality for the same.
 
 ## Proposal Detailed Description/Timeline
+This is a rough sketch of the features I plan to implement and how I intend to implement them.
+* ### Basic Visuals
+
 
 ## Programming Experience
 
