@@ -30,8 +30,12 @@ This is a rough sketch of the features I plan to implement and how I intend to i
 * Polygon
 * Disc
 * Text
+* Mesh
 
-
+### Attributes
+* Fill
+* Stroke
+* Painting - Solid color, Gradients
 
 ## Programming Experience
 
