@@ -39,6 +39,13 @@ This is a rough sketch of the features I plan to implement and how I intend to i
 
 ## Contributions
 
+### Merged
+* https://github.com/vispy/vispy/pull/109
+
+### Unmerged
+* https://github.com/vispy/vispy/pull/191
+* https://github.com/vispy/vispy/pull/190
+
 ## Programming Experience
 
 ## Other Schedule Information
