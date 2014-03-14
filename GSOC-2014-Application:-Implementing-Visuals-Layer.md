@@ -37,11 +37,14 @@ This is a rough sketch of the features I plan to implement and how I intend to i
 * Stroke
 * Painting - Solid color, Gradients
 
+## Contributions
+
 ## Programming Experience
 
-## Links to additional information
-
 ## Other Schedule Information
+
+I have my final semester exams from 2nd to 15th March and will be returning home on 16th March (midway Community Bonding Period). So during this period I won't be contributing much code, just lightly reading up relevant references and documentation.
+Apart from these I have my summer vacation till August 1st when my college reopens. As the first few weeks won't be heavy, I can contribute as per GSOC timeline.
 
 ## References
 
