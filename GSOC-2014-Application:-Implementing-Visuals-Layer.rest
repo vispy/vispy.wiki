@@ -47,6 +47,10 @@ Parameters:
 
 ``rad`` : (x-radius, y-radius)
 
+``color``: (R, G, B)
+
+``border``: (size, style, color)
+
 
 * **CircleVisual**
 
@@ -55,6 +59,10 @@ Parameters:
 ``pos`` : position
 
 ``rad`` : radius
+
+``color``: (R, G, B)
+
+``border``: (size, style, color)
 
 It will inherit from EllipseVisual but with only one value for x and y radii.
 
@@ -76,15 +84,11 @@ PolygonVisual will require the use of tessellation algorithm to be provided by v
 
 ``size``: text size
 
+``weight``: font-weight
+
 Anti-aliasing can be implemented if time permits.
 
 * **MeshVisual**
-
-**Attributes**
-
-* Fill
-* Stroke
-* Painting - Solid color, Gradients
 
 Timeline
 ~~~~~~~~
@@ -98,24 +102,23 @@ Timeline
 :Week 1 (19th May - 25th May):
  [Coding period starts] Working on issues pertaining to LineVisual.
  
-:Week 2 (26th May - 1st June):
+:Week 2 and 3 (26th May - 8th June):
  Implementing EllipseVisual and Circle Visuals possibly based on http://slabode.exofire.net/circle_draw.shtml
 
-:Week 3 and 4 (2nd June - 15th June):
+:Week 4 and 5 (9th June - 22nd June):
  Implementing tessellation algorithms in vispy.geometry either from scratch or port it from scipy.spatial or from CGAL.
- 
-:Week 5 (16th June - 22nd June):
- Implement PolygonVisual based on vispy.geometry package 
  
 :Mid-term Evaluation (23rd June - 27th June):
  Finish up on any left-over work and submit for evaluation.
 
-:Week 6 and 7 (28th June - 11th July):
+:Week 6 (28th June - 4th July):
+ Implement PolygonVisual based on vispy.geometry package 
+ 
+:Week 7 and 8 (5th July - 18th July):
  Implement TextVisual with font, color and size support.
- 
-:Week 8 (12th July - 18th July):
- 
+
 :Week 9 (19th July - 25th July):
+ Work on MeshVisual implemented by Luke and create examples.
  
 :Week 10 (26th July - 1st August):
  
