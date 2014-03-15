@@ -65,9 +65,13 @@ Parameters:
 PolygonVisual will require the use of tessellation algorithm to be provided by vispy.geometry.
 
 * **TextVisual**
+
 ``text``: text data to be rendered
+
 ``font``: text-font
+
 ``color``: text-color
+
 ``size``: text size
 
 Anti-aliasing can be implemented if time permits.
