@@ -66,9 +66,13 @@ PolygonVisual will require the use of tessellation algorithm to be provided by v
 
 * **TextVisual**
 ``text``: text data to be rendered
+``font``: text-font
+``color``: text-color
+``size``: text size
 
+Anti-aliasing can be implemented if time permits.
 
-* **MeshVisual** - Work in progress
+* **MeshVisual**
 
 **Attributes**
 
