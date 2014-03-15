@@ -22,7 +22,7 @@ Implementing Visuals layer and related functionality in vispy
 ## Proposal Abstract
 Vispy currently offers a Pythonic interface to OpenGL, gloo, which requires the knowledge of OpenGL and shaders. The next step towards achieving Vispy's primary goal, ie  providing independence from OpenGL for the end-users, is the visuals layer. The visuals layer provides an abstraction layer over gloo and lets you create and modify visual objects on the scene with a Pythonic interface. The objective of this proposal is to implement high-priority visuals using the visuals architecture and related functionality for the same.
 
-## Proposal Detailed Description/Timeline
+## Proposal Features
 This is a rough sketch of the features I plan to implement and how I intend to implement them.
  
 ### Basic Visuals
@@ -30,19 +30,60 @@ This is a rough sketch of the features I plan to implement and how I intend to i
 * Polygon
 * Disc
 * Text
-* Mesh
+* Mesh - Work in progress
 
 ### Attributes
 * Fill
 * Stroke
 * Painting - Solid color, Gradients
 
+## Timeline
+
+### Pre-GSoC (till 21st April)
+Become more familiar with the code-base
+
+### Community Bonding Period (22nd April - 18th May)
+Read up on ideas and source-codes relevant to Visuals and discuss them with mentors.
+Also, code contributions would be low due to final exams
+
+### Week 1 (19th May - 25th May) - Coding period starts
+
+### Week 2 (26th May - 1st June)
+
+### Week 3 (2nd June - 8th June)
+
+### Week 4 (9th June - 15th June)
+
+### Week 5 (16th June - 22nd June)
+
+### Mid-term Evaluation (23rd June - 27th June)
+
+### Week 6 (28th June - 4th July)
+
+### Week 7 (5th July - 11th July)
+
+### Week 8 (12th July - 18th July)
+
+### Week 9 (19th July - 25th July)
+
+### Week 10 (26th July - 1st August)
+
+### Week 11 (2nd August - 8th August)
+
+### Week 12 (9th August - 15th August)
+
+### Final Evaluation (18th August - 25th August)
+
+### Post GSoC (beyond 25th August)
+
 ## Contributions
 
 ### Merged
 * https://github.com/vispy/vispy/pull/109
+* https://github.com/vispy/vispy/pull/191, https://github.com/vispy/vispy/pull/190
+
+### Unmerged
 * https://github.com/vispy/vispy/pull/191
-* https://github.com/vispy/vispy/pull/190
 
 ## Programming Experience
 
