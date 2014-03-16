@@ -40,10 +40,10 @@ This is a rough sketch of the features I plan to implement and how I intend to i
 Each Visual will have the following features:
 
 1. Clean interface
- 
 
+2. Integration with vispy.color
 
-2. Examples depicting functionality
+3. Examples depicting functionality
 
 * **LineVisual** 
 
