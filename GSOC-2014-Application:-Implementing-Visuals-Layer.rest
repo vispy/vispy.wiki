@@ -114,20 +114,19 @@ Timeline
 :Week 8 and 9 (12th July - 25th July):
  Work on MeshVisual implemented by Luke and create examples.
 
-:Week 10 (26th July - 1st August):
+:Week 10 and 11 (26th July - 8th August):
  Implement TextVisual with font, color and size support. 
  
-:Week 11 (2nd August - 8th August):
- 
- 
 :Week 12 (9th August - 15th August):
- 
+ Finish up left-over work and documentation
  
 :Final Evaluation (18th August - 25th August):
  
  
 :Post GSoC (beyond 25th August):
- 
+ * Implement full-fledged TextVisual support
+* Complete vispy.geometry package
+* Implement GraphVisual, BezierCurveVisual, NurbsSurfaceVisual, VolumeVisual
  
 Contributions
 -------------
