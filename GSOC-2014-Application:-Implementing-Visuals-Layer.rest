@@ -60,7 +60,9 @@ Parameters:
 ``border``: (size, style, color)
 
 EllipseVisual will have two implementations - 
+
 1. using PolygonVisual
+
 2. using PointsVisual
 
 The default behavior is to choose the best suited implementation depending on the number of ellipses and the sizes to be rendered. The user can override the default behavior and explicitly use the implementation he/she desires.
@@ -94,22 +96,22 @@ Timeline
  [Coding period starts] Working on issues pertaining to LineVisual.
  
 :Week 2 and 3 (26th May - 8th June):
- Implementing EllipseVisual and Circle Visuals possibly based on http://slabode.exofire.net/circle_draw.shtml
+ Implementing tessellation algorithms in vispy.geometry either from scratch or port it from scipy.spatial or from CGAL. 
 
 :Week 4 and 5 (9th June - 22nd June):
- Implementing tessellation algorithms in vispy.geometry either from scratch or port it from scipy.spatial or from CGAL.
+ Implement PolygonVisual based on vispy.geometry package 
  
 :Mid-term Evaluation (23rd June - 27th June):
  Finish up on any left-over work and submit for evaluation.
 
 :Week 6 (28th June - 4th July):
- Implement PolygonVisual based on vispy.geometry package 
+ Implementing EllipseVisual and Circle Visuals
  
 :Week 7 and 8 (5th July - 18th July):
- Implement TextVisual with font, color and size support.
+ Work on MeshVisual implemented by Luke and create examples.
 
 :Week 9 (19th July - 25th July):
- Work on MeshVisual implemented by Luke and create examples.
+ Implement TextVisual with font, color and size support.
  
 :Week 10 (26th July - 1st August):
  
