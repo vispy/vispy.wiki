@@ -45,6 +45,10 @@ Parameters:
 
 ``pos``: set of vertices representing the polygon to be rendered
 
+``color``: (R, G, B, A)
+
+``border``: (size, style, color)
+
 PolygonVisual will require the use of tessellation algorithm to be provided by vispy.geometry.
 
 * **EllipseVisual**
@@ -55,7 +59,7 @@ Parameters:
 
 ``rad`` : (x-radius, y-radius)
 
-``color``: (R, G, B)
+``color``: (R, G, B, A)
 
 ``border``: (size, style, color)
 
@@ -75,7 +79,7 @@ Parameters:
 
 ``rad`` : radius
 
-``color``: (R, G, B)
+``color``: (R, G, B, A)
 
 ``border``: (size, style, color)
 
@@ -104,24 +108,26 @@ Timeline
 :Mid-term Evaluation (23rd June - 27th June):
  Finish up on any left-over work and submit for evaluation.
 
-:Week 6 (28th June - 4th July):
- Implementing EllipseVisual and Circle Visuals
+:Week 6 and 7 (28th June - 11th July):
+ Implementing EllipseVisual and CircleVisual
  
-:Week 7 and 8 (5th July - 18th July):
+:Week 8 and 9 (12th July - 25th July):
  Work on MeshVisual implemented by Luke and create examples.
 
-:Week 9 (19th July - 25th July):
- Implement TextVisual with font, color and size support.
- 
 :Week 10 (26th July - 1st August):
+ Implement TextVisual with font, color and size support. 
  
 :Week 11 (2nd August - 8th August):
  
+ 
 :Week 12 (9th August - 15th August):
+ 
  
 :Final Evaluation (18th August - 25th August):
  
+ 
 :Post GSoC (beyond 25th August):
+ 
  
 Contributions
 -------------
