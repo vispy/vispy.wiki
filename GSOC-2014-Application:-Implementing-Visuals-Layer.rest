@@ -39,6 +39,14 @@ This is a rough sketch of the features I plan to implement and how I intend to i
 
 Implemented but further extension can be done
 
+* **PolygonVisual**
+
+Parameters:
+
+``pos``: set of vertices representing the polygon to be rendered
+
+PolygonVisual will require the use of tessellation algorithm to be provided by vispy.geometry.
+
 * **EllipseVisual**
 
 Parameters: 
@@ -51,6 +59,11 @@ Parameters:
 
 ``border``: (size, style, color)
 
+EllipseVisual will have two implementations - 
+1. using PolygonVisual
+2. using PointsVisual
+
+The default behavior is to choose the best suited implementation depending on the number of ellipses and the sizes to be rendered. The user can override the default behavior and explicitly use the implementation he/she desires.
 
 * **CircleVisual**
 
@@ -65,28 +78,6 @@ Parameters:
 ``border``: (size, style, color)
 
 It will inherit from EllipseVisual but with only one value for x and y radii.
-
-* **PolygonVisual**
-
-Parameters:
-
-``pos``: set of vertices representing the polygon to be rendered
-
-PolygonVisual will require the use of tessellation algorithm to be provided by vispy.geometry.
-
-* **TextVisual**
-
-``text``: text data to be rendered
-
-``font``: text-font
-
-``color``: text-color
-
-``size``: text size
-
-``weight``: font-weight
-
-Anti-aliasing can be implemented if time permits.
 
 * **MeshVisual**
 
