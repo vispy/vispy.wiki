@@ -16,6 +16,10 @@
 
 **Blog:** http://www.mssuraj.in
 
+Bio
+---
+I am a 3rd (pre-final) year undergraduate majoring in Electrical and Electronics Engineering at BITS Pilani, Goa campus in India. I have very good knowledge of C/C++ and have been programming in Python for past two years. My goal is to pursue research in Computer Graphics, particularly in realistic rendering and real-time rendering.
+
 Project Details
 ---------------
 
@@ -30,62 +34,87 @@ Vispy currently offers a Pythonic interface to OpenGL, gloo, which requires the 
 Features
 ~~~~~~~~
 This is a rough sketch of the features I plan to implement and how I intend to implement them.
- 
-**Basic Visuals**
 
-[Each visual will be accompanied with appropriate example(s) displaying its functionality.]
+**Visual**
+
+Each Visual will have the following features:
+
+1. Clean interface
+ 
+
+
+2. Examples depicting functionality
 
 * **LineVisual** 
 
-Implemented but further extension can be done
+ Implemented but further extension can be done
+
+* **Tessellation algorithm in vispy.geometry**
+
+ Before implementing PolygonVisual, Delaunay triangulation will be ported from scipy.spatial.Delaunay into vispy.geometry.
 
 * **PolygonVisual**
 
-Parameters:
+ Parameters:
 
-``pos``: set of vertices representing the polygon to be rendered
+ ``pos``: set of vertices representing the polygon to be rendered
 
-``color``: (R, G, B, A)
+ ``color``: (R, G, B, A)
 
-``border``: (size, style, color)
+ ``border``: (size, style, color)
 
-PolygonVisual will require the use of tessellation algorithm to be provided by vispy.geometry.
+ PolygonVisual will require the use of tessellation algorithm to be provided by vispy.geometry.
 
 * **EllipseVisual**
 
-Parameters: 
+ Parameters: 
 
-``pos`` : position
+ ``pos`` : position
 
-``rad`` : (x-radius, y-radius)
+ ``rad`` : (x-radius, y-radius)
 
-``color``: (R, G, B, A)
+ ``color``: (R, G, B, A)
 
-``border``: (size, style, color)
+ ``border``: (size, style, color)
 
-EllipseVisual will have two implementations - 
+ EllipseVisual will have two implementations - 
 
-1. using PolygonVisual
+ 1. using PolygonVisual
 
-2. using PointsVisual
+ 2. using PointsVisual
 
-The default behavior is to choose the best suited implementation depending on the number of ellipses and the sizes to be rendered. The user can override the default behavior and explicitly use the implementation he/she desires.
+ The default behavior is to choose the best suited implementation depending on the number of ellipses and the sizes to be rendered. The user can override the default behavior and explicitly use the implementation he/she desires.
 
 * **CircleVisual**
 
-Parameters:
+ Parameters:
 
-``pos`` : position
+ ``pos`` : position
 
-``rad`` : radius
+ ``rad`` : radius
 
-``color``: (R, G, B, A)
+ ``color``: (R, G, B, A)
 
-``border``: (size, style, color)
+ ``border``: (size, style, color)
 
-It will inherit from EllipseVisual but with only one value for x and y radii.
+ It will inherit from EllipseVisual but with only one value for x and y radii.
 
 * **MeshVisual**
+
+
+*  **TextVisual**
+
+ Parameters:
+
+ ``pos`` : position
+
+ ``font`` : font-name
+
+ ``color``: (R, G, B, A)
+
+ ``size``: font-size
+
+ TextVisual will be implemented by rendering text to texture and displaying it using existing ImageVisual.
 
 Timeline
 ~~~~~~~~
@@ -125,8 +154,8 @@ Timeline
  
 :Post GSoC (beyond 25th August):
  * Implement full-fledged TextVisual support
-* Complete vispy.geometry package
-* Implement GraphVisual, BezierCurveVisual, NurbsSurfaceVisual, VolumeVisual
+ * Complete vispy.geometry package
+ * Implement GraphVisual, BezierCurveVisual, NurbsSurfaceVisual, VolumeVisual
  
 Contributions
 -------------
