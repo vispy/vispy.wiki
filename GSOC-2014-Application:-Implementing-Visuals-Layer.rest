@@ -39,23 +39,28 @@ This is a rough sketch of the features I plan to implement and how I intend to i
 
 Each Visual will have the following features:
 
-1. Clean pythonic interface
+1. Integration with vispy.color
 
-For example, 
-A green circle could be created by any of the following:
-        ``cv = CircleVisual(pos=(1,0,0), rad=3.0, color=(0,1,0,1))``
+2. Clean pythonic interface
 
-        ``cv = CircleVisual(pos=(1,0,0), rad=3.0, color=ColorArray('green'))``
+ For example, A green circle could be created by any of the following:
+  ``cv = CircleVisual(pos=(1,0,0), rad=3.0, color=(0,1,0,1))``
 
-        ``cv = CircleVisual(pos=np.array([1,0,0]), rad=3.0, color=ColorArray((0,1,0,1)))``
+  ``cv = CircleVisual(pos=(1,0,0), rad=3.0, color=ColorArray('green'))``
+
+  ``cv = CircleVisual(pos=np.array([1,0,0]), rad=3.0, color=ColorArray((0,1,0,1)))``
 
 
-Once created, the visuals can be easily modified as well.
-        ``cv.color(ColorArray('blue'))`` will change it to blue colored circle.
+ Once created, the visuals can be easily modified as well.
 
-2. Integration with vispy.color
+  ``cv.color(ColorArray('blue'))`` will change it to blue colored circle.
 
-3. Examples depicting functionality
+3. Extensible shader support
+
+4. Each graphic will be implement as efficiently as possible.
+
+5. Examples depicting functionality
+
 
 * **LineVisual** 
 
