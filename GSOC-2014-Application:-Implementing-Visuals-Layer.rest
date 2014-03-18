@@ -39,7 +39,19 @@ This is a rough sketch of the features I plan to implement and how I intend to i
 
 Each Visual will have the following features:
 
-1. Clean interface
+1. Clean pythonic interface
+
+For example, 
+A green circle could be created by any of the following:
+        ``cv = CircleVisual(pos=(1,0,0), rad=3.0, color=(0,1,0,1))``
+
+        ``cv = CircleVisual(pos=(1,0,0), rad=3.0, color=ColorArray('green'))``
+
+        ``cv = CircleVisual(pos=np.array([1,0,0]), rad=3.0, color=ColorArray((0,1,0,1)))``
+
+
+Once created, the visuals can be easily modified as well.
+        ``cv.color(ColorArray('blue'))`` will change it to blue colored circle.
 
 2. Integration with vispy.color
 
@@ -59,7 +71,7 @@ Each Visual will have the following features:
 
  ``pos``: set of vertices representing the polygon to be rendered
 
- ``color``: (R, G, B, A)
+ ``color``: (R, G, B, A) or vispy.color.ColorArray object
 
  ``border``: (size, style, color)
 
@@ -73,7 +85,7 @@ Each Visual will have the following features:
 
  ``rad`` : (x-radius, y-radius)
 
- ``color``: (R, G, B, A)
+ ``color``: (R, G, B, A) or vispy.color.ColorArray object
 
  ``border``: (size, style, color)
 
@@ -93,7 +105,7 @@ Each Visual will have the following features:
 
  ``rad`` : radius
 
- ``color``: (R, G, B, A)
+ ``color``: (R, G, B, A) or vispy.color.ColorArray object
 
  ``border``: (size, style, color)
 
@@ -110,7 +122,7 @@ Each Visual will have the following features:
 
  ``font`` : font-name
 
- ``color``: (R, G, B, A)
+ ``color``: (R, G, B, A) or vispy.color.ColorArray object
 
  ``size``: font-size
 
