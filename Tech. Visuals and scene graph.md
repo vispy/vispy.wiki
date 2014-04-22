@@ -1,23 +1,25 @@
-* This document contains a few notes about the upcomping visuals and scene graph layers. We outline the scope of these layers and problems that will need to be solved.
+* This document describes the current design and state of the visual / scenegraph system.
 
 * See [usage examples](UsageExamples), which absolutely need to be taken into consideration while designing the visuals and scene graph layers.
 
 * See also [these notes](https://github.com/vispy/experimental/blob/master/visuals/notes.md) that contain random thoughts about these layers.
 
-## Overview
+## Overview of visual system
 
-To keep an overview for discussing the visual (and associated) layers, here is a list of topics that we need to discuss:
+The major goal of the visuals system is to implement python classes that represent a specific type of drawable object. These may be as simple as a line, point, or triangle, or they may be more complex objects with specialized APIs, such as 3D surface plot, axes with ticks / text, polar grid lines, etc. Visuals may be used in any OpenGL context, even in the absence of a vispy Canvas (although they do depend on vispy.gloo) or scenegraph. Visuals are highly modular and customizable:
+
+  * All vertex data may be processed through arbitrary, user-specified transformations. These include both linear (scale, translate, rotate) and nonlinear (log, polar, ...) transformations, in any order and combination.
+  * Fragment colors are determined by a chain of modular components that implement various input functions (constant, varying, texture) and filters (lighting, materials, clipping, AGG, ...)
+
+This modularity depends on a subsystem for combining GLSL shader functions, described below. Visuals may optionally be drawn as a collection, where the data for many visuals is combined to draw all with a single GL call.
+
+## Overview of scenegraph
+
+The scenegraph system implements a standard scenegraph, which is a hierarchy of visuals. Each visual in a scenegraph defines only the transformation between its local coordinate system and its parent's coordinate system. The scenegraph then constructs the total transformation for each visual by combining the individual transformations of its parents. The scenegraph is also responsible for:
   
-  * scenegraph - how to create a hierarchy of visuals and how to deal with (sub) transformations?
-  * visuals layer structure - e.g. distinguish between low and high level visuals?
-  * arbitrary transformations - how to implement log, polar, user-defined? transformations?
-  * shader composition - how can we reuse our GLSL and allow users to be flexible with GLSL as well?
-  * collections - how to make lots of visuals of the same type be drawn with one call.
-  * event propagation 
-  * picking
-  * ...
-
-
+  * Drawing all of its visuals in the correct order
+  * Sending mouse and other user input events to visuals (using picking and boundary checking)
+  * Automatically handling issues with the relationship between the canvas and the current glViewport
 
 ## Keeping these layers generic
 
