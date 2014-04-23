@@ -203,7 +203,10 @@ A Transform consists of the following features:
 
 ### Definition and scope
 
-* The scene graph manages the visuals, their positions, the transformations, the rendering order. It knows which object is at any pixel.
+* The scene graph manages the visuals, their positions, the transformations, the rendering order.
+* Picking -- It knows which object(s) are at any pixel, either by GL picking, or by using bounding geometries (or both).
+* It distributes mouse and other user-input events to individual visuals in the scene
+* *Might* automatically join compatible visuals into collections for more efficient rendering.
 
 ### Coordinate systems
 
@@ -250,62 +253,6 @@ Besides the coordinate systems defined by each entity in a scenegraph, there are
 
 * Some Visuals may have nothing to draw, but simply exist as a named coordinate system in the scene graph hierarchy. 
 
-    * The "window" or "document" coordinate system will have physical units (px, mm, etc.) and is the system which must be referenced in order to draw elements that are specified with physical units, such as line widths or fonts measured in pt. 
- 
-    * "Normalized device coordinates" is the system from -1 to 1 which fills an opengl viewport. Although it should be possible to operate in this coordinate system, Visuals will be strongly discouraged from doing so because it does not exist in other contexts, such as during SVG export. 
-
-* Each Visual has a `transform` attribute, which must be an instance of BaseTransform (see below). This determines the relationship between the Visual's local coordinate system and its parent's coordinate system. For example:
-
-        visual.transform = ST2DTransform()  # 2D scale+translate
-        visual.transform.scale(0.5, 0.3)
-        visual.transform.translate(3, 4)
-
-        visual2.transform = AffineTransform()
-        visual2.transform.rotate(30, (1, 0, 0))  # rotate 30 deg around x axis
-
-        visual3.transform = ChainTransform(LogTransform(), PolarTransform())
-        visual3.transform[0].set_base(2)
-        visual3.transform[1].rotate(180)
-
-        # perhaps a shorthand would look like:
-        visual.T.rotate(180)
-
-* To map coordinates from one system to another, Visuals will have a variety of mapping methods:
-
-        # map from local coordinate system of visual1 to visual2
-        y = visual2.map_to_visual(visual2, x)  
-
-        # map from named visual's coordinate system to local visual coordinates
-        local_click_pos = visual.map_from_visual('document', mouse_event.pos)
-
-        # map from visual coordinates to the coordinates of the viewport that contains the visual
-        y = visual.map_to_view(y)
-
-* It may also be a good idea to separate the transform for each visual into an external transform, which the user would manipulate to change the appearance of the visual, and an internal transform, which the visual could use to set up its local coordinate system. Alternately, the `transform` attribute could simply be defined as a list, where the last element is always assumed to be the "internal" transform, and all others are handled externally.
-
-* Every transform is defined by:
-
-      * map() and imap() methods which map coordinates forward or backward through the transform
-      * GLSL code which provides exactly the same mapping on the GPU
-
-* To render a Visual, the coordinates of its data must be mapped through several transforms into normalized device coordinates, which are output to OpenGL. For efficiency, any compatible transforms may be joined together. For example, multiple affine transformation matrices may be combined into a single matrix.
-
-## Scene graph, visuals, and transformations
-
-* The scene graph also maintains a list of visuals.
-
-* When adding a visual to the scene graph, one needs to provide:
-
-      * an instance of a Visual class (derives from BaseVisual)
-      * the parent to which this visual should be added (the scene will have an empty, top-level Visual as the default parent)
-      * an optional transform
-      
-* When all visuals have been added, the scene graph asks the ShaderComposer to 
-  take the shader snippets of the visuals, the shader snippets of the transformations,
-  and compile them into full shaders, for each visual. The goal is for any vertex shader, to end up with `gl_Position = something in normalized device ViewCoordinateSystem`.
-
-* From Python, we want to know, at any time, where any visual is, and conversely, which visual(s) is/are at every given pixel or at any given point in any coordinate system. The scene graph can give this information thanks to the chain of transformations. 
-  
 
 ### Interactivity in the scene graph
 
@@ -315,7 +262,7 @@ Besides the coordinate systems defined by each entity in a scenegraph, there are
 
 * The scene graph receives mouse events from the Canvas that is displaying it, and then forwards these events on to the appropriate Visuals in the scene. A Viewport Visual would then receive these mouse events and update its `transform` attribute accordingly. 
 
-* Viewport Visuals will also implement clipping.
+* ViewBox Visuals will also implement clipping.
 
 ### Non-OpenGL representations
 
