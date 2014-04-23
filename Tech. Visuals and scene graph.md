@@ -195,6 +195,19 @@ Each plot is made of multiple entities, including abstract (non-visual) entities
 
 * The scene graph manages the visuals, their positions, the transformations, the rendering order. It knows which object is at any pixel.
 
+## Coordinate systems
+
+Besides the coordinate systems defined by each entity in a scenegraph, there are several coordinate systems that must be understood clearly when dealing with the scenegraph:
+
+* **Normalized device (ND)**: The coordinate system used as the output of vertex shaders. This system has values (-1 to 1) representing the area defined by calling `glViewport()`.
+
+* **Document coordinates**: The coordinate system used for all physical unit measurements (px, mm, etc.). In a scenegraph, this coordinate system is defined by a Document entity.
+
+* **Root**: The coordinate system of the top-level entity in a scene.
+
+* **Framebuffer**: Physical pixel coordinate system representing the full area of the Canvas. The origin is at the bottom-left corner of the canvas. The arguments to `glViewport()` are from this coordinate system.
+
+* **Canvas**: Logical pixel coordinate system representing the full area of the Canvas. The origin is at the top-left corner of the canvas.This coordinate system is used for handling mouse events.
 
 ### Ideas and things to take into consideration
 
