@@ -183,12 +183,22 @@ Each plot is made of multiple entities, including abstract (non-visual) entities
 * Properties that are NumPy arrays should be yet more intelligent. For example, imagine a LineStripVisual with a `points` properties (Npoints x 2 array). Doing `mylinestrip.points[:,1] += 1` should instantaneously update the VBO and the visual object in the scene. Such properties would need to be instances of a custom class (e.g. "ArrayTrait") that overrides `__setitem__`, etc.
 
 
-## Shader composition
+## Modular shaders
 
-
+GLSL shader components are combined using a system defined in `vispy.scene.shaders`. One of the most fundamental problems in combining independent pieces of GLSL code is ensuring that there are no collisions between the names defined in each component. In this system, modular components are defined as GLSL functions in order to ensure that all local variables are properly contained within an exclusive scope. Global variables (uniforms, attributes, varyings) and function names are automatically mangled to ensure uniqueness. To make this possible, shader components use `$template` style variable names to allow identifiers to be altered.  For more information, see `examples/modular_shaders/sandbox.py`.
 
 ## Transforms
 
+The Transform subclasses provide a variety of coordinate system transformations such as simple scale+translation, affine matrices, quaternions, logarithmic, and polar. A ChainTransform subclass allows the arbitrary chaining of any number of Transform instances.
+
+A Transform consists of the following features:
+
+* GLSL code defining the forward and inverse mapping functions. This code follows the conventions defined by the modular shader system.
+* Python `map()` and `imap()` methods providing the same functionality on the CPU. These methods accept single-vector (3,) or vector-array (N, 3) inputs. Other data types may define `_transform_in()` and `_transform_out()` methods that allow them to be passed through the `map()` and `imap()` methods of any Transform.
+* Properties indicating the general behavior of the transform: `Linear`, `Orthogonal`, `Nonscaling`, and `Isometric`. These flags may be used by visuals to make certain optimizations (for example, primitive subdivision is only needed when using nonlinear transforms).
+* An `inverse()` method that returns a new Transform having the inverse effect. This method *should* be (but is not yet) computationally inexpensive by deferring the inversion until a mapping requested (because we run into situations where a transform is inverted twice before it is used, and the inverse itself was never actually needed).
+* A `__mul__()` method that defines the result of composing this transform with another. This allows chains of transforms to be simplified when adjacent transforms are compatible. (see the docstring for more information)
+ 
 ## Scene graph
 
 ### Definition and scope
