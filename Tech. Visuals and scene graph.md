@@ -195,7 +195,7 @@ Each plot is made of multiple entities, including abstract (non-visual) entities
 
 * The scene graph manages the visuals, their positions, the transformations, the rendering order. It knows which object is at any pixel.
 
-## Coordinate systems
+### Coordinate systems
 
 Besides the coordinate systems defined by each entity in a scenegraph, there are several coordinate systems that must be understood clearly when dealing with the scenegraph:
 
