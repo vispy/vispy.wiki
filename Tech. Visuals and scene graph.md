@@ -29,32 +29,30 @@ Very often, visualization libraries impose a particular way of thinking that is 
 * visuals
 * if possible, scene graph
    
-This is a strong requirement: if we agree on this, it means that we should *not* have words such as lights, axes, etc. at these levels. Of course, high-level layers such as `plot` will implement these abstractions. But Vispy would have much more impact if it could be used by scientists, game developers, and artists at a level strictly higher than GLOO (visuals and even scene graph).
-
-Here is a crazy idea, which we don't have to decide right now, but that illustrates how I think about the project. We could have vispy stop at the scene graph layer (i.e. it would contain what we have now, + visuals and scene graph). Then, we'd have a *separate* package called *vispy.plot* that would implement scientific plotting features on top of vispy. Maybe one day we'd have *vispy.modelling*, *vispy.game*, etc. We could create a special standalone installer for scientific visualization so that this would be transparent for the scientific user. But a game developer does not necessarily want to see scientific visualization stuff in his 3D game engine.
+One practical consequence of this is that we may want to restrict the vispy.scene package to have only general-use visuals, and implement a separate library of more complex visuals for scientific graphics in a separate package like vispy.plot.
 
 
 ## Definitions
 
 We need rigorous definitions in a mathematical language to ensure we are all talking about the same objects.
 
-* **Scene graph**: a weakly connected directed acyclic graph such that any node has at most [to be determined] parent . There's a special node called the *root*. This graph represents the hierarchy of transforms.
+* **Scene graph**: a weakly connected directed acyclic graph such that any node has 0 or more parents. This graph represents the hierarchy of transforms.
 
-* **Entity**: a node in the scene graph. Conceptually, an Entity represents a coordinate system with an integer $d$ which is the dimensionality of the entity (typically 2 or 3). 
+* **Entity**: a node in the scene graph. Conceptually, an Entity represents a coordinate system with an integer $d$ which is the dimensionality of the entity (typically 2 or 3). An Entity has associated with it a single transform that defines the relationship between its coordinate system and the coordinate systems of its parents.
 
-* **Scene**: The part of the scenegraph that is within a ViewBox. Any ViewBox is itself part of a scene (except the root ViewBox). The children of a ViewBox make up its "sub-scene". The "total scene" would be analogous to the whole scene graph.  
+* **Visual**: A subclass of Entity that also has a graphical representation. This includes simple visuals such as lines, points, and triangle meshes, and also includes more complex or compound visuals.
 
-* **Transform**: each edge, connecting parent entity $(E', d')$ to child entity $(E, d)$ comes with a function $f: \R^{d'} \to \R^{d}$. This function is called the transform. Equivalently, we can associate a transform to each entity (except the root) instead of each edge, since each non-root entity has exactly one parent (so exactly one edge pointing to that entity).
+* **Scene**: A branch of a scenegraph, including all sub-branches and leaves it leads to. Typically, 'scene' is used to refer to the branch of a scenegraph that appears inside a ViewBox.
 
-* **Visual**: an optional attribute to each entity. It allows to draw something in normalized coordinates $[-1, 1]$. The scene processor takes care of transforming these coordinates in final coordinates (root). These visuals should be elementary, *atomic*. A collection of lines, of points, a combination of axes and ticks. A visual should be in a single coordinate system.
+* **Root**: The top-level Entity in a Scene.
 
-* **Composition of transforms**: given two entities $E$ and $E'$, there is a path from one entity to the other in the undirected version of the graph. The composition of the transforms along the path is a new transform (composition of the transform functions, reversed if the edge is in the opposite direction). Something like $f_1 \circ f_2 \circ f_3^{-1}$. This compound transform is probably independent of the specific path taken (thanks to the properties of the graph, notably the acyclic property).
+* **Transform**: A function $f that maps from the coordinate system of one entity: \R^{d'} \to another \R^{d}$. Most, but not all transforms are invertible.
+
+* **Composition of transforms**: Because each entity defines the transform that maps to its parent coordinate systems, a transform may be constructed that maps between any two entities in a scenegraph. Given two entities $E$ and $E'$, there is a path from one entity to the other in the undirected version of the graph. The composition of the transforms along the path is a new transform (composition of the transform functions, reversed if the edge is in the opposite direction). Something like $f_1 \circ f_2 \circ f_3^{-1}$. This compound transform is probably independent of the specific path taken (thanks to the properties of the graph, notably the acyclic property).
 
 * **Transform relation**: an equivalence relation between entities. $E \equiv E'$ iff the composed transform from $E$ to $E'$ is the identity.
 
 * **Coordinate system**: an equivalence class of the transform relation. All entities in the same equivalence class are in the same coordinate system.
-
-* The root represents the top-level coordinate system in normalized coordinates ([-1, 1]).
 
 * **Camera**: An entity that is configured such that:
 
@@ -63,9 +61,7 @@ We need rigorous definitions in a mathematical language to ensure we are all tal
    3. Its +Y-axis defines the direction "up"
    4. Its +X-axis defines the direction "right"
 
-* **ViewBox**: An Entity whose purposes are to: 1) provide a rectangular region to render the scene within the viewbox to; 2) provide a user-definable transformation for rendering the scene within the viewbox (via a camera entity that is inside the viewbox itself); 3) provide clipping when rendering. --- The "scene within the viewbox" is simply the list of its children. As such, the total scenegraph is a complete graph without interruptions (i.e. contiguous). The way that a viewBox renders its scene may depend on the situations. The easiest would be to use glViewport and glScissor. Other options are to use an FBO, or chaining the scenes transformation with the viewbox' own transformations and then using fragment-clipping or a stencil buffer.
-
-Take a given point in any entity. This point has coordinates in that entity's coordinate system. Let's follow this point through the transforms along the path linking that entity to the root. In the end, we get the $(x, y)$ coordinates of that point, in normalized device coordinates. OpenGL then renders this coordinate (unless clipped) to a specific pixel of the Viewport.
+* **ViewBox**: A Visual whose purposes are to: 1) provide a rectangular region to render the scene within the viewbox to; 2) provide a user-definable transformation for rendering the scene within the viewbox (via a camera entity that is inside the viewbox itself); 3) provide clipping when rendering. --- The "scene within the viewbox" is simply the list of its children. As such, the total scenegraph is a complete graph without interruptions (i.e. contiguous). The way that a viewBox renders its scene may depend on the situations. The easiest would be to use glViewport and glScissor. Other options are to use an FBO, or chaining the scenes transformation with the viewbox' own transformations and then using fragment-clipping or a stencil buffer.
 
 
 ### Example.
@@ -80,16 +76,12 @@ Each plot is made of multiple entities, including abstract (non-visual) entities
 
 ## Visuals
 
-* Visuals are previously known as "low-level visuals". We should drop this expression. We'll see later if we really need an abstraction for "high-level visuals", and if so, find a name that does not have "visuals" in it!
-
 
 ### Definition and scope
 
-* Visuals form an abstraction layer right above GLOO. Whereas GLOO wraps OpenGL in an object-oriented interface, visuals offer an interface that is closer to what the user expects to *see*. They tackle the "what" rather than the "how".
+* Visuals form an abstraction layer right above GLOO. Whereas GLOO wraps OpenGL in an object-oriented interface, visuals offer an interface that is closer to what the user expects to *see*. The Visual API is concerned with "what" to draw, rather than the "how".
 
 * Broadly speaking, a **visual** is simply a visual object appearing on the scene.
-
-* We should decide about core principles for visuals that will guide us while working on the spec.
 
 * Principle 1: a visual is rendered independently from the other visuals. It has no knowledge of the rest of the scene. The inter-visual relations are handled by the *scene graph*, which is another separate layer.
 
@@ -106,6 +98,7 @@ Each plot is made of multiple entities, including abstract (non-visual) entities
     * PolygonVisual (filled or empty, border or not, texture or solid color, custom shader...)
     * MeshVisual
     * PointSprite
+    * VolumeVisual (volume rendering)
     * GraphVisual (nodes = point sprites, edges = line visuals)
     * to complete...
     
@@ -113,7 +106,6 @@ Each plot is made of multiple entities, including abstract (non-visual) entities
   
     * BezierCurveVisual
     * NurbsSurfaceVisual
-    * VolumeVisual (volume rendering)
     * to complete...
 
 * There are two ways of rendering multiple visuals of the same type:
@@ -121,20 +113,61 @@ Each plot is made of multiple entities, including abstract (non-visual) entities
     * By creating multiple instances of Visual objects and rendering them one by one (slow).
     * By creating a **Collection** that allows for highly efficient batch rendering. For example, a DiscCollection renders a large number of discs quite efficiently: one VBO for all disc properties, one rendering call (glMulti or an ES-compatible alternative).
 
-* The scene graph is a hierarchy of visuals, and each visual defines the coordinate transformation between itself and its parent coordinate system.
-
 
 ### Technical notes
 
-* Technically, a visual is an instance of a **visual class** that derives from `BaseVisual`.
+* All visuals are subclasses of the Visual superclass, which is itself a subclass of Entity. Note, however, that even though the primary purpose of Entity is for constructing a scenegraph, it is intended that all visuals can be used in the absence of any scenegraph.
 
-* A visual has properties and the following methods at least:
+* The Visual superclass provides the following features: 
     
-    * `initialize()`
-    * `paint()`
-    
-* The `BaseVisual` should be usable by itself in simplest cases. For instance, the default `paint()` method could bind all OpenGL objects, and call `ShaderProgram.draw()`. The BaseVisual could be used to plot e.g. a bunch of points or triangles using GL_POINTS or GL_TRIANGLES, with no antialiasing, rich properties, etc.
+    * A pair of extensible skeleton shaders:
 
+          ```
+            VERTEX_SHADER = """
+            // local_position function must return the current vertex position
+            // in the Visual's local coordinate system.
+            vec4 local_position();
+
+            // mapping function that transforms from the Visual's local coordinate
+            // system to normalized device coordinates.
+            vec4 map_local_to_nd(vec4);
+
+            // generic hook for executing code after the vertex position has been set
+            void vert_post_hook();
+
+            // Global variable storing the results of local_position()
+            // Any component may read this variable, but it should be treated as
+            // read-only.
+            vec4 local_pos;
+
+            void main(void) {
+                local_pos = local_position();
+                vec4 nd_pos = map_local_to_nd(local_pos);
+                gl_Position = nd_pos;
+                
+                vert_post_hook();
+            }
+            """
+
+            FRAGMENT_SHADER = """
+            // Fragment shader consists of only a single hook that is usually defined 
+            // by a chain of functions, each which sets or modifies the current fragment
+            // color, or discards it.
+            vec4 frag_color();
+
+            void main(void) {
+                gl_FragColor = frag_color();
+            }
+            """
+          ```
+      These shaders provide hooks for configuring 1) the source of vertex data, 2) the transformation to ND coordinates, 3) a chain of vertex shader functions, and 4) a chain of fragment shader functions. The definitions for these shader hooks are provided by `VisualComponent` instances attached to each visual.
+    * A `VisualComponent` friend class that is the base for all modular components. These implement position and color input functions (uniform, attribute, texture, procedural), materials (lighting, phong shading, reflection..), clipping, and essentially anything else within the scope of visuals except for transforms, which are implemented separately. 
+    * Two default collections of modular components: `pos_components` affect the output of the vertex shader, whereas `color_components` affect the output of the fragment shader. 
+    * A `transform` property that defines the mapping from the local coordinate system to normalized device coordinates. Note that this is NOT the same as the Entity transform, which only maps to the parent coordinate system (the conflict between these has yet to be resolved). This property must be an instance of Transform, or any of its subclasses. Commonly this will be an instance of ChainTransform, which executes a list of transformations in sequence.
+    * A default `set_data()` implementation for specifying vertexes, colors, normals, etc. This probably only applies well to a few basic visuals, and exists mostly to encourage Visual subclasses to adopt a similar API.
+    * A `set_gl_options()` method that allows the user to override the GL state flags that should be set before drawing this visual.
+    * A default `paint()` implementation that activates all components in order, and then calls `program.draw()` with the drawing mode defined by the `primitive` property. The `vertex_index` property is also used to set the index buffer, if used.
+    
 * The visual's properties include the *data* describing the visual (NumPy arrays of arbitrary data type, or lists of native Python objects like numbers, tuples, strings...), as well as *options* influencing how it is rendered. Example:
 
         disc = DiscVisual()
@@ -143,57 +176,18 @@ Each plot is made of multiple entities, including abstract (non-visual) entities
         disc.color = (1., 0., 0.)
         disc.border = Border(2., style='dashed', color=(0., 0., 1.))
 
-* The `initialize()` method creates the OpenGL objects (VBOs, textures, shaders...) required for rendering the visual. These objects are created using data and options specified by the visual's properties. In particular, the code of the shaders can be modified by these options using a generic templating system that is part of another independent layer.
-
-* The `paint()` method calls OpenGL rendering calls to display the visual. It can use the objects created in `initialize()` as well as the properties.
-
 * The properties should be "intelligent": changing them should trigger the adequate OpenGL commands to update the rendering calls and the underlying OpenGL objects. For example, calling `circle.color = (1., 0., 0.)` in `on_paint()` should change the color instantaneously, without forcing the user to call something like `updateGL()`. This method is called transparently by the visuals layer. One possibility is to use a pure Python traits implementation (see IPython) but that might be overkill.
+
+* Visuals do not use `initialize()` because the modular component system requires that the construction of most objects is deferred until the visual is about to paint. 
 
 * Properties that are NumPy arrays should be yet more intelligent. For example, imagine a LineStripVisual with a `points` properties (Npoints x 2 array). Doing `mylinestrip.points[:,1] += 1` should instantaneously update the VBO and the visual object in the scene. Such properties would need to be instances of a custom class (e.g. "ArrayTrait") that overrides `__setitem__`, etc.
 
 
 ## Shader composition
 
-* Each visual comes with shader snippets rather than full-blown shaders. This makes it possible to compose multiple shader snippets into a single shader (essential for transformations).
 
-* Shader snippets are composed through a directed acyclic graph.
 
-* Each shader snippet is defined by:
-
-    * input variables
-    * output variables
-    * a code body
-    
-* A shader snippet can be defined with the following syntax:
-
-        // panning and zooming
-        in vec2 i_pos;
-        in vec2 i_pan;
-        in vec2 i_zoom;
-        out vec2 o_pos;
-        void main(){
-            o_pos = i_zoom * (i_pos + i_pan);
-        }
-    
-* Shader snippet A can always be linked to B.
-
-* If an output of A is named `o_myvar` or `v_myvar` and has type `mytype`, and if 
-  an input of B is named `i_myvar` and has type `mytype` too, then these variables
-  are **linked**.
-  
-* The root of the graph has no inputs, and many outputs: attributes, textures and
-  uniforms for the vertex shader, and attributes, textures, uniforms and varying
-  variables for the fragment shader.
-  
-* If A -> B, output variables of A that are not linked to input variables of B
-  are **passed through** as output variables of B.
-  
-* The last node (in the sense of topological sorting order) of the vertex shader
-  can have varying variables as output: they are passed to the root of the fragment
-  shader.
-  
-* The last node of the vertex shader is connected to the first node of the fragment shader.
-
+## Transforms
 
 ## Scene graph
 
