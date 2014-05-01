@@ -189,7 +189,7 @@ Unmerged
 Other Schedule Information
 --------------------------
 
-I have my final semester exams from 2nd to 15th March and will be returning home on 16th March (midway Community Bonding Period). So during this period I won't be contributing much code, just lightly reading up relevant references and documentation.
+I have my final semester exams from 2nd to 15th May and will be returning home on 16th May (midway Community Bonding Period). So during this period I won't be contributing much code, just lightly reading up relevant references and documentation.
 Apart from these I have my summer vacation till August 1st when my college reopens. As the first few weeks won't be heavy, I can contribute as per GSOC timeline.
 
 References
