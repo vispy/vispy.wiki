@@ -18,7 +18,7 @@ We can then map all the way from data to ND by composing these three transforms,
 ### Thick lines
 
 Thick lines must be represented as a strip of triangles. The vertexes are initially passed to the GPU using the original, unmodified vertex coordinates--thus the line initially has a width of zero.
-To apply a line width, the GPU is given a transform that maps data->document coordinates. After passing each vertex through this transform, it is then possible to adjust the line coordinates to have a specific width by adding a small vector to each vertex. Note that this transform determines more than the length of this vector; it may also affect the direction and undo any nonlinear transforms (for example, if the line is displayed with log scaling, this scaling must be done before the line width is applied, or else the line will not have consistent width). The adjusted vertexes are then mapped through a second transform (document -> ND) before output to gl_Position.
+To apply a line width, the GPU is given a transform that maps data->document coordinates. After passing each vertex through this transform, it is then possible to adjust the line coordinates to have a specific width by adding a small vector to each vertex. Note that this transform determines more than the length of this vector; it may also affect the direction and apply any nonlinear transforms (for example, if the line is displayed with log scaling, this scaling must be done before the line width is applied, or else the line will not have consistent width). The adjusted vertexes are then mapped through a second transform (document -> ND) before output to gl_Position.
 
 ### Adaptively sampling mathematical curves
 
