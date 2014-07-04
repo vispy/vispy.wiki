@@ -37,5 +37,5 @@ For adaptively sampling a mathematical curve, we must consider the shape of the 
 ### Antialiasing edges:
 
 There are a couple of options.
-  - In the vertex shader we can map each vertex to the pixel coordinate system in order to send information about the visual's geometry to the fragment shader. There, we can obtain the current pixel coordinate of the fragment and compare that to the geometry given by the vertex shader to determine the amount of pixel coverage (often, all we need to know is the distance from the current fragment to the edge of the triangle).
+  - In the vertex shader we can map each vertex to the pixel coordinate system in order to send information about the visual's geometry to the fragment shader. There, we can obtain the current pixel coordinate of the fragment and compare that to the geometry given by the vertex shader to determine the amount of pixel coverage (often, all we need to know is the distance from the current fragment to the edge of the visual).
   - We can first obtain the pixel coordinate from the fragment shader, and then map backward to determine what part of the original geometry lies under the pixel. This is mathematically equivalent to the first option, but may be more or less efficient depending on the details of the visual. This technique is used in the Image visual to achieve nonlinear transformations on images.
