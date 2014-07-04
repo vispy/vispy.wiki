@@ -10,6 +10,7 @@ I recommend that the base Visual class have access to transforms that map betwee
   * visual.transform  maps data->document
   * visual.pixel_transform  maps document->pixel
   * visual.nd_transform maps pixel->ND
+
 We can then map all the way from data to ND by composing these three transforms, and optionally make adjustments at each step of the way. By default, each of these is a NullTransform, so if we only specify visual.transform, then it can map directly data->ND, for simple visuals that do not care about the document/pixel transforms.
 
 ## Implementation examples:
