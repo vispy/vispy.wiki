@@ -1,16 +1,16 @@
 Many Visuals will need to be aware of four different coordinate systems. Their definitions follow, but please suggest alternative names for these.
 
-1. The data coordinate system is an arbitrary system specified by the raw data. Ideally, this data is completely unprocessed by Python--it can be transferred directly from disk (or device) to the GPU, and all necessary transformations may be computed there.
-2. A document coordinate system that defines measurements like px, mm, etc. In most cases, this will be the same as the logical pixel coordinate system of the canvas -- if I ask for a line that is 5 px wide, that measurement usually refers to logical pixels (although there are cases when we will want to specify that a Visual should use a different document coordinate system). Likewise, if I ask for an ellipse that is 2 cm wide, then the physical coordinate system must have a scale factor to convert between logical pixels and cm (dpi).
-3. A pixel coordinate system that corresponds to the physical pixels of the canvas (the fragment shader executes once per physical pixel). This coordinate system is used primarily for antialiasing--for high-quality antialiasing, each fragment must know what portion of the pixel is covered by the visual's geometry. This coordinate system may also be used to dynamically adapt the geometry of a visual--for example, to determine the optimal number and spacing of vertices in a curve in order to generate a smooth appearance, or to dynamically downsample the data displayed in a plot curve containing more data that can be fit in VRAM.
-4. Normalized device coordinates are (-1, -1) to (1, 1) across the current glViewport. The output of the vertex shader must be expressed in this coordinate system.
+1. The _data_ coordinate system is an arbitrary system specified by the raw data. Ideally, this data is completely unprocessed by Python--it can be transferred directly from disk (or device) to the GPU, and all necessary transformations may be computed there.
+2. A _document_ coordinate system that defines measurements like px, mm, etc. In most cases, this will be the same as the logical pixel coordinate system of the canvas -- if I ask for a line that is 5 px wide, that measurement usually refers to logical pixels (although there are cases when we will want to specify that a Visual should use a different document coordinate system). Likewise, if I ask for an ellipse that is 2 cm wide, then the physical coordinate system must have a scale factor to convert between logical pixels and cm (dpi).
+3. A _pixel_ coordinate system that corresponds to the physical pixels of the canvas (the fragment shader executes once per physical pixel). This coordinate system is used primarily for antialiasing--for high-quality antialiasing, each fragment must know what portion of the pixel is covered by the visual's geometry. This coordinate system may also be used to dynamically adapt the geometry of a visual--for example, to determine the optimal number and spacing of vertices in a curve in order to generate a smooth appearance, or to dynamically downsample the data displayed in a plot curve containing more data that can be fit in VRAM.
+4. _Normalized device coordinates_ are (-1, -1) to (1, 1) across the current glViewport. The output of the vertex shader must be expressed in this coordinate system.
 
 
 I recommend that the base Visual class have access to transforms that map between each pair of these coordinate systems in order:
   * visual.transform  maps data->document
   * visual.pixel_transform  maps document->pixel
   * visual.nd_transform maps pixel->ND
-We can then map all the way from data to ND by composing these three transforms, and optionaly make adjustments at each step of the way. By default, each of these is a NullTransform, so if we only specify visual.transform, then it can map directly data->ND, for simple visuals that do not care about the document/pixel transforms.
+We can then map all the way from data to ND by composing these three transforms, and optionally make adjustments at each step of the way. By default, each of these is a NullTransform, so if we only specify visual.transform, then it can map directly data->ND, for simple visuals that do not care about the document/pixel transforms.
 
 ## Implementation examples:
 
