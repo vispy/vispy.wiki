@@ -7,6 +7,7 @@
 * Almar Klein
 * Cyrille Rossant
 * Erika Pellegrino
+* (put your name here!)
 
 
 ## Possible plans
