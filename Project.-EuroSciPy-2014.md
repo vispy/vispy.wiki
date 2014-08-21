@@ -1,6 +1,6 @@
-**[EuroSciPy 2014 sprint](https://www.euroscipy.org/2014/program/sprints/)**
-August 31, 2014
-Cambridge, UK
+* **[EuroSciPy 2014 sprint](https://www.euroscipy.org/2014/program/sprints/)**
+* August 31, 2014
+* Cambridge, UK
 
 ## Participants
 
