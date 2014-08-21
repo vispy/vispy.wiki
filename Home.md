@@ -1,9 +1,9 @@
-[**Google summer of code 2014**](Project. GSoC-2014)
-
 About the project
 -----------------
 
-  * [Code camp](Project. Vispy-code-camp-@ESRF)
+  * [2014-08: EuroSciPy 2014 sprint](Project. EuroSciPy-2014)
+  * [2014-06: Google summer of code 2014](Project. GSoC-2014)
+  * [2014-02: Code camp](Project. Vispy-code-camp-@ESRF)
   * [Interesting links](wiki/Links)
 
 Usage
