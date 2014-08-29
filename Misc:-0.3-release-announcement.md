@@ -4,7 +4,7 @@ Hi,
 
 We are pleased to announce the release of Vispy version 0.3!
 
-This release provides a higher-level graphics API and scenegraph, a basic OpenGL backend for matplotlib, and experimental integration in the IPython notebook. Further we have improved the existing modules and added several application backends (e.g. wx and sdl2).
+This release provides new graphics API (including a scene graph), a basic OpenGL backend for matplotlib, and experimental integration in the IPython notebook. Further we have improved the existing modules and added several application backends (e.g. wx and sdl2).
 
 We are now focusing our efforts on:
 
