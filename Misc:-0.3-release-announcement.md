@@ -17,4 +17,19 @@ Eventually, scientists with no knowledge of OpenGL will be able to easily create
 
 We will greatly appreciate any feedback, bug reports, and feature requests.
 
-Cyrille
+The Vispy team
+
+
+## Graphics communities
+
+Hi,
+
+We are pleased to announce the release of Vispy 0.3 (vispy.org)!
+
+Vispy is a high-performance interactive visualization library in Python based on OpenGL. Although Vispy primarily targets scientific visualization, it may also be of interest to graphics and gaming communities.
+
+Vispy provides a Pythonic, user-friendly object-oriented interface to modern OpenGL. By abstracting away most of OpenGL's API, Vispy allows you to focus on your GLSL code and your OpenGL objects (VBOs, textures, etc.).
+
+We will greatly appreciate any feedback, bug reports, and feature requests.
+
+The Vispy team
