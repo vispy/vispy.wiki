@@ -24,27 +24,24 @@ Using an intermediate representation has several advantages:
 
 Context = the current canvas.
 
-* <ID> is always an integer unique within the current context.
-
-* <DATA> is a data object with:
-
+* `<ID>` is always an integer unique within the current context.
+* `<DATA>` is a data object with:
     * a shape
     * a data type
     * actual C-contiguous data
-
   Details to be worked out...
 
 
 ### Program
 
-* CREATE PROGRAM <PID>
-* DELETE <PID>
-* SHADERS <PID> <VERTEX_CODE:string> <FRAGMENT_CODE:string>
-* DRAW <PRIMITIVE_TYPE> [<BID>] (<BID> for the index buffer)
+* `CREATE PROGRAM <PID>`
+* `DELETE <PID>`
+* `SHADERS <PID> <VERTEX_CODE:string> <FRAGMENT_CODE:string>`
+* `DRAW <PRIMITIVE_TYPE> [<BID>]` (`<BID>` for the index buffer)
 
 #### PRIMITIVE_TYPE
 
-<PRIMITIVE_TYPE> is a string among:
+`<PRIMITIVE_TYPE>` is a string among:
 
 * `TRIANGLES`
 * `POINTS`
@@ -53,66 +50,66 @@ Context = the current canvas.
 
 ### Uniforms and attributes
 
-* CREATE UNIFORM <UID> <PID> <NAME:string>
-* CREATE ATTRIBUTE <AID> <PID> <NAME:string>
-* DATA <UID> <DATA> (for uniforms)
-* DATA <AID> <BID> (for attributes)
+* `CREATE UNIFORM <UID> <PID> <NAME:string>`
+* `CREATE ATTRIBUTE <AID> <PID> <NAME:string>`
+* `DATA <UID> <DATA>` (for uniforms)
+* `DATA <AID> <BID>` (for attributes)
 
 
 ### Buffer
 
-* CREATE VBUFFER <BID>
-* CREATE IBUFFER <BID>
-* DELETE <BID>
-* RESIZE <BID> <SIZE:int>
-* DATA <BID> <DATA> [<OFFSET:int>]
+* `CREATE VBUFFER <BID>`
+* `CREATE IBUFFER <BID>`
+* `DELETE <BID>`
+* `RESIZE <BID> <SIZE:int>`
+* `DATA <BID> <DATA> [<OFFSET:int>]`
 
 
 ### Texture
 
-* CREATE TEXTURE1D|TEXTURE2D|TEXTURE3D <TID>
-* DELETE <TID>
-* RESIZE <TID> <SIZE:int>
-* DATA <BID> <DATA> [<OFFSET:int>]
+* `CREATE TEXTURE1D|TEXTURE2D|TEXTURE3D <TID>`
+* `DELETE <TID>`
+* `RESIZE <TID> <SIZE:int>`
+* `DATA <BID> <DATA> [<OFFSET:int>]`
 
 
 ### FrameBuffer
 
 TODO
 
-* CREATE <ID>
-* DELETE <ID>
+* `CREATE <ID>`
+* `DELETE <ID>`
 
 
 ### RenderBuffer
 
 TODO
 
-* CREATE <ID>
-* DELETE <ID>
+* `CREATE <ID>`
+* `DELETE <ID>`
 
 
 ### MISC
 
-* CLEAR <MASK:enum> <COLOR:tuple>
-* SET <NAME:string> <VALUE:tuple>
+* `CLEAR <MASK:enum> <COLOR:tuple>`
+* `SET <NAME:string> <VALUE:tuple>`
 
 #### MASK
 
-Mask is one of:
+`MASK` is one of:
 
-* COLOR
-* DEPTH
-* STENCIL
+* `COLOR`
+* `DEPTH`
+* `STENCIL`
 
 
 #### NAME
 
-Name is one of:
+`NAME` is one of:
 
-* blendColor
-* depthFunc
-* scissor
+* `blendColor`
+* `depthFunc`
+* `scissor`
 * etc.
 
 
