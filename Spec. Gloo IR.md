@@ -38,15 +38,16 @@ Context = the current canvas.
     * a shape
     * a data type
     * actual C-contiguous data
-  Details to be worked out...
+
+    Details to be worked out...
 
 
 ### Program
 
-* `CREATE PROGRAM <PID>`
+* `PROGRAM <PID>`
 * `DELETE <PID>`
 * `SHADERS <PID> <VERTEX_CODE:string> <FRAGMENT_CODE:string>`
-* `DRAW <PRIMITIVE_TYPE> [<BID>]` (`<BID>` for the index buffer)
+* `DRAW <PID> <PRIMITIVE_TYPE> [<BID>]` (`<BID>` for the index buffer)
 
 #### PRIMITIVE_TYPE
 
@@ -59,34 +60,34 @@ Context = the current canvas.
 
 ### Uniforms and attributes
 
-* `CREATE UNIFORM <UID> <PID> <NAME:string>`
-* `CREATE ATTRIBUTE <AID> <PID> <NAME:string>`
+* `UNIFORM <UID> <PID> <NAME:string>`
+* `ATTRIBUTE <AID> <PID> <NAME:string>`
 * `DATA <UID> <DATA>` (for uniforms)
 * `DATA <AID> <BID>` (for attributes)
 
 
 ### Buffer
 
-* `CREATE VBUFFER <BID>`
-* `CREATE IBUFFER <BID>`
+* `VERTEX_BUFFER <BID>`
+* `INDEX_BUFFER <BID>`
 * `DELETE <BID>`
-* `RESIZE <BID> <SIZE:int>`
+* `SIZE <BID> <SIZE:int>`
 * `DATA <BID> <DATA> [<OFFSET:int>]`
 
 
 ### Texture
 
-* `CREATE TEXTURE1D|TEXTURE2D|TEXTURE3D <TID>`
+* `TEXTURE1D|TEXTURE2D|TEXTURE3D <TID>`
 * `DELETE <TID>`
-* `RESIZE <TID> <SIZE:int>`
-* `DATA <BID> <DATA> [<OFFSET:int>]`
+* `SIZE <TID> <SIZE:tuple>`
+* `DATA <BID> <DATA> [<OFFSET:tuple>]`
 
 
 ### FrameBuffer
 
 TODO
 
-* `CREATE <ID>`
+* `FRAMEBUFFER <ID>`
 * `DELETE <ID>`
 
 
@@ -94,7 +95,7 @@ TODO
 
 TODO
 
-* `CREATE <ID>`
+* `RENDERBUFFER <ID>`
 * `DELETE <ID>`
 
 
