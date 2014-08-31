@@ -20,6 +20,15 @@ Using an intermediate representation has several advantages:
 * ...
 
 
+## Why not just OpenGL?
+
+Raw OpenGL API calls are a bit too low-level. Besides, they require that an OpenGL context is available in order for certain commands to work (notably the `glGet*` commands). This present specification has not this requirement, making it easier to implement.
+
+Also, we only specify the OpenGL features we really need in Vispy.
+
+Finally, we can bypass the minor API discrepancies between OpenGL ES 2.0 and WebGL.
+
+
 ## Specification
 
 Context = the current canvas.
