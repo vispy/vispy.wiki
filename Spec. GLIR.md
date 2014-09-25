@@ -87,16 +87,17 @@ The type can be 'float', 'vec2', 'vec3', 'vec4', 'int', 'ivec2', 'ivec3', 'ivec4
     ('UNIFORM', 4, 'u_scale', 'vec3', <array 3>)
     ('UNIFORM', 4, 'u_tex', 'sampler2D', 6)
 
+Discussion: for the uniform and attribute commands, the type argument should not strictly be necessary, but it makes the GLIR implementation simpler. Plus in gloo we *have* this information.
+
 
 ### The ATTRIBUTE command
 
-This command is used to set the attribute of a program object. An attribute has a string name, a type, a reference to the vbo, and a value.
+This command is used to set the attribute of a program object. An attribute has a string name, a type, and a value.
 
-The type can be 'float', 'vec2', 'vec3', 'vec4'. If a VBO is to be used, the value is a tuple `stride, offset)`. If the reference to the VBO is zero, the value represents the data to pass to `glVertexAttribNf`. For example:
+The type can be 'float', 'vec2', 'vec3', 'vec4'. If a VBO is to be used, the value is a tuple `(vbo-id, stride, offset)`. If the reference to the VBO is zero, the remaining elements represent the data to pass to `glVertexAttribNf`. For example:
 
-    ('ATTRIBUTE', 4, 'a_position', 'vec3', 5, (4, 0))  # Buffer #5, stride 4, offset 0
-    ('ATTRIBUTE', 4, 'a_color', 'vec3', 0, (1, 0, 0))  # All vertices in red
-
+    ('ATTRIBUTE', 4, 'a_position', 'vec3', (5, 4, 0))  # Buffer id 5, stride 4, offset 0
+    ('ATTRIBUTE', 4, 'a_color', 'vec3', (0, 1, 0, 0))  # All vertices in red
 
 
 ----
