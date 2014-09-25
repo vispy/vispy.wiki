@@ -69,10 +69,7 @@ The deactivate command is used to deactivate the object with the given id. This 
 
 This command applies to objects of type VertexBuffer, IndexBuffer, Texture2D, Texture3D and RenderBuffer.
 
-The size command is used to set the size of the object with the given id. This command has one integer argument. For example:
-
-
-
+The size command is used to set the size of the object with the given id. This command has one integer argument. The GLIR implementation should be such that if the size argument corresponds to the current size, it is ignored. The high level implementation can produce a SIZE command in order to discard pending DATA commands.
 
 ### The DATA command
 
