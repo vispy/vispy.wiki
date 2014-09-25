@@ -26,6 +26,8 @@ Each command has the following shape:
 
 
 ### The CREATE command
+    
+    ('CREATE', <id>, <class name>) 
 
 The create command is used to create a new GL object. It has one string argument that can be any of `Program VertexBuffer IndexBuffer Texture2D Texture3D FrameBuffer RenderBuffer`. For example:
 
@@ -99,6 +101,10 @@ The type can be 'float', 'vec2', 'vec3', 'vec4'. If a VBO is to be used, the val
     ('ATTRIBUTE', 4, 'a_position', 'vec3', (5, 4, 0))  # Buffer id 5, stride 4, offset 0
     ('ATTRIBUTE', 4, 'a_color', 'vec3', (0, 1, 0, 0))  # All vertices in red
 
+
+### The DRAW command
+
+This command is used to draw the program. It has a `mode` argument which must be an enum (int): GL_POINTS, GL_LINES, GL_LINE_STRIP, GL_LINE_LOOP, GL_TRIANGLES, GL_TRIANGLE_STRIP, or GL_TRIANGLE_FAN. The selection must be
 
 ----
 
