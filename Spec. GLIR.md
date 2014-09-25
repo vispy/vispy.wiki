@@ -68,7 +68,35 @@ This command applies to objects of type VertexBuffer, IndexBuffer, Texture2D, Te
 
 The data command is used to set the data of the object with the given id. This command has one integer argument for offset, and one for the array of data. For example:
 
-    ('DATA', 4, 100, <nd-array 200x2>) 
+    ('DATA', 4, 100, <array 200x2>) 
+
+
+### The SHADERS command
+
+This command is used to set the GLSL source code for a program object. The code for the vertex and fragment shader are given as strings:
+
+    ('SHADERS', 4, <vertex-code>, <fragment-code>)
+
+
+### The UNIFORM command
+
+This command is used to set the uniform of a program object. A uniform has a string name, a type, and a value. 
+
+The type can be 'float', 'vec2', 'vec3', 'vec4', 'int', 'ivec2', 'ivec3', 'ivec4', 'bool', 'bvec2', 'bvec3', 'bvec4', 'mat2', 'mat3', 'mat4', 'sampler2D', 'sampler3D'. If the type is a `sampler`, the value should be an integer that corresponds with the texture object that should be bound to the uniform. In all other cases, the value must be list or array with number of elements that matches with the type. For example:
+
+    ('UNIFORM', 4, 'u_scale', 'vec3', <array 3>)
+    ('UNIFORM', 4, 'u_tex', 'sampler2D', 6)
+
+
+### The ATTRIBUTE command
+
+This command is used to set the attribute of a program object. An attribute has a string name, a type, a reference to the vbo, and a value.
+
+The type can be 'float', 'vec2', 'vec3', 'vec4'. If a VBO is to be used, the value is a tuple `stride, offset)`. If the reference to the VBO is zero, the value represents the data to pass to `glVertexAttribNf`. For example:
+
+    ('ATTRIBUTE', 4, 'a_position', 'vec3', 5, (4, 0))  # Buffer #5, stride 4, offset 0
+    ('ATTRIBUTE', 4, 'a_color', 'vec3', 0, (1, 0, 0))  # All vertices in red
+
 
 
 ----
