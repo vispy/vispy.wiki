@@ -78,9 +78,10 @@ Discussion: for the uniform and attribute commands, the type argument should not
 ### ATTRIBUTE
 
     ('ATTRIBUTE', <id>, <name:str>, <type:str>, <value:tuple>)
-    # Examples:
-    ('ATTRIBUTE', 4, 'a_position', 'vec3', (5, 4, 0))  # Buffer id 5, stride 4, offset 0
-    ('ATTRIBUTE', 4, 'a_color', 'vec3', (0, 1, 0, 0))  # All vertices in red
+    # Example: Buffer id 5, stride 4, offset 0
+    ('ATTRIBUTE', 4, 'a_position', 'vec3', (5, 4, 0))
+    # Example: All vertices in red
+    ('ATTRIBUTE', 4, 'a_color', 'vec3', (0, 1, 0, 0))
 
 Applies to: Program
 
@@ -92,9 +93,10 @@ The type can be 'float', 'vec2', 'vec3', 'vec4'. If a VBO is to be used, the val
 ### DRAW
 
     ('DRAW', <id>, <mode:enum>, <selection:tuple>)
-    # Examples:
-    ('DRAW', 4, GL_LINES, (0, 100))  # Draw 100 lines
-    ('DRAW', 4, GL_POINTS, (5, GL_UNSIGNED_INT, 100))  # Draw 100 lines using index buffer with id 5
+    # Example: Draw 100 lines
+    ('DRAW', 4, GL_LINES, (0, 100))
+    # Example: Draw 100 lines using index buffer with id 5
+    ('DRAW', 4, GL_POINTS, (5, GL_UNSIGNED_INT, 100))
 
 Applies to: Program
 
@@ -149,99 +151,41 @@ Set the wrapping mode for each dimension of the texture. Each element must be an
 
 ### INTERPOLATION
 
-    ('INTERPOLATION', <id>, <min:bool>, <mag:bool>)
+    ('INTERPOLATION', <id>, <min:enum>, <mag:enum>)
     # Example:
     ('INTERPOLATION', 4, True, True)
 
 Applies to: Texture2D, Texture3D
 
-Set the interpolation mode of the texture for minification and magnification.
-
-----
-
-Old spec below .. in progress
-
-----
+Set the interpolation mode of the texture for minification and magnification. The min and mag argument can both be either GL_NEAREST or GL_LINEAR.
 
 
+### USE
 
-* `PROGRAM <PID>`
-* `DELETE <PID>`
-* `SHADERS <PID> <VERTEX_CODE:string> <FRAGMENT_CODE:string>`
-* `DRAW <PID> <PRIMITIVE_TYPE> [<BID>]` (`<BID>` for the index buffer)
+    ('USE', <id>, <use:bool>)
+    # Example:
+    ('USE', 4, True)
 
-#### PRIMITIVE_TYPE
+Applies to: FrameBuffer
 
-`<PRIMITIVE_TYPE>` is a string among:
-
-* `TRIANGLES`
-* `POINTS`
-* etc.
+Turn the framebuffer on or off. When deactivating a frame buffer, the GLIR implementation should activate any previously activated framebuffer.
 
 
-### Uniforms and attributes
+### ATTACH
 
-* `UNIFORM <UID> <PID> <NAME:string>`
-* `ATTRIBUTE <AID> <PID> <NAME:string>`
-* `DATA <UID> <DATA>` (for uniforms)
-* `DATA <AID> <BID>` (for attributes)
+    ('ATTACH', <id>, <attachment:enum>, <object>)
+    # Example:
+    ('ATTACH', 4, GL_COLOR_ATTACHMENT0, 5)
 
+Applies to: FrameBuffer
 
-### Buffer
-
-* `VERTEX_BUFFER <BID>`
-* `INDEX_BUFFER <BID>`
-* `DELETE <BID>`
-* `SIZE <BID> <SIZE:int>`
-* `DATA <BID> <DATA> [<OFFSET:int>]`
+Attach color, depth, or stencil buffer to the framebuffer. The attachement argument can be GL_COLOR_ATTACHMENT0, GL_DEPTH_ATTACHMENT, or GL_STENCIL_ATTACHMENT. The object argument must be the id for a RenderBuffer or Texture2D.
 
 
-### Texture
+### SET
 
-* `TEXTURE1D|TEXTURE2D|TEXTURE3D <TID>`
-* `DELETE <TID>`
-* `SIZE <TID> <SIZE:tuple>`
-* `DATA <BID> <DATA> [<OFFSET:tuple>]`
+    ('SET', <gl-function-name>, [arg1, [arg2, [arg3]]])
 
+The `SET` command is a special command that can be applied to call a variety of OpenGL calls. Use the documentation OpenGL for the required arguments.
 
-### FrameBuffer
-
-TODO
-
-* `FRAMEBUFFER <ID>`
-* `DELETE <ID>`
-
-
-### RenderBuffer
-
-TODO
-
-* `RENDERBUFFER <ID>`
-* `DELETE <ID>`
-
-
-### MISC
-
-* `CLEAR <MASK:enum> <COLOR:tuple>`
-* `SET <NAME:string> <VALUE:tuple>`
-
-#### MASK
-
-`MASK` is one of:
-
-* `COLOR`
-* `DEPTH`
-* `STENCIL`
-
-
-#### NAME
-
-`NAME` is one of:
-
-* `blendColor`
-* `depthFunc`
-* `scissor`
-* etc.
-
-
-
+The supported functions are: ...
