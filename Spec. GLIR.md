@@ -33,7 +33,7 @@ Each command has the following shape:
 
 Applies to: All objects
 
-The create command is used to create a new GL object. It has one string argument that can be any of 'Program', 'VertexBuffer', 'IndexBuffer', 'Texture2D', 'Texture3D', 'RenderBuffer', 'FrameBuffer'. 
+The create command is used to create a new GL object. It has one string argument that can be any of 7 classes: 'Program', 'VertexBuffer', 'IndexBuffer', 'Texture2D', 'Texture3D', 'RenderBuffer', 'FrameBuffer'. 
 
 
 ### DELETE
@@ -59,7 +59,7 @@ Applies to: Program
 This command is used to set the GLSL source code for a Program object. The code for the vertex and fragment shader are given as strings:
 
 
-### The UNIFORM command
+### UNIFORM
 
     ('UNIFORM', <id>, <name:str>, <type:str>, <value>)
     # Examples:
@@ -160,6 +160,17 @@ Applies to: Texture2D, Texture3D
 Set the interpolation mode of the texture for minification and magnification. The min and mag argument can both be either GL_NEAREST or GL_LINEAR.
 
 
+### ATTACH
+
+    ('ATTACH', <id>, <attachment:enum>, <object>)
+    # Example:
+    ('ATTACH', 4, GL_COLOR_ATTACHMENT0, 5)
+
+Applies to: FrameBuffer
+
+Attach color, depth, or stencil buffer to the framebuffer. The attachement argument can be GL_COLOR_ATTACHMENT0, GL_DEPTH_ATTACHMENT, or GL_STENCIL_ATTACHMENT. The object argument must be the id for a RenderBuffer or Texture2D.
+
+
 ### USE
 
     ('USE', <id>, <use:bool>)
@@ -170,16 +181,9 @@ Applies to: FrameBuffer
 
 Turn the framebuffer on or off. When deactivating a frame buffer, the GLIR implementation should activate any previously activated framebuffer.
 
+TODO: I don't like the name for this command very much
 
-### ATTACH
 
-    ('ATTACH', <id>, <attachment:enum>, <object>)
-    # Example:
-    ('ATTACH', 4, GL_COLOR_ATTACHMENT0, 5)
-
-Applies to: FrameBuffer
-
-Attach color, depth, or stencil buffer to the framebuffer. The attachement argument can be GL_COLOR_ATTACHMENT0, GL_DEPTH_ATTACHMENT, or GL_STENCIL_ATTACHMENT. The object argument must be the id for a RenderBuffer or Texture2D.
 
 
 ### SET
