@@ -8,7 +8,7 @@ The purpose for Vispy is to allow the usage gloo (our high level object oriented
 
 The separation between API and implementation also provides a nice abstraction leading to cleaner code.
 
-Further, a series of GLIR commands can be stored in a file. This way we can store visualizations to disk that can be displayed with any application that can interpret GLIR.
+GLIR commands are represented as tuples. As such the overhead for "parsing" the commands is minimal. The commands can, however, be serialized so they can be send to another process. Further, a series of GLIR commands can be stored in a file. This way we can store visualizations to disk that can be displayed with any application that can interpret GLIR.
 
 
 ## Specification
