@@ -84,7 +84,7 @@ Here is the list of the major tasks that need to be undertaken to realize this p
 
 #### WebGL visualization library
 
-An old ([proof of concept can be found here](https://rawgit.com/vispy/experimental/master/cr_vispyjs/test.html)). It shows how to take a Vispy visualization written in Python, and export it automatically to a standalone JavaScript/WebGL document. The approach we propose here is going to be radically different though. Vispy will let us export GLIR commands from a Python visualization. These commands can be interpreted by both Python and JavaScript.
+An old [proof of concept can be found here](https://rawgit.com/vispy/experimental/master/cr_vispyjs/test.html). It shows how to take a Vispy visualization written in Python, and export it automatically to a standalone JavaScript/WebGL document. The approach we propose here is going to be radically different though. Vispy will let us export GLIR commands from a Python visualization. These commands can be interpreted by both Python and JavaScript.
 
 * [HP] Implement a [GLIR](https://github.com/vispy/vispy/wiki/Spec.-GLIR) interpretor in JavaScript/WebGL. [This PR](https://github.com/vispy/vispy/pull/571) implements the Python part. We want a simple JavaScript API that takes GLIR commands as input, and executes them with WebGL.
 
@@ -99,6 +99,7 @@ An old ([proof of concept can be found here](https://rawgit.com/vispy/experiment
     * This function pops the last events from the JavaScript queue.
     * Then, the framework accepts a Python function that takes the events as input, processes them, and returns some output (JSON object).
     * This object is finally sent back to the browser for display.
+  
   This framework could be used for server-side or client-side rendering. It would also have to support binary websocket at some point ([see this IPython PR](https://github.com/ipython/ipython/pull/6110)). This will be implemented as a custom IPython widget based on backbone.js. The same framework would work similarly for both timer-based animations (regular draw updates) and user-triggered visualizations (draw updates triggered by mouse moves).
 
 * [HP] Exchanging data between Python and the browser: implementing multiple methods (base64, [PNG](https://github.com/vispy/vispy/issues/132), binary WebSocket).
@@ -119,7 +120,7 @@ An old ([proof of concept can be found here](https://rawgit.com/vispy/experiment
     * element-wise operations
     * important special functions (exp, log, trigonometric...)
 
-* [LP, hard] Write a very basic Python to JavaScript translator (see [this proof of concept](http://nbviewer.ipython.org/github/vispy/experimental/blob/master/cr_functional/test2.ipynb), based on code from the Pythonium project). The idea is to parse Python code into an AST and generate JavaScript code dynamically. Supporting the whole Python syntax is out of question: we just want to support small Python functions implementing sequences of simple mathematical operations on NumPy arrays (also `if` statements and `for` loops, but no classes, objects, dynamic programming features, etc.). Many interaction patterns can be implemented with this small set of Python syntax. The key point is to have basic NumPy support in JavaScript.
+* [LP, hard] Write a very basic Python to JavaScript translator (see [this proof of concept](http://nbviewer.ipython.org/github/vispy/experimental/blob/master/cr_functional/test2.ipynb), based on code from the Pythonium project). The idea is to parse Python code into an AST and generate JavaScript code dynamically. Supporting the whole Python syntax is out of question: we just want to support small Python functions implementing sequences of simple mathematical operations on NumPy arrays (also `if` statements and `for` loops, but no classes, objects, dynamic programming features, etc.). Many interaction patterns can be implemented with this small set of Python syntax. The key point is to have basic NumPy support in JavaScript, such that the heavy lifting is done by NumPy rather than pure Python.
 
 #### Server-side rendering
 
