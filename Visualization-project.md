@@ -3,8 +3,7 @@
 * [See also this abstract](https://github.com/vispy/webgl-insights/blob/master/abstract.md).
 * [Find us on Gitter for instant messaging](https://gitter.im/vispy/vispy).
 * [Main page of Vispy](http://vispy.org/) and the [gallery](http://vispy.org/gallery.html).
-
-* [Some old blog posts](http://cyrille.rossant.net/tag/dataviz/) may give an interesting perspective.
+* [Some old blog posts](http://cyrille.rossant.net/tag/dataviz/) may give an interesting perspective.
 
 ### Features
 
