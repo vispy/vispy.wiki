@@ -1,5 +1,7 @@
 ## Distributed, scalable, and fast interactive big data visualization in the IPython Jupyter notebook with WebGL
 
+* [See also this abstract](https://github.com/vispy/webgl-insights/blob/master/abstract.md).
+
 ### Features
 
 #### Distributed
