@@ -36,4 +36,4 @@ API specification
 Web backend
 -----------
   
-  * [Overview](wiki/WebGL. Overview)
+  * [Overview](wiki/Visualization-project)
