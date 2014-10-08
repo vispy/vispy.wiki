@@ -1,4 +1,4 @@
-## Distributed, scalable, and fast interactive big data visualization in the IPython Jupyter notebook with WebGL
+## Big data visualization in the browser: from Python to WebGL
 
 * [See also this abstract](https://github.com/vispy/webgl-insights/blob/master/abstract.md)
 * [Find us on Gitter for instant messaging](https://gitter.im/vispy/vispy)
