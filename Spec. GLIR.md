@@ -72,6 +72,8 @@ This command is used to set the uniform of a program object. A uniform has a str
 
 The type can be 'float', 'vec2', 'vec3', 'vec4', 'int', 'ivec2', 'ivec3', 'ivec4', 'bool', 'bvec2', 'bvec3', 'bvec4', 'mat2', 'mat3', 'mat4', 'sampler2D', 'sampler3D'. If the type is a `sampler`, the value should be an integer that corresponds with the texture object that should be bound to the uniform. In all other cases, the value must be tuple or array with number of elements that matches with the type.
 
+It is an error to provide this command before the shaders are set. After resetting shaders, all uniforms and attributes have to be re-submitted.
+
 Discussion: for the uniform and attribute commands, the type argument should not strictly be necessary, but it makes the GLIR implementation simpler. Plus in gloo we *have* this information.
 
 
@@ -89,6 +91,7 @@ This command is used to set the attribute of a program object. An attribute has 
 
 The type can be 'float', 'vec2', 'vec3', 'vec4'. If a VBO is to be used, the value is a tuple `(vbo-id, stride, offset)`. If the first value element is zero, the remaining elements represent the data to pass to `glVertexAttribNf`. 
 
+It is an error to provide this command before the shaders are set. After resetting shaders, all uniforms and attributes have to be re-submitted.
 
 ### DRAW
 
