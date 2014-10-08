@@ -102,7 +102,7 @@ Applies to: Program
 
 This command is used to draw the program. It has a `mode` argument which must be an enum (int): GL_POINTS, GL_LINES, GL_LINE_STRIP, GL_LINE_LOOP, GL_TRIANGLES, GL_TRIANGLE_STRIP, or GL_TRIANGLE_FAN. 
 
-If the `selection` argument has two elements, it refers to start and count (integers). If it has three elements, it contains `(<index-buffer-id>, gtype, count)`. 
+If the `selection` argument has two elements, it contains two integers `(start, count)`. If it has three elements, it contains `(<index-buffer-id>, gtype, count)`, where `gtype` is an enum (GL_UNSIGNED_BYTE, GL_UNSIGNED_SHORT, or GL_UNSIGNED_INT).
 
 
 ### SIZE
@@ -113,7 +113,7 @@ If the `selection` argument has two elements, it refers to start and count (inte
 
 Applies to: VertexBuffer and IndexBuffer
 
-The size command is used to set the size of the buffer with the given id. This command has one integer argument. The GLIR implementation should be such that if the size argument corresponds to the current size, it is ignored. The high level implementation can produce a SIZE command in order to discard pending DATA commands.
+The size command is used to set the size of the buffer with the given id. This command has one integer argument. The GLIR implementation should be such that if the size argument corresponds to the current size, it is ignored. The high level implementation can use the SIZE command to discard previous DATA commands.
 
 
 ### SHAPE
@@ -124,7 +124,7 @@ The size command is used to set the size of the buffer with the given id. This c
 
 Applies to: Texture2D, Texture3D, RenderBuffer
 
-The shape command is used to set the shape of the object with the given id. The shape tuple may contain the dimension for the color channels, but this information is ignored (format *should* be set). The GLIR implementation should be such that if the size and format arguments are not changed, it is ignored. The high level implementation can produce a SHAPE command in order to discard pending DATA commands.
+The shape command is used to set the shape and format of the object with the given id. The shape tuple may contain the dimension for the color channels, but this information is ignored (format *should* be set). The GLIR implementation should be such that if the size and format arguments are not changed, it is ignored. The high level implementation can use the SHAPE command to discard previous DATA commands.
 
 
 ### DATA
@@ -181,15 +181,14 @@ Applies to: FrameBuffer
 
 Turn the framebuffer on or off. When deactivating a frame buffer, the GLIR implementation should activate any previously activated framebuffer.
 
-TODO: I don't like the name for this command very much
+TODO: I don't like the name for this command very much. Maybe we just need a FRAMEBUFFER command to select framebuffer?
 
 
 
+### FUNC
 
-### SET
+    ('FUNC', <gl-function-name>, [arg1, [arg2, [arg3]]])
 
-    ('SET', <gl-function-name>, [arg1, [arg2, [arg3]]])
+The `FUNC` command is a special command that can be applied to call a variety of OpenGL calls. Use the documentation OpenGL for the required arguments.
 
-The `SET` command is a special command that can be applied to call a variety of OpenGL calls. Use the documentation OpenGL for the required arguments.
-
-The supported functions are: ...
+Supported functions are in principle all gl functions that do not have a return value or covered by the above commands: glEnable, glDisable, glClear, glClearColor, glClearDepth, glClearStencil, glViewport, glDepthRange, glFrontFace, glCullFace, glLineWidth, glPolygonOffset, glBlendFuncSeparate, glBlendEquationSeparate, glBlendColor, glScissor, glStencilFuncSeparate, glStencilMaskSeparate, glStencilOpSeparate, glDepthFunc, glDepthMask, glColorMask, glSampleCoverage, glFlush, glFinish, glHint.
