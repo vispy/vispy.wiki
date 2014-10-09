@@ -93,6 +93,7 @@ The type can be 'float', 'vec2', 'vec3', 'vec4'. If a VBO is to be used, the val
 
 It is an error to provide this command before the shaders are set. After resetting shaders, all uniforms and attributes have to be re-submitted.
 
+
 ### DRAW
 
     ('DRAW', <id>, <mode:enum>, <selection:tuple>)
@@ -110,24 +111,19 @@ If the `selection` argument has two elements, it contains two integers `(start, 
 
 ### SIZE
 
-    ('SIZE', <id>, <size:int>) 
-    # Example"
+    ('SIZE', <id>, <size>, [<format>]) 
+    # Example: resize a buffer
     ('SIZE', 4, 500) 
-
-Applies to: VertexBuffer and IndexBuffer
-
-The size command is used to set the size of the buffer with the given id. This command has one integer argument. The GLIR implementation should be such that if the size argument corresponds to the current size, it is ignored. The high level implementation can use the SIZE command to discard previous DATA commands.
-
-
-### SHAPE
-
-    ('SHAPE', <id>, <shape:tuple>, <format:enum>) 
-    # Example"
+    # Example: resize a 2D texture
     ('SIZE', 4, (500, 300, 3), GL_RGB) 
 
-Applies to: Texture2D, Texture3D, RenderBuffer
+Applies to: VertexBuffer, IndexBuffer, Texture2D, Texture3D, RenderBuffer
 
-The shape command is used to set the shape and format of the object with the given id. The shape tuple may contain the dimension for the color channels, but this information is ignored (format *should* be set). The GLIR implementation should be such that if the size and format arguments are not changed, it is ignored. The high level implementation can use the SHAPE command to discard previous DATA commands.
+This command is used to set the size of the buffer with the given id. The GLIR implementation should be such that if the size/format corresponds to the current size, it is ignored. The high level implementation can use the SIZE command to discard previous DATA commands.
+
+For buffers: the size argument is an integer and the format argument is not specified.
+
+For textures and render buffer: the size argument is a shape tuple (z,y,x). This tuple may contain the dimension for the color channels, but this information is ignored. The format *should* be set.
 
 
 ### DATA
