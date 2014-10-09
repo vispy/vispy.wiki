@@ -50,7 +50,7 @@ The delete command is used to delete the GL object corresponding to the given id
 
 ### SHADERS
 
-    ('SHADERS', <id>, <vertex-code:str>, <fragment-code:str>)
+    ('SHADERS', <program_id>, <vertex_code:str>, <fragment_code:str>)
     # Example:
     ('SHADERS', 4, "void main (){ ...}", "void main (){ ...}")
 
@@ -61,7 +61,7 @@ This command is used to set the GLSL source code for a Program object. The code 
 
 ### UNIFORM
 
-    ('UNIFORM', <id>, <name:str>, <type:str>, <value>)
+    ('UNIFORM', <program_id>, <name:str>, <type:str>, <value>)
     # Examples:
     ('UNIFORM', 4, 'u_scale', 'vec3', <array 3>)
     ('UNIFORM', 4, 'u_tex', 'sampler2D', 6)
@@ -79,7 +79,7 @@ Discussion: for the uniform and attribute commands, the type argument should not
 
 ### ATTRIBUTE
 
-    ('ATTRIBUTE', <id>, <name:str>, <type:str>, <value:tuple>)
+    ('ATTRIBUTE', <program_id>, <name:str>, <type:str>, <value:tuple>)
     # Example: Buffer id 5, stride 4, offset 0
     ('ATTRIBUTE', 4, 'a_position', 'vec3', (5, 4, 0))
     # Example: All vertices in red
@@ -89,14 +89,14 @@ Applies to: Program
 
 This command is used to set the attribute of a program object. An attribute has a string name, a type, and a value.
 
-The type can be 'float', 'vec2', 'vec3', 'vec4'. If a VBO is to be used, the value is a tuple `(vbo-id, stride, offset)`. If the first value element is zero, the remaining elements represent the data to pass to `glVertexAttribNf`. 
+The type can be 'float', 'vec2', 'vec3', 'vec4'. If a VBO is to be used, the value is a tuple `(vbo_id, stride, offset)`. If the first value element is zero, the remaining elements represent the data to pass to `glVertexAttribNf`. 
 
 It is an error to provide this command before the shaders are set. After resetting shaders, all uniforms and attributes have to be re-submitted.
 
 
 ### DRAW
 
-    ('DRAW', <id>, <mode:enum>, <selection:tuple>)
+    ('DRAW', <program_id>, <mode:enum>, <selection:tuple>)
     # Example: Draw 100 lines
     ('DRAW', 4, GL_LINES, (0, 100))
     # Example: Draw 100 lines using index buffer with id 5
@@ -139,7 +139,7 @@ The data command is used to set the data of the object with the given id. For Ve
 
 ### WRAPPING
 
-    ('WRAPPING', <id>, <wrapping:tuple>)
+    ('WRAPPING', <texture_id>, <wrapping:tuple>)
     # Example:
     ('WRAPPING', 4, (GL_CLAMP_TO_EDGE, GL_CLAMP_TO_EDGE))
 
@@ -150,7 +150,7 @@ Set the wrapping mode for each dimension of the texture. Each element must be an
 
 ### INTERPOLATION
 
-    ('INTERPOLATION', <id>, <min:enum>, <mag:enum>)
+    ('INTERPOLATION', <texture_id>, <min:enum>, <mag:enum>)
     # Example:
     ('INTERPOLATION', 4, True, True)
 
@@ -161,7 +161,7 @@ Set the interpolation mode of the texture for minification and magnification. Th
 
 ### ATTACH
 
-    ('ATTACH', <id>, <attachment:enum>, <object>)
+    ('ATTACH', <framebuffer_id>, <attachment:enum>, <object>)
     # Example:
     ('ATTACH', 4, GL_COLOR_ATTACHMENT0, 5)
 
@@ -172,7 +172,7 @@ Attach color, depth, or stencil buffer to the framebuffer. The attachement argum
 
 ### FRAMEBUFFER
 
-    ('FRAMEBUFFER', <id>, <use:bool>)
+    ('FRAMEBUFFER', <framebuffer_id>, <use:bool>)
     # Example:
     ('FRAMEBUFFER', 4, True)
 
@@ -186,7 +186,7 @@ TODO: Or should the framebuffer select 0 if turned off?
 
 ### FUNC
 
-    ('FUNC', <gl-function-name>, [arg1, [arg2, [arg3]]])
+    ('FUNC', <gl_function_name>, [arg1, [arg2, [arg3]]])
 
 The `FUNC` command is a special command that can be applied to call a variety of OpenGL calls. Use the documentation OpenGL for the required arguments.
 
