@@ -20,7 +20,7 @@ Each command has the following shape:
 
     (<command>, <ID>, [arg1, [arg2, [arg3]]])
 
-* `<command>` is one of 14 commands: CREATE, DELETE, SHADERS, UNIFORM, ATTRIBUTE, DRAW, SIZE, SHAPE, DATA, WRAPPING, INTERPOLATION, ATTACH, USE, FUNC.
+* `<command>` is one of 14 commands: CREATE, DELETE, SHADERS, UNIFORM, ATTRIBUTE, DRAW, SIZE, DATA, WRAPPING, INTERPOLATION, ATTACH, FRAMEBUFFER, FUNC.
 * In all commands except SET, `<ID>` is an integer unique within the current GL context that is used as a reference to a GL object. It is the responsibility of the code that generates the command to keep track of id's and to ensure that they are unique.
 * The number of arguments and their type differs per command and are explained further below.
 
@@ -170,17 +170,17 @@ Applies to: FrameBuffer
 Attach color, depth, or stencil buffer to the framebuffer. The attachement argument can be GL_COLOR_ATTACHMENT0, GL_DEPTH_ATTACHMENT, or GL_STENCIL_ATTACHMENT. The object argument must be the id for a RenderBuffer or Texture2D.
 
 
-### USE
+### FRAMEBUFFER
 
-    ('USE', <id>, <use:bool>)
+    ('FRAMEBUFFER', <id>, <use:bool>)
     # Example:
-    ('USE', 4, True)
+    ('FRAMEBUFFER', 4, True)
 
 Applies to: FrameBuffer
 
-Turn the framebuffer on or off. When deactivating a frame buffer, the GLIR implementation should activate any previously activated framebuffer.
+Turn the framebuffer on or off. When deactivating a frame buffer, the GLIR implementation should activate any previously activated framebuffer. 
 
-TODO: I don't like the name for this command very much. Maybe we just need a FRAMEBUFFER command to select framebuffer?
+TODO: Or should the framebuffer select 0 if turned off?
 
 
 
