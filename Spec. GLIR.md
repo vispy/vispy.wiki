@@ -180,9 +180,6 @@ Applies to: FrameBuffer
 
 Turn the framebuffer on or off. When deactivating a frame buffer, the GLIR implementation should activate any previously activated framebuffer. 
 
-TODO: Or should the framebuffer select 0 if turned off?
-
-
 
 ### FUNC
 
