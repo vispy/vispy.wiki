@@ -23,7 +23,7 @@ Each command has the following shape:
 * `<command>` is one of 14 commands: CURRENT, CREATE, DELETE, SHADERS, UNIFORM, ATTRIBUTE, DRAW, SIZE, DATA, WRAPPING, INTERPOLATION, ATTACH, FRAMEBUFFER, FUNC.
 * In all commands except SET, `<ID>` is an integer unique within the current GL context that is used as a reference to a GL object. It is the responsibility of the code that generates the command to keep track of id's and to ensure that they are unique.
 * The number of arguments and their type differs per command and are explained further below.
-
+* Some commands accept GL enums in the form of a string. In these cases the enum can also be given as an int, but a string is recommended for better debugging. The string is case insensitive.
 
 ### CURRENT
 
@@ -103,7 +103,7 @@ It is an error to provide this command before the shaders are set. After resetti
 
 ### DRAW
 
-    ('DRAW', <program_id>, <mode:enum>, <selection:tuple>)
+    ('DRAW', <program_id>, <mode:str>, <selection:tuple>)
     # Example: Draw 100 lines
     ('DRAW', 4, GL_LINES, (0, 100))
     # Example: Draw 100 lines using index buffer with id 5
@@ -111,9 +111,9 @@ It is an error to provide this command before the shaders are set. After resetti
 
 Applies to: Program
 
-This command is used to draw the program. It has a `mode` argument which must be an enum (int): GL_POINTS, GL_LINES, GL_LINE_STRIP, GL_LINE_LOOP, GL_TRIANGLES, GL_TRIANGLE_STRIP, or GL_TRIANGLE_FAN. 
+This command is used to draw the program. It has a `mode` argument which can be 'points', 'lines', 'line_strip', 'line_loop', 'triangles', 'triangle_strip', or 'triangle_fan' (case insensitive). 
 
-If the `selection` argument has two elements, it contains two integers `(start, count)`. If it has three elements, it contains `(<index-buffer-id>, gtype, count)`, where `gtype` is an enum (GL_UNSIGNED_BYTE, GL_UNSIGNED_SHORT, or GL_UNSIGNED_INT).
+If the `selection` argument has two elements, it contains two integers `(start, count)`. If it has three elements, it contains `(<index-buffer-id>, gtype, count)`, where `gtype` is 'unsigned_byte','unsigned_short', or 'unsigned_int'.
 
 
 ### SIZE
@@ -130,7 +130,9 @@ This command is used to set the size of the buffer with the given id. The GLIR i
 
 For buffers: the size argument is an integer and the format argument is not specified.
 
-For textures and render buffer: the size argument is a shape tuple (z,y,x). This tuple may contain the dimension for the color channels, but this information is ignored. The format *should* be set.
+For textures and render buffer: the size argument is a shape tuple (z,y,x). This tuple may contain the dimension for the color channels, but this information is ignored. The format *should* be set to 'luminance', 'alpha', 'luminance_alpha', 'rgb' or 'rgba'. 
+
+For render buffers: the size argument is a shape tuple (z,y,x). This tuple may contain the dimension for the color channels, but this information is ignored. The format *should* be set to 'color', 'depth' or 'stencil'.
 
 
 ### DATA
@@ -152,29 +154,29 @@ The data command is used to set the data of the object with the given id. For Ve
 
 Applies to: Texture2D, Texture3D
 
-Set the wrapping mode for each dimension of the texture. Each element must be an enum: GL_REPEAT, GL_CLAMP_TO_EDGE, or GL_MIRRORED_REPEAT.
+Set the wrapping mode for each dimension of the texture. Each element must be a string: 'repeat', 'clamp_to_edge' or 'mirrored_repeat'.
 
 
 ### INTERPOLATION
 
-    ('INTERPOLATION', <texture_id>, <min:enum>, <mag:enum>)
+    ('INTERPOLATION', <texture_id>, <min:str>, <mag:str>)
     # Example:
     ('INTERPOLATION', 4, True, True)
 
 Applies to: Texture2D, Texture3D
 
-Set the interpolation mode of the texture for minification and magnification. The min and mag argument can both be either GL_NEAREST or GL_LINEAR.
+Set the interpolation mode of the texture for minification and magnification. The min and mag argument can both be either 'nearest' or 'linear'.
 
 
 ### ATTACH
 
-    ('ATTACH', <framebuffer_id>, <attachment:enum>, <object>)
+    ('ATTACH', <framebuffer_id>, <attachment:str>, <object>)
     # Example:
     ('ATTACH', 4, GL_COLOR_ATTACHMENT0, 5)
 
 Applies to: FrameBuffer
 
-Attach color, depth, or stencil buffer to the framebuffer. The attachement argument can be GL_COLOR_ATTACHMENT0, GL_DEPTH_ATTACHMENT, or GL_STENCIL_ATTACHMENT. The object argument must be the id for a RenderBuffer or Texture2D.
+Attach color, depth, or stencil buffer to the framebuffer. The attachment argument can be 'color', 'depth' or 'stencil'. The object argument must be the id for a RenderBuffer or Texture2D.
 
 
 ### FRAMEBUFFER
@@ -192,6 +194,6 @@ Turn the framebuffer on or off. When deactivating a frame buffer, the GLIR imple
 
     ('FUNC', <gl_function_name>, [arg1, [arg2, [arg3]]])
 
-The `FUNC` command is a special command that can be applied to call a variety of OpenGL calls. Use the documentation OpenGL for the required arguments.
+The `FUNC` command is a special command that can be applied to call a variety of OpenGL calls. Use the documentation OpenGL for the required arguments. Any args that are strings are converted to GL enums.
 
 Supported functions are in principle all gl functions that do not have a return value or covered by the above commands: glEnable, glDisable, glClear, glClearColor, glClearDepth, glClearStencil, glViewport, glDepthRange, glFrontFace, glCullFace, glLineWidth, glPolygonOffset, glBlendFuncSeparate, glBlendEquationSeparate, glBlendColor, glScissor, glStencilFuncSeparate, glStencilMaskSeparate, glStencilOpSeparate, glDepthFunc, glDepthMask, glColorMask, glSampleCoverage, glFlush, glFinish, glHint.
