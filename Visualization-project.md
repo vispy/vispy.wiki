@@ -116,7 +116,7 @@ An old [proof of concept can be found here](https://rawgit.com/vispy/experimenta
 #### Python to JavaScript translator
 
 
-* [HP, hard] Creating a very **light and basic numpy.js library** ([possible starting point](https://github.com/mikolalysenko/ndarray)). The goal is to convert simple Python/NumPy code to JavaScript automatically. Having a basic NumPy.js library with the same API than vanilla NumPy will make it much easier. We want at least:
+* [HP, hard] Creating a very [**light and basic numpy.js library**](https://github.com/vispy/numpy.js) ([possible starting point](https://github.com/mikolalysenko/ndarray)). The goal is to convert simple Python/NumPy code to JavaScript automatically. Having a basic NumPy.js library with the same API than vanilla NumPy will make it much easier. We want at least:
     * ndarray structure
     * indexing
     * reshaping, transpose
@@ -124,7 +124,7 @@ An old [proof of concept can be found here](https://rawgit.com/vispy/experimenta
     * element-wise operations
     * important special functions (exp, log, trigonometric...)
 
-* [LP, hard] Write a very basic Python to JavaScript translator (see [this proof of concept](http://nbviewer.ipython.org/github/vispy/experimental/blob/master/cr_functional/test2.ipynb), based on code from the Pythonium project). The idea is to parse Python code into an AST and generate JavaScript code dynamically. Supporting the whole Python syntax is out of question: we just want to support small Python functions implementing sequences of simple mathematical operations on NumPy arrays (also `if` statements and `for` loops, but no classes, objects, dynamic programming features, etc.). Many interaction patterns can be implemented with this small set of Python syntax. The key point is to have basic NumPy support in JavaScript, such that the heavy lifting is done by NumPy rather than pure Python.
+* [LP, hard] Write a [very basic Python to JavaScript translator](https://github.com/vispy/pythonjs) (see [this proof of concept](http://nbviewer.ipython.org/github/vispy/experimental/blob/master/cr_functional/test2.ipynb), based on code from the Pythonium project). The idea is to parse Python code into an AST and generate JavaScript code dynamically. Supporting the whole Python syntax is out of question: we just want to support small Python functions implementing sequences of simple mathematical operations on NumPy arrays (also `if` statements and `for` loops, but no classes, objects, dynamic programming features, etc.). Many interaction patterns can be implemented with this small set of Python syntax. The key point is to have basic NumPy support in JavaScript, such that the heavy lifting is done by NumPy rather than pure Python.
 
 #### Server-side rendering
 
