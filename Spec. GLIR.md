@@ -113,9 +113,9 @@ It is an error to provide this command before the shaders are set. After resetti
 
     ('DRAW', <program_id>, <mode:str>, <selection:tuple>)
     # Example: Draw 100 lines
-    ('DRAW', 4, GL_LINES, (0, 100))
+    ('DRAW', 4, 'lines', (0, 100))
     # Example: Draw 100 lines using index buffer with id 5
-    ('DRAW', 4, GL_POINTS, (5, GL_UNSIGNED_INT, 100))
+    ('DRAW', 4, 'points', (5, 'unsigned_int', 100))
 
 Applies to: Program
 
@@ -130,7 +130,7 @@ If the `selection` argument has two elements, it contains two integers `(start, 
     # Example: resize a buffer
     ('SIZE', 4, 500) 
     # Example: resize a 2D texture
-    ('SIZE', 4, (500, 300, 3), GL_RGB) 
+    ('SIZE', 4, (500, 300, 3), 'rgb') 
 
 Applies to: VertexBuffer, IndexBuffer, Texture2D, Texture3D, RenderBuffer
 
@@ -158,7 +158,7 @@ The data command is used to set the data of the object with the given id. For Ve
 
     ('WRAPPING', <texture_id>, <wrapping:tuple>)
     # Example:
-    ('WRAPPING', 4, (GL_CLAMP_TO_EDGE, GL_CLAMP_TO_EDGE))
+    ('WRAPPING', 4, ('CLAMP_TO_EDGE', 'CLAMP_TO_EDGE'))
 
 Applies to: Texture2D, Texture3D
 
@@ -180,7 +180,7 @@ Set the interpolation mode of the texture for minification and magnification. Th
 
     ('ATTACH', <framebuffer_id>, <attachment:str>, <object>)
     # Example:
-    ('ATTACH', 4, GL_COLOR_ATTACHMENT0, 5)
+    ('ATTACH', 4, 'color', 5)
 
 Applies to: FrameBuffer
 
