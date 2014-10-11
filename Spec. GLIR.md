@@ -84,6 +84,17 @@ It is an error to provide this command before the shaders are set. After resetti
 Discussion: for the uniform and attribute commands, the type argument should not strictly be necessary, but it makes the GLIR implementation simpler. Plus in gloo we *have* this information.
 
 
+### TEXTURE
+
+    ('TEXTURE', <program_id>, <name:str>, <sampler:str>, <number:int>)
+    # Examples:
+    ('TEXTURE', 4, 'mytex', 'u_sampler', 0)
+
+Applies to: Program
+
+This command is used to link a texture to a sampler and an active texture number (0 by default).
+
+
 ### ATTRIBUTE
 
     ('ATTRIBUTE', <program_id>, <name:str>, <type:str>, <value:tuple>)
