@@ -96,17 +96,15 @@ This command is used to link a texture to a sampler and an active texture number
 
 ### ATTRIBUTE
 
-    ('ATTRIBUTE', <program_id>, <name:str>, <type:str>, <value:tuple>)
+    ('ATTRIBUTE', <program_id>, <name:str>, <type:str>, <vbo_id>, <stride:int>, <offset:int>)
     # Example: Buffer id 5, stride 4, offset 0
-    ('ATTRIBUTE', 4, 'a_position', 'vec3', (5, 4, 0))
-    # Example: All vertices in red
-    ('ATTRIBUTE', 4, 'a_color', 'vec3', (0, 1, 0, 0))
+    ('ATTRIBUTE', 4, 'a_position', 'vec3', 5, 4, 0)
 
 Applies to: Program
 
 This command is used to set the attribute of a program object. An attribute has a string name, a type, and a value.
 
-The type can be 'float', 'vec2', 'vec3', 'vec4'. If a VBO is to be used, the value is a tuple `(vbo_id, stride, offset)`. If the first value element is zero, the remaining elements represent the data to pass to `glVertexAttribNf`. 
+The type can be 'float', 'vec2', 'vec3', 'vec4'. If the first value element is zero, the remaining elements represent the data to pass to `glVertexAttribNf`. 
 
 It is an error to provide this command before the shaders are set. After resetting shaders, all uniforms and attributes have to be re-submitted.
 
