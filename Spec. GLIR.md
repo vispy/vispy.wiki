@@ -71,13 +71,12 @@ This command is used to set the GLSL source code for a Program object. The code 
     ('UNIFORM', <program_id>, <name:str>, <type:str>, <value>)
     # Examples:
     ('UNIFORM', 4, 'u_scale', 'vec3', <array 3>)
-    ('UNIFORM', 4, 'u_tex', 'sampler2D', 6)
 
 Applies to: Program
 
 This command is used to set the uniform of a program object. A uniform has a string name, a type, and a value. 
 
-The type can be 'float', 'vec2', 'vec3', 'vec4', 'int', 'ivec2', 'ivec3', 'ivec4', 'bool', 'bvec2', 'bvec3', 'bvec4', 'mat2', 'mat3', 'mat4', 'sampler2D', 'sampler3D'. If the type is a `sampler`, the value should be an integer that corresponds with the texture object that should be bound to the uniform. In all other cases, the value must be tuple or array with number of elements that matches with the type.
+The type can be 'float', 'vec2', 'vec3', 'vec4', 'int', 'ivec2', 'ivec3', 'ivec4', 'bool', 'bvec2', 'bvec3', 'bvec4', 'mat2', 'mat3', 'mat4'. The value must be tuple or array with number of elements that matches with the type.
 
 It is an error to provide this command before the shaders are set. After resetting shaders, all uniforms and attributes have to be re-submitted.
 
