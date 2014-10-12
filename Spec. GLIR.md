@@ -85,13 +85,13 @@ Discussion: for the uniform and attribute commands, the type argument should not
 
 ### TEXTURE
 
-    ('TEXTURE', <program_id>, <texture_id>, <sampler:str>, <number:int>)
+    ('TEXTURE', <program_id>, <name:str>, <texture_id>, [<number:int>])
     # Examples:
     ('TEXTURE', 4, 6, 'u_sampler', 0)
 
 Applies to: Program
 
-This command is used to link a texture to a sampler and an active texture number (0 for the first texture).
+This command is used to link a texture to a GLSL uniform sampler. TODO: get rid of the active texture number (0 for the first texture) and give this responsibility to the GLIR implementation.
 
 
 ### ATTRIBUTE
