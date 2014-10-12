@@ -87,11 +87,11 @@ Discussion: for the uniform and attribute commands, the type argument should not
 
     ('TEXTURE', <program_id>, <texture_id>, <sampler:str>, <number:int>)
     # Examples:
-    ('TEXTURE', 4, 'mytex', 'u_sampler', 0)
+    ('TEXTURE', 4, 6, 'u_sampler', 0)
 
 Applies to: Program
 
-This command is used to link a texture to a sampler and an active texture number (0 by default).
+This command is used to link a texture to a sampler and an active texture number (0 for the first texture).
 
 
 ### ATTRIBUTE
