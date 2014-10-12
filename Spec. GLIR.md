@@ -85,7 +85,7 @@ Discussion: for the uniform and attribute commands, the type argument should not
 
 ### TEXTURE
 
-    ('TEXTURE', <program_id>, <name:str>, <sampler:str>, <number:int>)
+    ('TEXTURE', <program_id>, <texture_id>, <sampler:str>, <number:int>)
     # Examples:
     ('TEXTURE', 4, 'mytex', 'u_sampler', 0)
 
