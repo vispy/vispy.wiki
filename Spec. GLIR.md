@@ -91,7 +91,7 @@ Discussion: for the uniform and attribute commands, the type argument should not
 
 Applies to: Program
 
-This command is used to link a texture to a GLSL uniform sampler. TODO: get rid of the active texture number (0 for the first texture) and give this responsibility to the GLIR implementation.
+This command is used to link a texture to a GLSL uniform sampler.
 
 
 ### ATTRIBUTE
