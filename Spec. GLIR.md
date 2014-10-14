@@ -85,9 +85,9 @@ Discussion: for the uniform and attribute commands, the type argument should not
 
 ### TEXTURE
 
-    ('TEXTURE', <program_id>, <name:str>, <texture_id>, [<number:int>])
+    ('TEXTURE', <program_id>, <name:str>, <texture_id>)
     # Examples:
-    ('TEXTURE', 4, 6, 'u_sampler', 0)
+    ('TEXTURE', 4, 'u_texture1', 6)
 
 Applies to: Program
 
