@@ -102,3 +102,18 @@ Resolution: For most use-cases this should not be a problem, but there may be sp
 `GL_POINT_SPRITE` and `GL_VERTEX_PROGRAM_POINT_SIZE`. 
 
 Resolution: Enable point sprites on initialization for desktop GL.
+
+
+### Texture3D
+
+ES 2.0 (and WebGL) do not support Texture3D, which can be a significant limitation in scientific visualization (in particular for volume rendering).
+
+
+### Support for large index buffers
+
+ES 2.0 (or webgl?) has a limit on the size of the index buffer, which can be problematic when visualizing large meshes.
+
+
+### Context sharing
+
+WebGL does not allow sharing objects between contexts. This makes things simpler, but can be limiting for certain applications.
