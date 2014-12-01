@@ -14,14 +14,14 @@ Note that quite a few of the incompatibilities are related to shaders and there 
 ## GLSL related
 
 ### Version pragma in GLSL
-In ES one can use the `#version` pragma using `#version 100`, since the GLSL spec is called "OpenGL ES shading language v1.00". However, this version corresponds best with version 1.20 of normal GLSL. So when we run on normal GL we want to use `#version 120`. 
+In ES one can use the `#version` pragma using `#version 100`, since the GLSL spec is called "OpenGL ES shading language v1.00". However, this version corresponds best with version 1.20 of normal GLSL. So when we run on normal GL we want to use `#version 120`. We found that most browsers do not support the version pragma at all.
 
-Resolution: We can replace these pragmas.
+Resolution: We insert a version pragma on desktop GL, unless one is already specified
 
 ### Stricter types
 The gold book (p. 79) says that the GLSL ES is more strict on types, and one cannot even do `1 + 1.0`.
 
-Resolution: Take this into account when writing shading code. Not really a problem. We need a *real* ES implementation at some point to test our code.
+Resolution: Take this into account when writing shading code.
 
 ### For-loops restrictions
 There are some restrictions on for-loops in GLSL ES, because implementations must be able to unroll them. Most restrictions are ok (e.g. the counter can only be updated in the loop spec). See p. 154,
@@ -44,7 +44,7 @@ ES 2.0 provides precision qualifiers so the implementation can reduce power and 
 
 The default precision of a vertex shader is `highp` so no problem here. For the fragment shader, however, there is no default precision for floats, so it should be specified explicitly. With e.g. `precision highp float`. Note that we need to check whether `highp` is supported for fragments and use `mediump` if they are not (`mediump` is guaranteed to be supported).
 
-Resolution: We can prepend the fragment shader code with the precision qualifier. But we should tell our users not to use precision qualifiers if the code should run on normal OpenGL. Or perhaps we can find and remove the qualifiers?
+Resolution: Vispy can prepend the fragment shader code with the precision qualifier, or remove the qualifier in desktop GL.
 
 ### Specifying extensions
 In ES you need to specify if an extension is used. Is this the case for normal GL as well? 
@@ -54,12 +54,12 @@ Resolution: We can probably prepend these automatically (e.g. `#extension GL_OES
 ### The invariant keyword?
 (p.99) of the gold book.
 
-Resoultion: need checking. Document if necessary
+Resolution: need checking. Document if necessary
 
 ### Memory available of uniforms and attributes
 Memory and the packing mechanisms. I suppose that this is similar in GL, but we should check. (p. 94).
 
-Resolution: It sorts of means code that uses too many uniforms or attributes will not compile. But my guess is that on WebGL the number of uniforms and attributes would be similar to normal GL.
+Resolution: It sorts of means code that uses too many uniforms or attributes will not compile. But my guess is that in WebGL running on a desktop/laptop the number of uniforms and attributes would be similar to normal GL.
 
 
 ### Builtin functions
@@ -84,7 +84,7 @@ Resolutions: We can disable it on startup or something.
 ### Only one vertex shader and one vertex shader are allowed per program 
 (p. 63 in the gold book, also in the online docs of glAttachShader.)
 
-Resolutions: Either we support an API that really support one of each shader, or we support multiple shaders and warn if more than one is used on real ES 2.0.
+Resolutions: We support an API that supports one of each shader.
 
 ### All attributes are floats
 So no integers or other special types.
@@ -101,4 +101,4 @@ Resolution: For most use-cases this should not be a problem, but there may be sp
 ### Need to enable point sprites on normal GL
 `GL_POINT_SPRITE` and `GL_VERTEX_PROGRAM_POINT_SIZE`. 
 
-Resolution: We can probably detect the use of point sprites by analyzing the shading code and then enabled these if necessary.
+Resolution: Enable point sprites on initialization for desktop GL.
