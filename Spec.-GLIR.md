@@ -126,11 +126,12 @@ If the `selection` argument has two elements, it contains two integers `(start, 
 
 ### SIZE
 
-    ('SIZE', <id>, <size>, [<format>]) 
+    ('SIZE', <id>, <size>, [<format>], [<internalformat>]) 
     # Example: resize a buffer
     ('SIZE', 4, 500) 
     # Example: resize a 2D texture
-    ('SIZE', 4, (500, 300, 3), 'rgb') 
+    ('SIZE', 4, (500, 300, 3), 'rgb', None) 
+    ('SIZE', 4, (500, 300, 3), 'rgb', 'rgb16f')
 
 Applies to: VertexBuffer, IndexBuffer, Texture2D, Texture3D, RenderBuffer
 
@@ -138,7 +139,7 @@ This command is used to set the size of the buffer with the given id. The GLIR i
 
 For buffers: the size argument is an integer and the format argument is not specified.
 
-For textures and render buffer: the size argument is a shape tuple (z,y,x). This tuple may contain the dimension for the color channels, but this information is ignored. The format *should* be set to 'luminance', 'alpha', 'luminance_alpha', 'rgb' or 'rgba'. 
+For textures and render buffer: the size argument is a shape tuple (z,y,x). This tuple may contain the dimension for the color channels, but this information is ignored. The format *should* be set to 'luminance', 'alpha', 'luminance_alpha', 'rgb' or 'rgba'. The internalformat is a hint for backends that can control the internal GL storage format; a value of None is a hint to use the default storage format. The internalformat, if specified, *should* be a base channel configuration of 'r', 'rg', 'rgb', or 'rgba' with a precision qualifying suffix of '8', '16', '16f', or '32f'.
 
 For render buffers: the size argument is a shape tuple (z,y,x). This tuple may contain the dimension for the color channels, but this information is ignored. The format *should* be set to 'color', 'depth' or 'stencil'.
 
