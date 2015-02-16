@@ -1,10 +1,7 @@
 About the project
 -----------------
 
-  * [2014-08: EuroSciPy 2014 sprint](https://github.com/vispy/vispy/issues/439)
-  * [2014-06: Google summer of code 2014](Project. GSoC-2014)
-  * [2014-02: Code camp](Project. Vispy-code-camp-@ESRF)
-  * [Interesting links](wiki/Links)
+  * [GSoC 2015](Project. GSoC-2015)
 
 Usage
 -----
