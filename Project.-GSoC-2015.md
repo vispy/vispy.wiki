@@ -65,7 +65,7 @@ Availability:
 * Nicolas Rougier: not quite sure about the summer yet but probably ok
 * Almar Klein: ?
 * Luke Campagnola: ?
-* Eric Larson: ?
+* Eric Larson: available throughout the summer
 
 
 ### Links
