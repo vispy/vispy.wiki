@@ -17,7 +17,7 @@
 
 ## Groups
 
-### Bug fig
+### Bug fix
 
 * Fix performances (Issue #628)
 * Memory consumption (Issue #724)
