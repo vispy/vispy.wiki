@@ -3,6 +3,7 @@
 * From Tuesday 24 March (9h30) to Friday 27 March (19h)
 * Collège de France, 11 Place Marcelin Berthelot, 75005 Paris
 * Room 7
+* Do we need official invitation to be able to enter the building (vigie pirate renforcé) ?
 
 ## Participants
 
@@ -16,6 +17,10 @@
 
 ## Groups
 
+### Bug fig
+
+* Fix performances (Issue #628)
+* Memory consumption (Issue #724)
 
 ### Visuals
 
