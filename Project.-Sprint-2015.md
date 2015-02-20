@@ -4,6 +4,7 @@
 * Collège de France, 11 Place Marcelin Berthelot, 75005 Paris
 * Room 7
 * Do we need official invitation to be able to enter the building (vigie pirate renforcé) ?
+    * No, just show your bags to the vigils
 
 ## Participants
 
