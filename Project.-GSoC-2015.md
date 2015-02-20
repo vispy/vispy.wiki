@@ -75,7 +75,7 @@ Using Numba, LLVM, and emscripten. This component would be helpful when porting 
 * Cyrille Rossant: available throughout the summer
 * Eric Larson: available throughout the summer
 * Nicolas Rougier: likely available through the summer
-* Almar Klein: TBD
+* Almar Klein: available throughout most of the summer
 * Luke Campagnola: TBD
 
 
