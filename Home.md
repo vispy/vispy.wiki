@@ -1,7 +1,8 @@
 About the project
 -----------------
 
-  * [GSoC 2015](Project. GSoC-2015)
+  * [GSoC 2015](https://github.com/vispy/vispy/wiki/Project.-GSoC-2015)
+  * [Sprint March 2015](https://github.com/vispy/vispy/wiki/Project.-Sprint-2015)
 
 Usage
 -----
