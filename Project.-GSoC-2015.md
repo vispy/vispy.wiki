@@ -61,13 +61,13 @@ Mentors: Cyrille Rossant, Almar Klein
 Using some of the ideas developed in the [Kivy](http://kivy.org/#home) project. This is involves slightly more complex hardware-software interface work, although the Pi's support of OpenGL ES 2.0 should make this tractable for a summer project.
 
 
-### 4. Develop a NumPy-aware Python-to-JavaScript compiler
+### 4. Develop a NumPy-aware Python-to-JavaScript translator
 
 Difficulty: Hard
 
 Mentors: Cyrille Rossant, Eric Larson
 
-Using Numba, LLVM, and emscripten. This component would be helpful when porting Python visualizations to JavaScript. This will require working knowledge of both Python and Javascript.
+[See this](https://github.com/vispy/vispy/issues/514) for more details. The main part will be a light JavaScript implementation of NumPy. This component would be helpful when porting Python visualizations to JavaScript. This will require working knowledge of Python, NumPy, and Javascript.
 
 
 ### Mentors
