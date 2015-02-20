@@ -29,6 +29,10 @@ We are five Python developers who have worked on our own visualization libraries
 
 ### 1. Bringing Glumpy to VisPy
 
+Difficulty: Easy
+
+Mentors: Nicolas Rougier, Eric Larson
+
 One of us (Nicolas Rougier) has implemented experimental ideas in his project, [Glumpy](http://glumpy.github.io/). We now want to include them in VisPy.
 
 * High priority: Axes, grids, ticks visuals
@@ -36,36 +40,43 @@ One of us (Nicolas Rougier) has implemented experimental ideas in his project, [
 * More visuals
 * Collection system
 
+This project will require ability to work in both Python and GLSL.
+
 
 ### 2. High-level plotting interface
 
-Develop a high-quality, user-friendly plotting interface similar to bokeh and seaborn.
+Difficulty: Easy
+
+Mentors: Cyrille Rossant, Eric Larson
+
+Develop a high-quality, user-friendly plotting interface similar to bokeh and seaborn. This mostly involves understanding what high-level API calls users will want access to, and hooking up those APIs with lower-level plotting calls. The lower-level calls may need to be adapted in order to provide necessary functionality. This will likely only require knowledge of Python, not GLSL.
 
 
 ### 3. Make VisPy work on the Raspberry Pi and mobile devices
 
-Using some of the ideas developed in the [Kivy](http://kivy.org/#home) project.
+Difficulty: Hard
+
+Mentors: Cyrille Rossant, Almar Klein
+
+Using some of the ideas developed in the [Kivy](http://kivy.org/#home) project. This is involves slightly more complex hardware-software interface work, although the Pi's support of OpenGL ES 2.0 should make this tractable for a summer project.
 
 
-### 4. Improve the website and documentation
+### 4. Develop a NumPy-aware Python-to-JavaScript compiler
 
-Get inspiration from Glumpy.
+Difficulty: Hard
 
+Mentors: Cyrille Rossant, Eric Larson
 
-### 5. Develop a NumPy-aware Python-to-JavaScript compiler
-
-Using Numba, LLVM, and emscripten. This component would be helpful when porting Python visualizations to JavaScript.
+Using Numba, LLVM, and emscripten. This component would be helpful when porting Python visualizations to JavaScript. This will require working knowledge of both Python and Javascript.
 
 
 ### Mentors
 
-Availability:
-
 * Cyrille Rossant: available throughout the summer
-* Nicolas Rougier: not quite sure about the summer yet but probably ok
-* Almar Klein: ?
-* Luke Campagnola: ?
 * Eric Larson: available throughout the summer
+* Nicolas Rougier: likely available through the summer
+* Almar Klein: TBD
+* Luke Campagnola: TBD
 
 
 ### Links
