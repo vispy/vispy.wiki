@@ -33,12 +33,12 @@ Difficulty: Easy
 
 Mentors: Nicolas Rougier, Eric Larson
 
-One of us (Nicolas Rougier) has implemented experimental ideas in his project, [Glumpy](http://glumpy.github.io/). We now want to include them in VisPy.
+One of us (Nicolas Rougier) has implemented experimental ideas in his project, [Glumpy](http://glumpy.github.io/). We now want to include them in VisPy. See [this issue](https://github.com/vispy/vispy/issues/705).
 
-* High priority: Axes, grids, ticks visuals
+* High priority: [Axes, grids, ticks visuals](https://github.com/vispy/vispy/issues/677)
 * More visualizations examples
 * More visuals
-* Collection system
+* [Collection system](https://github.com/vispy/vispy/issues/410)
 
 This project will require ability to work in both Python and GLSL.
 
@@ -49,7 +49,7 @@ Difficulty: Easy
 
 Mentors: Cyrille Rossant, Eric Larson
 
-Develop a high-quality, user-friendly plotting interface similar to bokeh and seaborn. This mostly involves understanding what high-level API calls users will want access to, and hooking up those APIs with lower-level plotting calls. The lower-level calls may need to be adapted in order to provide necessary functionality. This will likely only require knowledge of Python, not GLSL.
+Develop a [high-quality, user-friendly plotting interface](https://github.com/vispy/vispy/issues/556) similar to bokeh and seaborn. This mostly involves understanding what high-level API calls users will want access to, and hooking up those APIs with lower-level plotting calls. The lower-level calls may need to be adapted in order to provide necessary functionality. This will likely only require knowledge of Python, not GLSL.
 
 
 ### 3. Make VisPy work on the Raspberry Pi and mobile devices
@@ -58,7 +58,7 @@ Difficulty: Hard
 
 Mentors: Cyrille Rossant, Almar Klein
 
-Using some of the ideas developed in the [Kivy](http://kivy.org/#home) project. This is involves slightly more complex hardware-software interface work, although the Pi's support of OpenGL ES 2.0 should make this tractable for a summer project.
+Using some of the ideas developed in the [Kivy](http://kivy.org/#home) project. This is involves slightly more complex hardware-software interface work, although the [Pi's support](https://github.com/vispy/vispy/issues/495) of OpenGL ES 2.0 should make this tractable for a summer project.
 
 
 ### 4. Develop a NumPy-aware Python-to-JavaScript translator
