@@ -16,7 +16,7 @@
 * Irwin Zaid
 * Max Hunter
 
-## Groups
+## Things to do
 
 ### Bug fix
 
@@ -47,3 +47,13 @@
 * Reorganize/clean up/improve all the examples
 * New website and gallery (inspired by glumpy), + possible blog & RSS feed
 * Improve the documentation
+
+## Who will do what?
+
+* CR: glumpy => VisPy (collections, axis)
+* NR: glumpy => VisPy (collections, axis)
+* EL: ?
+* LC: Scene graph
+* AK: Scene graph
+* IZ: GPGPU, CUDA, DyND
+* MH: OSX Multitouch support
