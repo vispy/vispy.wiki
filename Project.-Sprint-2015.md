@@ -54,6 +54,6 @@
 * NR: glumpy => VisPy (collections, axis)
 * EL: ?
 * LC: Scene graph
-* AK: Scene graph
+* AK: Scene graph, plot, maybe glplus if there is time.
 * IZ: GPGPU, CUDA, DyND
 * MH: OSX Multitouch support
