@@ -52,7 +52,7 @@
 
 * CR: glumpy => VisPy (collections, axis)
 * NR: glumpy => VisPy (collections, axis)
-* EL: ?
+* EL: Raw trace plotting and mesh plotting (e.g., https://github.com/mne-tools/mne-python/issues/975)
 * LC: Scene graph
 * AK: Scene graph, plot, maybe glplus if there is time.
 * IZ: GPGPU, CUDA, DyND
