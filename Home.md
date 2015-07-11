@@ -3,6 +3,7 @@ About the project
 
   * [GSoC 2015](https://github.com/vispy/vispy/wiki/Project.-GSoC-2015)
   * [Sprint March 2015](https://github.com/vispy/vispy/wiki/Project.-Sprint-2015)
+  * [SciPy 2015 Sprint](https://github.com/vispy/vispy/wiki/SciPy-2015-Sprint)
 
 Usage
 -----
