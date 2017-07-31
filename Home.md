@@ -8,29 +8,29 @@ About the project
 Usage
 -----
 
-  * [Usage Examples](wiki/Usage. UsageExamples)
+  * [Usage Examples](wiki/Usage.-UsageExamples)
 
 Technical topics
 ----------------
 
-  * [Methods for antialiasing](wiki/Tech. Antialiasing)
-  * [Incompatibilities between normal OpenGL and ES 2.0](wiki/Tech. EScompat)
-  * [High level modules](wiki/Tech. HighLevelModules)
-  * [Notes about transparency](wiki/Tech. Transparency)
-  * [Visuals and scene graph] (wiki/Tech. Visuals-and-scene-graph)
+  * [Methods for antialiasing](wiki/Tech.-Antialiasing)
+  * [Incompatibilities between normal OpenGL and ES 2.0](wiki/Tech.-EScompat)
+  * [High level modules](wiki/Tech.-HighLevelModules)
+  * [Notes about transparency](wiki/Tech.-Transparency)
+  * [Visuals and scene graph](wiki/Tech.-Visuals-and-scene-graph)
 
 Coding styles
 -------------
 
-  * [Guide](wiki/Code. Guide)
+  * [Guide](wiki/Code.-Guide)
   
 API specification
 -----------------
 
-  * [App system](wiki/API. App)
-  * [Canvas](wiki/API. Canvas)
-  * [Event system](wiki/API. Events)
-  * [OpenGL wrapper](wiki/API. OpenGL)
+  * [App system](wiki/API.-App)
+  * [Canvas](wiki/API.-Canvas)
+  * [Event system](wiki/API.-Events)
+  * [OpenGL wrapper](wiki/API.-OpenGL)
 
 Web backend
 -----------
