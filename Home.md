@@ -23,6 +23,7 @@ Coding styles
 -------------
 
   * [Guide](wiki/Code.-Guide)
+  * [Creating a release](wiki/Releasing-new-version-of-VisPy-python-package)
   
 API specification
 -----------------
