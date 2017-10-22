@@ -6,6 +6,15 @@ This document outlines the steps needed to properly release a new version of the
 2. If it exists, review milestone's issues for the new version. Resolve all pre-release issues (code issues, etc).
 3. Review documentation and verify accuracy against recent changes.
 4. Verify most recent Travis-CI and Appveyor tests completed successfully.
+5. Update version info in package:
+- Update `__version__` in `vispy/__init__.py`
+- Update year range in `LICENSE.txt`
+- Update year range in `_website/conf.py` (see Update Documentation section below)
+- Make a git tag for version `vX.Y.Z` and a PR to merge the above changes.
+
+```
+TODO
+```
 
 # Update Documentation
 
@@ -31,7 +40,9 @@ python make images upload
 
 2. Update API documentation. Currently done manually by looking at the `vispy-website` repository and updating any `autoX` functions that may have changed. See https://github.com/vispy/vispy/issues/113
 
-3. Regenerate website. This will create a `_website` directory for the `vispy-website` repository and a `_gh-pages` directory for the `vispy.github.com` repository.
+3. Update year range in `_website/conf.py` for the `vispy-website` repository. Make sure to make and merge a PR before generating the website in the next step.
+
+4. Regenerate website. This will create a `_website` directory for the `vispy-website` repository and a `_gh-pages` directory for the `vispy.github.com` repository.
 
 ```
 # generate the html
@@ -47,6 +58,11 @@ python make website upload
 VisPy is currently only released as a source tarball (wheels are not available yet).
 
 TODO
+
+# Update Zenodo tarball
+
+TODO: https://zenodo.org/record/17869
+TODO: Can we just upload a zip/tarball from our own account and say it is a new version or do we need permission for it to be linked?
 
 # Update conda-forge package
 
