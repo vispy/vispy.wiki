@@ -38,7 +38,7 @@ python make images upload
 python make website html
 # show the website locally
 python make website show
-# upload the changes to the website repositories
+# upload the changes to the pages repository (pages repository only)
 python make website upload
 ```
 
