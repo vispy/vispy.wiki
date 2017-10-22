@@ -9,13 +9,34 @@ This document outlines the steps needed to properly release a new version of the
 
 # Update Documentation
 
-VisPy documentation is currently stored in three total repositories.
+VisPy documentation is currently stored in four total repositories.
 
 1. API Documentation (inline source): http://github.com/vispy/vispy
 2. Documentation website source: https://github.com/vispy/vispy-website
-3. Produced Documentation: https://github.com/vispy/vispy.github.com
+3. Example and Demo Images: https://github.com/vispy/images
+4. Produced Documentation: https://github.com/vispy/vispy.github.com
 
-These repositories are updated by following the instructions in the http://github.com/vispy/vispy python repository with the command `python -m make website html`.
+These repositories are updated by following the instructions using the `python make` command from the http://github.com/vispy/vispy python repository.
+
+1. Update and upload gallery images, if needed. This will create a `_images` directory.
+
+     # clean out old images
+     python make images clean
+     # recreate images from current state of vispy
+     python make images gallery
+     # add, commit, push images to the images repository
+     python make images upload
+
+2. Update API documentation. Currently done manually by looking at the `vispy-website` repository and updating any `autoX` functions that may have changed. See https://github.com/vispy/vispy/issues/113
+
+3. Regenerate website. This will create a `_website` directory for the `vispy-website` repository and a `_gh-pages` directory for the `vispy.github.com` repository.
+
+    # generate the html
+    python make website html
+    # show the website locally
+    python make website show
+    # upload the changes to the website repositories
+    python make website upload
 
 # Generate PyPI release bundles
 
