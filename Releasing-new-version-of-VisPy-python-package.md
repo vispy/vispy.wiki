@@ -20,23 +20,27 @@ These repositories are updated by following the instructions using the `python m
 
 1. Update and upload gallery images, if needed. This will create a `_images` directory.
 
-     # clean out old images
-     python make images clean
-     # recreate images from current state of vispy
-     python make images gallery
-     # add, commit, push images to the images repository
-     python make images upload
+```
+# clean out old images
+python make images clean
+# recreate images from current state of vispy
+python make images gallery
+# add, commit, push images to the images repository
+python make images upload
+```
 
 2. Update API documentation. Currently done manually by looking at the `vispy-website` repository and updating any `autoX` functions that may have changed. See https://github.com/vispy/vispy/issues/113
 
 3. Regenerate website. This will create a `_website` directory for the `vispy-website` repository and a `_gh-pages` directory for the `vispy.github.com` repository.
 
-    # generate the html
-    python make website html
-    # show the website locally
-    python make website show
-    # upload the changes to the website repositories
-    python make website upload
+```
+# generate the html
+python make website html
+# show the website locally
+python make website show
+# upload the changes to the website repositories
+python make website upload
+```
 
 # Generate PyPI release bundles
 
