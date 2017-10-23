@@ -8,12 +8,14 @@ This document outlines the steps needed to properly release a new version of the
 4. Verify most recent Travis-CI and Appveyor tests completed successfully.
 5. Update version info in package:
 - Update `__version__` in `vispy/__init__.py`
+- Update README with any announcements or major changes
 - Update year range in `LICENSE.txt`
 - Update year range in `_website/conf.py` (see Update Documentation section below)
+- Update release notes in `_website/releasenotes.rst`
 - Make a git tag for version `vX.Y.Z` and a PR to merge the above changes.
 
 ```
-TODO
+git tag -a v0.5.0
 ```
 
 # Update Documentation
@@ -56,6 +58,8 @@ python make website upload
 # Generate PyPI release bundles
 
 VisPy is currently only released as a source tarball (wheels are not available yet).
+
+```
 
 TODO
 
