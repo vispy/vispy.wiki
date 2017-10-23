@@ -15,7 +15,8 @@ This document outlines the steps needed to properly release a new version of the
 - Make a git tag for version `vX.Y.Z` and a PR to merge the above changes.
 
 ```
-git tag -a v0.5.0
+git tag -a 'v0.5.0'
+git push --follow-tags
 ```
 
 # Update Documentation
@@ -42,7 +43,7 @@ python make images upload
 
 2. Update API documentation. Currently done manually by looking at the `vispy-website` repository and updating any `autoX` functions that may have changed. See https://github.com/vispy/vispy/issues/113
 
-3. Update year range in `_website/conf.py` for the `vispy-website` repository. Make sure to make and merge a PR before generating the website in the next step.
+3. Update year range in `_website/conf.py` and release notes in `_website/releasenotes.rst` for the `vispy-website` repository. Make sure to make and merge a PR before generating the website in the next step.
 
 4. Regenerate website. This will create a `_website` directory for the `vispy-website` repository and a `_gh-pages` directory for the `vispy.github.com` repository.
 
@@ -60,8 +61,26 @@ python make website upload
 VisPy is currently only released as a source tarball (wheels are not available yet).
 
 ```
+# clear the build and dist dir (if they exist)
+rm -r build dist
+# build source tarball (created in dist/)
+python setup.py sdist
+# register metadata for the package on test pypi (if needed)
+twine register --repository-url https://test.pypi.org/legacy/ dist/*
+# upload new tarball
+twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+# test that the package is installable in your local test environment
+pip install -i http://testpypi.python.org/pypi
+```
 
-TODO
+Verify that everything on `https://test.pypi.org/project/vispy` looks correct. Then upload to the real PyPI:
+
+```
+# register metadata for the package (if needed)
+twine register dist/*
+# upload tarball
+twine upload dist/*
+```
 
 # Update Zenodo tarball
 
