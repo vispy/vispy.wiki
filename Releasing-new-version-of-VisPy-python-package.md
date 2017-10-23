@@ -70,7 +70,7 @@ twine register --repository-url https://test.pypi.org/legacy/ dist/*
 # upload new tarball
 twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 # test that the package is installable in your local test environment
-pip install -i http://testpypi.python.org/pypi
+pip install -i https://testpypi.python.org/pypi vispy
 ```
 
 Verify that everything on `https://test.pypi.org/project/vispy` looks correct. Then upload to the real PyPI:
