@@ -82,10 +82,15 @@ twine register dist/*
 twine upload dist/*
 ```
 
+# Create GitHub Release
+
+1. See https://help.github.com/articles/creating-releases/
+2. Follow existing releases for consistent naming.
+
 # Update Zenodo tarball
 
-TODO: https://zenodo.org/record/17869
-TODO: Can we just upload a zip/tarball from our own account and say it is a new version or do we need permission for it to be linked?
+1. See https://doi.org/10.5281/zenodo.592490
+2. It *should* update automatically with the GitHub release.
 
 # Update conda-forge package
 
