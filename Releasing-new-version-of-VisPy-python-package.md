@@ -83,15 +83,25 @@ twine upload dist/*
 # Prepare repository for next version
 
 1. Pull origin/master
-2. Make a git tag for version `vX.Y.Z`
+2. Update submodules:
+
+```
+cd doc
+git pull origin master
+cd ..
+git add doc
+git commit -m "Update doc submodule"
+```
+
+3. Make a git tag for version `vX.Y.Z`
 
 ```
 git tag -a 'v0.5.0'
 git push --tags origin
 ```
 
-3. Update `__version__` in `vispy/__init__.py` for the next development release (X.Y.Zdev0)
-4. Make a PR for this new version number.
+4. Update `__version__` in `vispy/__init__.py` for the next development release (X.Y.Zdev0)
+5. Commit and push to origin/master.
 
 # Create GitHub Release
 
