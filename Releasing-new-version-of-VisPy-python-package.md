@@ -114,5 +114,49 @@ TODO: Instructions, who is responsible?
 
 # Notify various mailing list
 
-TODO: Which mailing lists? Numpy, Scipy, matplotlib, reddit.com/r/python?
-TODO: Email template?
+General email template:
+
+To: Scipy-Users and python-announce-list and post on vispy mailing list
+Subject: ANN: VisPy X.Y released
+
+```
+Hi all,
+
+<basic notes and updates>
+
+<small list of changes if it makes sense>
+
+What is VisPy?
+--------------
+
+VisPy is a Python library for interactive scientific visualization that is designed to be fast, scalable, and easy to use. VisPy leverages the computational power of modern Graphics Processing Units (GPUs) through the OpenGL library to display very large datasets. Applications of VisPy include:
+
+High-quality interactive scientific plots with millions of points.
+Direct visualization of real-time data.
+Fast interactive visualization of 3D models (meshes, volume rendering).
+OpenGL visualization demos.
+Scientific GUIs with fast, scalable visualization widgets (Qt or IPython notebook with WebGL).
+
+See the Gallery and many other example scripts on the VisPy website (http://vispy.org/).
+
+Upgrading
+---------
+
+VisPy supports Python 2.7 and 3.x on Linux, Mac OSX, and Windows. VisPy's heavy use of the GPU means that users will need to have modern and up-to-date video drivers for their system. VisPy can use one of many backends, see the documentation for details. Due to the large refactor of VisPy, users of the previous 0.4 release will likely have to change their code.
+
+Links
+-----
+
+GitHub: https://github.com/vispy/vispy
+Website: http://vispy.org/
+Gitter (for chat): https://gitter.im/vispy/vispy
+Mailing list: https://groups.google.com/forum/#!forum/vispy
+
+Contributing
+------------
+
+Help is always welcome. Feel free to talk to us on Gitter or send in a pull request.
+
+Thanks,
+X
+```
