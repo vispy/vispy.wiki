@@ -6,18 +6,16 @@ This document outlines the steps needed to properly release a new version of the
 2. If it exists, review milestone's issues for the new version. Resolve all pre-release issues (code issues, etc).
 3. Review documentation and verify accuracy against recent changes.
 4. Verify most recent Travis-CI and Appveyor tests completed successfully.
-5. Update version info in package:
-- Update `__version__` in `vispy/__init__.py`
-- Update README with any announcements or major changes
-- Update year range in `LICENSE.txt`
-- Update year range in `_website/conf.py` (see Update Documentation section below)
-- Update release notes in `_website/releasenotes.rst`
-- Make a git tag for version `vX.Y.Z` and a PR to merge the above changes.
 
-```
-git tag -a 'v0.5.0'
-git push --follow-tags
-```
+# Update version number
+
+1. Update `__version__` in `vispy/__init__.py` (X.Y.Z, comment out the dev portion)
+2. Update README with any announcements or major changes
+3. Update year range in `LICENSE.txt`
+4. Update year range in `_website/conf.py` (see Update Documentation section below)
+5. Update year range in `_website/_templates/layout.html`
+6. Update release notes in `_website/releasenotes.rst`
+7. Make a PR for any of the above changes.
 
 # Update Documentation
 
@@ -81,6 +79,19 @@ twine register dist/*
 # upload tarball
 twine upload dist/*
 ```
+
+# Prepare repository for next version
+
+1. Pull origin/master
+2. Make a git tag for version `vX.Y.Z`
+
+```
+git tag -a 'v0.5.0'
+git push --tags origin
+```
+
+3. Update `__version__` in `vispy/__init__.py` for the next development release (X.Y.Zdev0)
+4. Make a PR for this new version number.
 
 # Create GitHub Release
 
