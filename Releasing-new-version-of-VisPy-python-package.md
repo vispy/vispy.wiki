@@ -106,6 +106,7 @@ git push --tags origin
 # Update conda-forge package
 
 TODO: Create VisPy conda-forge package
+
 TODO: Describe conda-forge PR process
 
 # Update Debian packages
@@ -117,6 +118,7 @@ TODO: Instructions, who is responsible?
 General email template:
 
 To: Scipy-Users and python-announce-list and post on vispy mailing list
+
 Subject: ANN: VisPy X.Y released
 
 ```
