@@ -115,9 +115,17 @@ git push --tags origin
 
 # Update conda-forge package
 
-TODO: Create VisPy conda-forge package
-
-TODO: Describe conda-forge PR process
+1. See https://github.com/conda-forge/vispy-feedstock
+2. Create a new VisPy package in `conda-forge` with the following steps:
+    - Fork the [vispy-feedstock repo](https://github.com/conda-forge/vispy-feedstock).
+    - Locate [recipe/meta.yaml](https://github.com/conda-forge/vispy-feedstock/blob/master/recipe/meta.yaml).
+    - Update [version](https://github.com/conda-forge/vispy-feedstock/blob/master/recipe/meta.yaml#L1).
+    - Update [sha256](https://github.com/conda-forge/vispy-feedstock/blob/master/recipe/meta.yaml#L10) eg. by copying the SHA256 hash from the respective version on [pypi.io](https://pypi.org/project/vispy/0.5.0/#files).
+    - Reset the [build number](https://github.com/conda-forge/vispy-feedstock/blob/master/recipe/meta.yaml#L15) to `0`.
+    - Initiate a pull request to the [vispy-feedstock repo](https://github.com/conda-forge/vispy-feedstock).
+    - The recipe maintainers will merge this pull request, if all tests have completed.
+3. After merge the packages are finally build and uploaded to the anaconda [conda-forge channel](https://anaconda.org/conda-forge/vispy). The whole process can be time consuming (1 to 2 days) depending on the load of the CI services.
+4. VisPy conda packages are build for linux-64, osx-64, win-64 and win-32 for python versions 2.7, 3.5 and 3.6.
 
 # Update Debian packages
 
