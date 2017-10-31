@@ -17,8 +17,6 @@ This document outlines the steps needed to properly release a new version of the
 6. Make a PR for any of the above changes.
 7. Push a new branch `maint/X.Y`:
   - Update `__version__` in `vispy/__init__.py` (X.Y.Z, comment out the dev portion)
-8. On `master`:
-  - Increment `X` in `__version__`
 
 # Update Documentation
 
@@ -96,20 +94,9 @@ git add doc
 git commit -m "Update doc submodule"
 ```
 
-3. Make a git tag for version `vX.Y.Z`
-
-```
-git tag -a 'v0.5.0'
-git push --tags origin
-```
-
-4. Update `__version__` in `vispy/__init__.py` for the next development release (X.Y.Zdev0)
+3. Make a release on GitHub for version `vX.Y.Z` via the GitHub interface (this triggers a Zenodo DOI update and tags automatically; follow existing releases for consistent naming)
+4. Update `__version__` in `vispy/__init__.py` on `master` for the next development release (X.Y.Zdev0)
 5. Commit and push to origin/master.
-
-# Create GitHub Release
-
-1. See https://help.github.com/articles/creating-releases/
-2. Follow existing releases for consistent naming.
 
 # Update Zenodo tarball
 
