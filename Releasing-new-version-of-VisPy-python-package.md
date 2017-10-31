@@ -9,13 +9,16 @@ This document outlines the steps needed to properly release a new version of the
 
 # Update version number
 
-1. Update `__version__` in `vispy/__init__.py` (X.Y.Z, comment out the dev portion)
-2. Update README with any announcements or major changes
-3. Update year range in `LICENSE.txt`
-4. Update year range in `_website/conf.py` (see Update Documentation section below)
-5. Update year range in `_website/_templates/layout.html`
-6. Update release notes in `_website/releasenotes.rst`
-7. Make a PR for any of the above changes.
+1. Update README with any announcements or major changes
+2. Update year range in `LICENSE.txt`
+3. Update year range in `_website/conf.py` (see Update Documentation section below)
+4. Update year range in `_website/_templates/layout.html`
+5. Update release notes in `_website/releasenotes.rst`
+6. Make a PR for any of the above changes.
+7. Push a new branch `maint/X.Y`:
+  - Update `__version__` in `vispy/__init__.py` (X.Y.Z, comment out the dev portion)
+8. On `master`:
+  - Increment `X` in `__version__`
 
 # Update Documentation
 
