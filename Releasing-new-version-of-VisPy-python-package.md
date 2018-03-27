@@ -11,15 +11,13 @@ This document outlines the steps needed to properly release a new version of the
 
 1. Update README with any announcements or major changes
 2. Update year range in `LICENSE.txt`
-3. Update year range in `_website/conf.py` (see Update Documentation section below)
-4. Update year range in `_website/_templates/layout.html`
-5. Update release notes in `_website/releasenotes.rst`
-6. Make a PR for any of the above changes or push directly to origin depending on changes.
-7. Push a new branch `maint/X.Y`:
+3. Update release notes in `_website/releasenotes.rst` (see Documentation instructions below)
+4. Make a PR for any of the above changes or push directly to origin depending on changes.
+5. Push a new branch `maint/X.Y`:
   - Update `__version__` in `vispy/__init__.py` (X.Y.Z, comment out the dev portion)
   - Maintenance branches for every minor release (X.Y)
-8. Wait for CI tests to pass on all CIs (travis, appveyor, etc).
-9. Tag the release:
+6. Wait for CI tests to pass on all CIs (travis, appveyor, etc).
+7. Tag the release:
 
 ```
 git tag -a "v0.5.2" -m "v0.5.2"
@@ -50,7 +48,7 @@ python make images upload
 
 2. Update API documentation. Currently done manually by looking at the `vispy-website` repository and updating any `autoX` functions that may have changed. See https://github.com/vispy/vispy/issues/113
 
-3. Update year range in `_website/conf.py` and release notes in `_website/releasenotes.rst` for the `vispy-website` repository. Make sure to make and merge a PR before generating the website in the next step.
+3. Update release notes in `_website/releasenotes.rst` for the `vispy-website` repository. Make sure to make and merge a PR before generating the website in the next step.
 
 4. Regenerate website. This will create a `_website` directory for the `vispy-website` repository and a `_gh-pages` directory for the `vispy.github.com` repository.
 
