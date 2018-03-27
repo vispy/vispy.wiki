@@ -21,8 +21,10 @@ This document outlines the steps needed to properly release a new version of the
 8. Wait for CI tests to pass on all CIs (travis, appveyor, etc).
 9. Tag the release:
 
-    git tag -a "v0.5.2" -m "v0.5.2"
-    git push --follow-tags
+```
+git tag -a "v0.5.2" -m "v0.5.2"
+git push --follow-tags
+```
 
 # Update Documentation
 
