@@ -1,5 +1,9 @@
 # GL Intermediate Representation
 
+
+DEPRECATED: This is kept for historical purposes. The current specification is kept in the python module vispy.gloo.glir's docstring. See http://vispy.org/gloo.glir.html for the rendered version of that.
+
+
 We propose the specification of a simple intermediate representation for OpenGL. It provides a means to serialize a visualization, so that the high-level API and the part that does the GL commands can be separated, and even be in separate processes. 
 
 GLIR is a high level representation that consists of commands without return values. In effect, the commands can be streamed from one node to another without having to wait for a reply. Only in the event of an error information needs to go in the other direction, but this can be done asynchronously.
