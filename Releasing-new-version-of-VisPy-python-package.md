@@ -70,8 +70,26 @@ VisPy is currently only released as a source tarball (wheels are not available y
 rm -r build dist
 # build source tarball (created in dist/)
 python setup.py sdist
-# register metadata for the package on test pypi (if needed)
-twine register --repository-url https://test.pypi.org/legacy/ dist/*
+```
+
+Verify that all bundled data files are packaged in the tarball:
+
+```
+tar -tf dist/vispy*.tar.gz | grep vispy/static
+```
+
+Which should result in something like:
+
+```
+vispy-0.6.0.dev0/vispy/static/
+vispy-0.6.0.dev0/vispy/static/extension.js
+vispy-0.6.0.dev0/vispy/static/index.js
+vispy-0.6.0.dev0/vispy/static/index.js.map
+```
+
+Finally upload and test the installation:
+
+```
 # upload new tarball
 twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 # test that the package is installable in your local test environment
