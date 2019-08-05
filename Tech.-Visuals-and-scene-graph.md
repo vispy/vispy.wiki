@@ -1,6 +1,6 @@
 * This document describes the current design and state of the visual / scenegraph system.
 
-* See [usage examples](UsageExamples), which absolutely need to be taken into consideration while designing the visuals and scene graph layers.
+* See [usage examples](../Usage.-UsageExamples), which absolutely need to be taken into consideration while designing the visuals and scene graph layers.
 
 * See also [these notes](https://github.com/vispy/experimental/blob/master/visuals/notes.md) that contain random thoughts about these layers.
 
@@ -278,6 +278,6 @@ The APIs described above are specific to OpenGL, since OpenGL is the main target
 
 * Python interface to add shader snippets at any level (e.g., there's a PolygonVisual, and I want to add GLSL code at the end of the fragment shader to display a fractal with gl_FragColor).
 
-* See [usage examples](wiki/UsageExamples).
+* See [usage examples](../Usage.-UsageExamples).
 
 
