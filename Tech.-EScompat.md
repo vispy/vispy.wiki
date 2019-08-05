@@ -81,7 +81,7 @@ That is said on p. 17. Although p. 238 says its not. Needs testing I guess.
 
 Resolutions: We can disable it on startup or something.
 
-### Only one vertex shader and one vertex shader are allowed per program 
+### Only one vertex shader and one fragment shader are allowed per program 
 (p. 63 in the gold book, also in the online docs of glAttachShader.)
 
 Resolutions: We support an API that supports one of each shader.
