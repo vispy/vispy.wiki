@@ -7,22 +7,23 @@ This document outlines the steps needed to properly release a new version of the
 3. Review documentation and verify accuracy against recent changes.
 4. Verify most recent Travis-CI and Appveyor tests completed successfully.
 
-# Update version number
+# Update release notes
 
-1. Update README with any announcements or major changes
-2. Update year range in `LICENSE.txt`
-3. Update release notes in `_website/releasenotes.rst` (see Documentation instructions below)
-4. Make a PR for any of the above changes or push directly to origin depending on changes.
-5. Push a new branch `maint/X.Y`:
-  - Update `__version__` in `vispy/__init__.py` (X.Y.Z, comment out the dev portion)
-  - Maintenance branches for every minor release (X.Y)
-6. Wait for CI tests to pass on all CIs (travis, appveyor, etc).
-7. Tag the release:
+Releases notes are auto-generated from GitHub pull requests based on labels and the settings in the `.github_changelog_generator` configuration file in the root of the vispy repository. To update the release notes (CHANGELOG):
 
-```
-git tag -a "v0.5.2" -m "v0.5.2"
-git push --follow-tags
-```
+0. Install [github_changelog_generator](https://github.com/github-changelog-generator/github-changelog-generator) and follow installation instructions for creating a GitHub token for authorized access to GitHub.
+1. Run `github_changelog_generator` on the command line substituting the previous version tag and the new version tag name (git tag not created yet):
+
+   ```bash
+   github_changelog_generator --user vispy --project vispy --since-tag v0.6.1 --future-release v0.6.2 -o ""
+   ```
+
+   Note: If you installed the tool in your user directory the binary `github_changelog_generator` may be located in a directory like `~/.gem/ruby/2.5.0/bin/` (instead of being on your PATH).
+
+2. Copy the text that is output from the above command (except the last line about `github_changelog_generator` generating this output) and paste it to the top of the `CHANGELOG.md` file just below the `# Release Notes` title.
+3. Update README with any announcements or major changes
+4. Update year range in `LICENSE.txt`
+5. Commit these changes.
 
 # Update Documentation
 
@@ -35,7 +36,7 @@ VisPy documentation is currently stored in four total repositories.
 
 These repositories are updated by following the instructions using the `python make` command from the http://github.com/vispy/vispy python repository.
 
-1. Update and upload gallery images, if needed. This will create a `_images` directory.
+1. Update and upload gallery images, if needed. This will create an `_images` directory.
 
 ```
 # clean out old images
@@ -48,9 +49,72 @@ python make images upload
 
 2. Update API documentation. Currently done manually by looking at the `vispy-website` repository and updating any `autoX` functions that may have changed. See https://github.com/vispy/vispy/issues/113
 
-3. Update release notes in `_website/releasenotes.rst` for the `vispy-website` repository. Make sure to make and merge a PR before generating the website in the next step.
+3. Update `news.rst` with current release, making sure it includes a link to point to the CHANGELOG.md file on GitHub. Only the newest release should need to include a link to the release notes. Example:
 
-4. Regenerate website. This will create a `_website` directory for the `vispy-website` repository and a `_gh-pages` directory for the `vispy.github.com` repository.
+   :2019/11/04: **Release!** Version 0.6.2 (`Release Notes <https://github.com/vispy/vispy/blob/master/CHANGELOG.md>`_)
+
+4. Commit and push these changes in the `docs/` directory to the `vispy-website` repository. Merge them to the master branch of the `vispy-website` repository.
+
+5. Update the doc git submodule for the main vispy repository:
+
+   ```
+   cd doc
+   git pull origin master
+   cd ..
+   git add doc
+   git commit -m "Update doc submodule"
+   ```
+
+# Update vispy.js jupyter widget
+
+Skip if no updates have been made to the vispy.js repository.
+
+1. Follow the above instructions for updating the `doc` submodule but performed on the `js` submodule.
+2. Update the `_view_module_version` and `_model_module_version` in `vispy/app/backends/ipython/_widget.py` to reflect the version changes of the vispy.js module.
+3. Upload the new vispy.js package with npm. From the `js` directory run:
+
+   ```
+   npm publish
+   ```
+
+4. Verify the new package on https://www.npmjs.com/package/vispy.
+5. Commit the updated `js` submodule and `_widget.py` changes to the master branch.
+
+# Update version number
+
+1. Commit and push any changes to the master branch. Wait for tests to pass on all CIs (travis, appveyor, azure, etc).
+2. Tag the release and push the tag to GitHub:
+
+   ```
+   git tag -a "v0.5.2" -m "Version 0.5.2"
+   git push --follow-tags
+   ```
+
+   The Azure builds should automatically detect the version number, build wheels and an sdist package, and upload them to PyPI.
+3. Verify completed Azure builds and new release on PyPI: https://pypi.org/project/vispy/
+4. From your local master branch, create a new maintenance branch for new major or minor versions:
+
+   ```
+   git checkout -b maint/X.Y
+   ```
+
+   Or switch to the existing maintenance branch for bug fix releases:
+
+   ```
+   git checkout maint/X.Y
+   ```
+
+5. Merge master in to the branch, if needed (`git merge master`) and push this branch to GitHub:
+
+   ```
+   git push -u origin maint/X.Y
+   ```
+
+6. Switch back to the master branch: `git checkout master`
+
+# Upload Documentation
+
+1. Regenerate website. This will create a `_website` directory for the `vispy-website` repository and a `_gh-pages` directory for the `vispy.github.com` repository.
 
 ```
 # generate the html
@@ -61,66 +125,9 @@ python make website show
 python make website upload
 ```
 
-# Generate PyPI release bundles
+# Create a GitHub Release
 
-VisPy is currently only released as a source tarball (wheels are not available yet).
-
-```
-# clear the build and dist dir (if they exist)
-rm -r build dist
-# build source tarball (created in dist/)
-python setup.py sdist
-```
-
-Verify that all bundled data files are packaged in the tarball:
-
-```
-tar -tf dist/vispy*.tar.gz | grep vispy/static
-```
-
-Which should result in something like:
-
-```
-vispy-0.6.0.dev0/vispy/static/
-vispy-0.6.0.dev0/vispy/static/extension.js
-vispy-0.6.0.dev0/vispy/static/index.js
-vispy-0.6.0.dev0/vispy/static/index.js.map
-```
-
-Finally upload and test the installation:
-
-```
-# upload new tarball
-twine upload --repository-url https://test.pypi.org/legacy/ dist/*
-# test that the package is installable in your local test environment
-pip install -i https://testpypi.python.org/pypi vispy
-```
-
-Verify that everything on `https://test.pypi.org/project/vispy` looks correct. Then upload to the real PyPI:
-
-```
-# register metadata for the package (if needed)
-twine register dist/*
-# upload tarball
-twine upload dist/*
-```
-
-# Prepare repository for next version
-
-1. Pull origin/master
-2. Update submodules:
-
-```
-cd doc
-git pull origin master
-cd ..
-git add doc
-git commit -m "Update doc submodule"
-```
-
-3. Make a release on GitHub for version `vX.Y.Z` via the GitHub interface (this triggers a Zenodo DOI update and tags automatically; follow existing releases for consistent naming)
-4. Update `__version__` in `vispy/__init__.py` on `master` for the next development release (X.Y.Zdev0)
-5. Commit and push to origin/master.
+Make a release on GitHub for version `vX.Y.Z` via the GitHub interface (this triggers a Zenodo DOI update and tags automatically; follow existing releases for consistent naming)
 
 # Update Zenodo tarball
 
@@ -130,16 +137,8 @@ git commit -m "Update doc submodule"
 # Update conda-forge package
 
 1. See https://github.com/conda-forge/vispy-feedstock
-2. Create a new VisPy package in `conda-forge` with the following steps:
-    - Fork the [vispy-feedstock repo](https://github.com/conda-forge/vispy-feedstock).
-    - Locate [recipe/meta.yaml](https://github.com/conda-forge/vispy-feedstock/blob/master/recipe/meta.yaml).
-    - Update [version](https://github.com/conda-forge/vispy-feedstock/blob/master/recipe/meta.yaml#L1).
-    - Update [sha256](https://github.com/conda-forge/vispy-feedstock/blob/master/recipe/meta.yaml#L10) eg. by copying the SHA256 hash from the respective version on [pypi.io](https://pypi.org/project/vispy/0.5.0/#files).
-    - Reset the [build number](https://github.com/conda-forge/vispy-feedstock/blob/master/recipe/meta.yaml#L15) to `0`.
-    - Initiate a pull request to the [vispy-feedstock repo](https://github.com/conda-forge/vispy-feedstock).
-    - The recipe maintainers will merge this pull request, if all tests have completed.
-3. After merge the packages are finally build and uploaded to the anaconda [conda-forge channel](https://anaconda.org/conda-forge/vispy). The whole process can be time consuming (1 to 2 days) depending on the load of the CI services.
-4. VisPy conda packages are build for linux-64, osx-64, win-64 and win-32 for python versions 2.7, 3.5 and 3.6.
+2. The conda-forge bots should automatically create a new pull request when a release is detected on PyPI. This may take an hour or so to get discovered. The recipe maintainers (which should include Vispy core developers) will merge this pull request, if all tests have completed.
+3. After merge the packages will get built from the master branch of the feedstock and uploaded to the anaconda [conda-forge channel](https://anaconda.org/conda-forge/vispy). Depending on the time to build the package (not very long), it can take an addition 60-120 minutes for all package indexes to be updated for users to see the vispy package available with their local conda package managers.
 
 # Update Debian packages
 
@@ -176,7 +175,7 @@ See the Gallery and many other example scripts on the VisPy website (http://visp
 Upgrading
 ---------
 
-VisPy supports Python 2.7 and 3.x on Linux, Mac OSX, and Windows. VisPy's heavy use of the GPU means that users will need to have modern and up-to-date video drivers for their system. VisPy can use one of many backends, see the documentation for details. Due to the large refactor of VisPy, users of the previous 0.4 release will likely have to change their code.
+VisPy supports Python 3.x on Linux, Mac OSX, and Windows. VisPy's heavy use of the GPU means that users will need to have modern and up-to-date video drivers for their system. VisPy can use one of many backends, see the documentation for details. Due to the large refactor of VisPy, users of the previous 0.4 release will likely have to change their code.
 
 Links
 -----
