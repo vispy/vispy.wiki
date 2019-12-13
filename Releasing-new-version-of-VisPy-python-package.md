@@ -117,6 +117,9 @@ Skip if no updates have been made to the vispy.js repository.
 1. Regenerate website. This will create a `_website` directory for the `vispy-website` repository and a `_gh-pages` directory for the `vispy.github.com` repository.
 
 ```
+# reinstall vispy to rebuild vispy/version.py with setuptools_scm
+# if you don't do this the version number will be wrong in the docs
+pip install -e .
 # generate the html
 python make website html
 # show the website locally
