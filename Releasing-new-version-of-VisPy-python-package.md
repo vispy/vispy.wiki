@@ -69,16 +69,20 @@ python make images upload
 
 Skip if no updates have been made to the vispy.js repository.
 
-1. Follow the above instructions for updating the `doc` submodule but performed on the `js` submodule.
-2. Update the `_view_module_version` and `_model_module_version` in `vispy/app/backends/ipython/_widget.py` to reflect the version changes of the vispy.js module.
-3. Upload the new vispy.js package with npm. From the `js` directory run:
+1. For any vispy.js changes make sure to update version number in `package.json` accordingly.
+2. Run `npm install` (if not done previously) and `npm update` to update `package.json` with newest JS dependencies. Verify with `git diff` that this did not remove backwards compatibility by removing support for older packages (ex. `some_dep: "^1 || ^2` -> `some_dep: "^3.0.0"`).
+3. Run `yarn install` (if not done previously) and `yarn upgrade` to update the `yarn.lock` file with newest JS dependencies.
+4. Commit `yarn.lock` and `package.json` with most recent changes and `git tag` it.
+5. Follow the above instructions for updating the `doc` submodule but performed on the `js` submodule.
+6. Update the `_view_module_version` and `_model_module_version` in `vispy/app/backends/ipython/_widget.py` to reflect the version changes of the vispy.js module.
+7. Upload the new vispy.js package with npm. From the `js` directory run:
 
    ```
    npm publish
    ```
 
-4. Verify the new package on https://www.npmjs.com/package/vispy.
-5. Commit the updated `js` submodule and `_widget.py` changes to the master branch.
+8. Verify the new package on https://www.npmjs.com/package/vispy.
+9. Commit the updated `js` submodule and `_widget.py` changes to the master branch.
 
 # Update version number
 
