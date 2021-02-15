@@ -11,7 +11,7 @@ Each module should have a docstring that briefly describes its purpose.
 Private methods/classes should be documented too (if necessary) to help fellow coders.
 
 
-### Naming conventions
+### Naming conventions and 
 
   * methods use underscores: do_something()
   * attributes and properties as well.
@@ -113,4 +113,11 @@ Comments should always start with a capital letter and end with a dot:
 We should write as many unit tests as possible and target a high test coverage. Every sub-package must contains a `tests` subfolder with a `__init__.py` file, and a `test_mymodule.py` for each `mymodule.py` module in the sub-package. Each `test_mymodule.py` module should contain one or several `test_xxx` functions. Fixtures `setup` and `teardown` can be defined in the test modules or in the `tests` folder.
 
 
+### Automatic code formatting
 
+Vispy does not rely on automatic code formatting toolsk. Consistent style and formatting is enforced by hand fo now.
+
+Example tools: [Black](https://github.com/psf/black)
+
+Reasons:
+- Black would split long argument lists in functions on many lines, making the definition too long. See [discussion](https://github.com/vispy/vispy/pull/1983#issuecomment-776941546).
