@@ -13,9 +13,9 @@
 
 ## Day 1 - Summary
 
-Task 1: Work on additional texture format support in the ImageVisual (djhoese, rougier, tlambert03, almarklein, kmuehlbauer)
-Task 2: Ticket Review (larsoner, kmuehlbauer, rougier)
-Task 3: CI Wheel Building (kmuehlbauer)
+* Task 1: Work on additional texture format support in the ImageVisual (djhoese, rougier, tlambert03, almarklein, kmuehlbauer)
+* Task 2: Ticket Review (larsoner, kmuehlbauer, rougier)
+* Task 3: CI Wheel Building (kmuehlbauer)
 
 ~23 issues closed. 4 PRs merged. Many more commented on.
 
@@ -23,10 +23,10 @@ Most time of the ImageVisual work was spent debugging precision issues causing f
 
 ## Day 2 - Summary
 
-Task 1: Presentation by Cyrille (rossant) on datoviz and vulkan. See https://datoviz.org/. Slides: https://docs.google.com/presentation/d/1iZW26GQRxQxLfqnmnautilRtlwDm69zBBB9HuI6HOe4/edit?usp=sharing
-Task 2: Presentation by Almar (almarklein) on WebGPU, wgpu, wgpu-py, and pygfx.
-Task 3: Discussion on the future of Python.
-Task 4: Continued ImageVisual work and work on VolumeVisual (djhoese, tlambert03)
+* Task 1: Presentation by Cyrille (rossant) on datoviz and vulkan. See https://datoviz.org/. [Slides](https://docs.google.com/presentation/d/1iZW26GQRxQxLfqnmnautilRtlwDm69zBBB9HuI6HOe4/edit?usp=sharing)
+* Task 2: Presentation by Almar (almarklein) on WebGPU, wgpu, wgpu-py, and pygfx.
+* Task 3: Discussion on the future of Python.
+* Task 4: Continued ImageVisual work and work on VolumeVisual (djhoese, tlambert03)
 
 ## Future of VisPy Discussion
 
