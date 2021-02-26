@@ -1,5 +1,7 @@
 # VisPy Expert Virtual Sprint - Feb 25-26, 2021
 
+https://github.com/vispy/vispy/projects/1
+
 ## Participants
 
 * David Hoese (@djhoese)
