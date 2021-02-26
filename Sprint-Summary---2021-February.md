@@ -23,7 +23,7 @@ Most time of the ImageVisual work was spent debugging precision issues causing f
 
 ## Day 2 - Summary
 
-Task 1: Presentation by Cyrille (rossant) on datoviz and vulkan. See https://datoviz.org/
+Task 1: Presentation by Cyrille (rossant) on datoviz and vulkan. See https://datoviz.org/. Slides: https://docs.google.com/presentation/d/1iZW26GQRxQxLfqnmnautilRtlwDm69zBBB9HuI6HOe4/edit?usp=sharing
 Task 2: Presentation by Almar (almarklein) on WebGPU, wgpu, wgpu-py, and pygfx.
 Task 3: Discussion on the future of Python.
 Task 4: Continued ImageVisual work and work on VolumeVisual (djhoese, tlambert03)
