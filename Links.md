@@ -5,6 +5,7 @@ Visualization/plotting libraries
 --------------------------------
 
   * [Bokeh](https://bokeh.org/)
+  * [datoviz](https://github.com/datoviz/datoviz): as vispy but using Vulkan and in C with Python bindings
   * [D3](http://d3js.org/)
   * [matplotlib](https://matplotlib.org/stable/index.html)
   * [moderngl](https://github.com/moderngl/moderngl): pythonic wrapper over OpenGL 3.3+
