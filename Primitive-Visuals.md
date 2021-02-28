@@ -8,14 +8,14 @@ Current VisPy (0.7 and below) is written with only OpenGL in mind. The world has
 
 NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backwards incompatibilities that will be involved in order to accomplish this redesign. There are some low-level OpenGL interfaces that have "leaked" into the higher level interfaces of VisPy. Additionally VisPy's OpenGL 2/ES shaders will likely need to be rewritten in GLSL 4+ to be accepted by these newer technologies (no small feat).
 
-## Primitives
+## Questions
 
+1. Can 2D Visuals be used in 3D and vice versa?
+2. 
+
+## Primitives - 2D
 
 ### Line
-
-// TODO
-
-### Mesh
 
 // TODO
 
@@ -31,9 +31,22 @@ NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backw
 
 ?
 
+### 2D Axes
+
 // TODO
 
 ### Text
 
 // TODO
 
+## Primitives - 3D
+
+### Mesh
+
+// TODO
+
+### Volume
+
+// TODO
+
+### 3D Axes
