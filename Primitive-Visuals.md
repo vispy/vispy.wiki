@@ -18,6 +18,10 @@ NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backw
 1. Linear and non-linear transforms (MVP versus geographic transformations)
 2. Ability to update data after creation.
 3. Ability to update uniforms/properties (preferably without huge performance penalties)
+4. Ability to provide custom shaders (subclass?)
+5. Bonus: Picking interface.
+   a. inter-Visual: Which visual was clicked
+   b. intra-Visual: Which vertex/face was clicked
 
 ## Canvas
 
@@ -46,7 +50,13 @@ NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backw
 
 ### Image
 
-// TODO
+1. data: 3D array (row, col, bands)
+   a. Bonus: CUDA/OpenCL buffer
+2. colormap (for single band data)
+3. color limits
+4. gamma correction
+5. in-GPU storage format: Integers versus floats. Normalized versus not. Avoid unnecessary copies
+6. interpolation method: nearest, bilinear, etc.
 
 ### Markers
 
@@ -75,3 +85,5 @@ NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backw
 // TODO
 
 ### 3D Axes
+
+// TODO
