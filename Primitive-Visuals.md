@@ -10,14 +10,39 @@ NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backw
 
 ## Questions
 
-1. Can 2D Visuals be used in 3D and vice versa?
-2. 
+1. Can 2D Visuals be used in 3D and vice versa? For example, Markers may look best in a 2D view, but are still usable in a 3D view.
+2. Does we need to separate GUI backends and visual "backends"? Or does it become 'pyqt_gl' and 'pyqt_datoviz' or 'pyqt_vulkan'?
+
+## Shared Functionality
+
+1. Linear and non-linear transforms (MVP versus geographic transformations)
+2. Ability to update data after creation.
+3. Ability to update uniforms/properties (preferably without huge performance penalties)
+
+## Canvas
+
+1. One or more Canvas classes to draw to. Multiple classes can be used to support different GUI framework backends.
+2. Access to underlying "native" GUI object (ex. `.native` in current VisPy for access to Qt QWidget)
+3. Native object is embed-able in larger GUI application
+4. Event or callback system for mouse, keyboard, and resize events.
+5. Application or Canvas `.run()` equivalent to control when event loop starts.
+6. Bonus: Ability to have multiple Canvas objects in the same application. Optionally, allow these different "views" to view the same Visuals. For example, a 2D view and a 3D view of the same Volume. This includes allowing different transforms to be applied to both if possible. May require idea of a lightweight "view" of a Visual.
 
 ## Primitives - 2D
 
 ### Line
 
-// TODO
+1. Position: Vertex coordinates of the line.
+   a. line strip: series of connected vertices
+   b. line segments: pairs of connected points
+   c. line indexes (optional): Provided a series of coordinates and a series of indexes, index into the coordinates to get the final vertices in-GPU. This is optional as it can be reproduced with line strip if really needed.
+2. Color (RGB/RGBA)
+   a. single color
+   b. per-vertex: Colors are interpolated between vertices
+3. Width:
+   a. scalar/constant
+   b. per-vertex
+4. Antialias (optional): Ability to turn off anti-aliasing if possible. Optional as a good looking line is a good looking line. If there are performance benefits to turning it off then some users may want that.
 
 ### Image
 
