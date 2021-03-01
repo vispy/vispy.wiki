@@ -19,9 +19,6 @@ NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backw
 2. Ability to update data after creation.
 3. Ability to update uniforms/properties (preferably without huge performance penalties)
 4. Ability to provide custom shaders (subclass?)
-5. Bonus: Picking interface.
-   a. inter-Visual: Which visual was clicked
-   b. intra-Visual: Which vertex/face was clicked
 
 ## Canvas
 
@@ -31,6 +28,10 @@ NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backw
 4. Event or callback system for mouse, keyboard, and resize events.
 5. Application or Canvas `.run()` equivalent to control when event loop starts.
 6. Bonus: Ability to have multiple Canvas objects in the same application. Optionally, allow these different "views" to view the same Visuals. For example, a 2D view and a 3D view of the same Volume. This includes allowing different transforms to be applied to both if possible. May require idea of a lightweight "view" of a Visual.
+7. Ability to draw multiple Visuals. Add new Visuals after creation and remove Visuals if desired. Removed Visuals must not persist in CPU or GPU memory.
+8. Ability to use cameras (or controllers) to control transform/view of the visualization. Bonus: non-linear cameras like MagnifyCamera in VisPy.
+9. Set Canvas/viewport size on creation or after creation.
+10: Picking: Convert screen/pixel coordinates from mouse event to clicked Visual. Bonus: Return nearest vertex/face on that Visual.
 
 ## Primitives - 2D
 
