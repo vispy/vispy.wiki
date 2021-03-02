@@ -85,6 +85,7 @@ NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backw
 4. Axis labels
 5. Label font/size
 6. Easily and quickly update limits
+7. Log, semi-log, linear
 
 ### Text
 
