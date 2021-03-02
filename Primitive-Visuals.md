@@ -74,6 +74,7 @@ NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backw
 6. Edge Width
    a. Bonus: Per-vertex or relative to marker size
 7. Scale to zoom (optional): Keep size of markers relative to number of pixels in the Scene (always the same size to the user) or relative to coordinate system.
+8. Orientation (2D or 3D, for example arrows on the surface of a sphere)
 
 ### 2D Axes
 
