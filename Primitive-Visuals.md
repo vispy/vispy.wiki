@@ -59,6 +59,7 @@ NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backw
 5. in-GPU storage format: Integers versus floats. Normalized versus not. Avoid unnecessary copies
 6. interpolation method: nearest, bilinear, etc.
 7. mask for missing data
+8. iso-curves (number + color or sequence of values / colors)
 
 ### Markers
 
