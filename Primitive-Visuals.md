@@ -94,6 +94,7 @@ NOTE: Due to VisPy's dependence on OpenGL there are some major changes and backw
 5. Y Alignment/Anchor (top, bottom, middle)
 5. Color
 6. Rotation
+7. Orientation (or always facing camera)
 
 ## Primitives - 3D
 
