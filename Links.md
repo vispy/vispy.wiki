@@ -11,7 +11,7 @@ Visualization/plotting libraries
   * [moderngl](https://github.com/moderngl/moderngl): pythonic wrapper over OpenGL 3.3+
   * [pygfx](https://github.com/pygfx/pygfx): "Like ThreeJS but for Python and based on wgpu"
   * [pyglet](https://github.com/pyglet/pyglet): windowing, image/mesh loaders, OpenGL (direct bindings and abstraction)
-  * [pyvista](Make 3D visualization and analysis approachable to domain-scientists so they can focus on the research questions at hand. Pythonic wrapper over the Visualization Toolkit (VTK).)
+  * [pyvista](https://www.pyvista.org/): Make 3D visualization and analysis approachable to domain-scientists so they can focus on the research questions at hand. Pythonic wrapper over the Visualization Toolkit (VTK).
   * [Trimesh](https://github.com/mikedh/trimesh): integrated mesh viewer based on [pyglet](https://github.com/pyglet/pyglet)
   * [vedo](https://vedo.embl.es): scientific visualisation of 3D objects and point clouds, based on VTK
   * [Vega](http://trifacta.github.com/vega/)
