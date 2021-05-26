@@ -15,4 +15,5 @@ Visualization/plotting libraries
   * [Trimesh](https://github.com/mikedh/trimesh): integrated mesh viewer based on [pyglet](https://github.com/pyglet/pyglet)
   * [vedo](https://vedo.embl.es): scientific visualisation of 3D objects and point clouds, based on VTK
   * [Vega](http://trifacta.github.com/vega/)
+  * [visvis](https://github.com/almarklein/visvis/): A pure Python library for visualization of 1D to 4D data in an object oriented way. Essentially, visvis is an object oriented layer of Python on top of OpenGL. Dependencies: numpy, pyopengl, a gui backend (pyqt4/5, pyside, wx, gtk, fltk).
 
