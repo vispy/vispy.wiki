@@ -8,7 +8,6 @@ Visualization/plotting libraries
   * [datoviz](https://github.com/datoviz/datoviz): as vispy but using Vulkan and in C with Python bindings
   * [D3](http://d3js.org/)
   * [matplotlib](https://matplotlib.org/stable/index.html)
-  * [moderngl](https://github.com/moderngl/moderngl): pythonic wrapper over OpenGL 3.3+
   * [pygfx](https://github.com/pygfx/pygfx): "Like ThreeJS but for Python and based on wgpu"
   * [pyglet](https://github.com/pyglet/pyglet): windowing, image/mesh loaders, OpenGL (direct bindings and abstraction)
   * [pyvista](https://www.pyvista.org/): "Make 3D visualization and analysis approachable to domain-scientists so they can focus on the research questions at hand." Pythonic wrapper over the Visualization Toolkit (VTK).
@@ -17,3 +16,8 @@ Visualization/plotting libraries
   * [Vega](http://trifacta.github.com/vega/)
   * [visvis](https://github.com/almarklein/visvis/): A pure Python library for visualization of 1D to 4D data in an object oriented way. Essentially, visvis is an object oriented layer of Python on top of OpenGL. Dependencies: numpy, pyopengl, a gui backend (pyqt4/5, pyside, wx, gtk, fltk).
 
+OpenGL bindings for Python
+--------------------------
+
+* [moderngl](https://github.com/moderngl/moderngl): pythonic wrapper over OpenGL 3.3+
+* [omgl](https://github.com/adamlwgriffiths/OMGL): Pythonic OpenGL Bindings (GL3+)
