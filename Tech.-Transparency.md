@@ -108,5 +108,5 @@ A disadvantage is that each visual needs code in its fragment shader to put the 
 
 Christoph Kubisch's GTC 2014 talk, "Order Independent Transparency In OpenGL 4.x".
 
-[slides](http://on-demand.gputechconf.com/gtc/2014/presentations/S4385-order-independent-transparency-opengl.pdf)
-[implementation (Vulkan)](https://github.com/nvpro-samples/vk_order_independent_transparency)
+[Slides](http://on-demand.gputechconf.com/gtc/2014/presentations/S4385-order-independent-transparency-opengl.pdf)
+[Implementation (Vulkan)](https://github.com/nvpro-samples/vk_order_independent_transparency)
