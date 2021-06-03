@@ -103,3 +103,8 @@ Aside from better performance than the previous method, this method allows a sha
 A disadvantage is that each visual needs code in its fragment shader to put the fragment in the right render target. If the first render target is used for opaque fragments, this is not a problem for opaque geometry.
 
 [https://dl.dropbox.com/u/1463853/images/transparency_01.png]
+
+### Further techniques
+
+Christoph Kubisch's GTC 2014 talk, "Order Independent Transparency In OpenGL 4.x": http://on-demand.gputechconf.com/gtc/2014/presentations/S4385-order-independent-transparency-opengl.pdf.
+Implementation in Vulkan: https://github.com/nvpro-samples/vk_order_independent_transparency
