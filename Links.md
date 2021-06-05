@@ -5,6 +5,7 @@ Visualization/plotting libraries
 --------------------------------
 
   * [Bokeh](https://bokeh.org/)
+  * brainrender [docs](https://docs.brainrender.info/) [github](https://github.com/brainglobe/brainrender): 3D rendering specialized for brain atlases in neuroscience.
   * [datoviz](https://github.com/datoviz/datoviz): as vispy but using Vulkan and in C with Python bindings
   * [D3](http://d3js.org/)
   * [matplotlib](https://matplotlib.org/stable/index.html)
