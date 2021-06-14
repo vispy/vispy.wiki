@@ -1,6 +1,8 @@
 Interesting links
 =================
 
+* [pyviz](https://pyviz.org/): "Open platform for helping users decide on the best open-source (OSS) Python data visualization tools for their purposes [...]."
+
 Visualization/plotting libraries
 --------------------------------
 
