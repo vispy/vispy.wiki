@@ -162,7 +162,7 @@ See the Gallery and many other example scripts on the VisPy website (http://visp
 Upgrading
 ---------
 
-VisPy supports Python 3.x on Linux, Mac OSX, and Windows. VisPy's heavy use of the GPU means that users will need to have modern and up-to-date video drivers for their system. VisPy can use one of many backends, see the documentation for details. Due to the large refactor of VisPy, users of the previous 0.4 release will likely have to change their code.
+VisPy supports Python 3.x on Linux, Mac OSX, and Windows. VisPy's heavy use of the GPU means that users will need to have modern and up-to-date video drivers for their system. VisPy can use one of many backends, see the documentation for details. We strive to keep backwards compatibility with older versions of VisPy, but interfaces are still being designed to best serve our users. As such, some things may have changed that break your existing usage. See the Release Notes (linked below) for more information on what has changed and contact the VisPy developers for help with any problems you run into.
 
 Links
 -----
@@ -171,11 +171,14 @@ GitHub: https://github.com/vispy/vispy
 Website: http://vispy.org/
 Gitter (for chat): https://gitter.im/vispy/vispy
 Mailing list: https://groups.google.com/forum/#!forum/vispy
+Release Notes: https://github.com/vispy/vispy/blob/main/CHANGELOG.md
 
 Contributing
 ------------
 
-Help is always welcome. Feel free to talk to us on Gitter or send in a pull request.
+Help is always welcome. See our Contributor's Guide for information on how you can participate:
+
+https://vispy.org/dev_guide/contributor_guide.html
 
 Thanks,
 X
