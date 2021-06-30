@@ -47,19 +47,11 @@ python make images gallery
 python make images upload
 ```
 
-2. Update API documentation. Currently done manually by looking at the `vispy-website` repository and updating any `autoX` functions that may have changed. See https://github.com/vispy/vispy/issues/113
-
-3. Update `news.rst` with current release, making sure it includes a link to point to the CHANGELOG.md file on GitHub. Only the newest release should need to include a link to the release notes. Example:
-
-   :2019/11/04: **Release!** Version 0.6.2 (`Release Notes <https://github.com/vispy/vispy/blob/master/CHANGELOG.md>`_)
-
-4. Commit and push these changes in the `docs/` directory to the `vispy-website` repository. Merge them to the master branch of the `vispy-website` repository.
-
-5. Update the doc git submodule for the main vispy repository:
+2. Update the doc git submodule for the main vispy repository:
 
    ```
    cd doc
-   git pull origin master
+   git pull origin main
    cd ..
    git add doc
    git commit -m "Update doc submodule"
@@ -82,11 +74,11 @@ Skip if no updates have been made to the vispy.js repository.
    ```
 
 8. Verify the new package on https://www.npmjs.com/package/vispy.
-9. Commit the updated `js` submodule and `_widget.py` changes to the master branch.
+9. Commit the updated `js` submodule and `_widget.py` changes to the main branch.
 
 # Update version number
 
-1. Commit and push any changes to the master branch. Wait for tests to pass on all CIs (travis, appveyor, azure, etc).
+1. Commit and push any changes to the main branch. Wait for tests to pass on all CIs (GitHub Actions, etc).
 2. Tag the release and push the tag to GitHub:
 
    ```
@@ -94,9 +86,9 @@ Skip if no updates have been made to the vispy.js repository.
    git push --follow-tags
    ```
 
-   The Azure builds should automatically detect the version number, build wheels and an sdist package, and upload them to PyPI.
-3. Verify completed Azure builds and new release on PyPI: https://pypi.org/project/vispy/
-4. From your local master branch, create a new maintenance branch for new major or minor versions:
+   The GitHub Actions should automatically build wheels and an sdist package and deploy them to PyPI.
+3. Verify new release on PyPI: https://pypi.org/project/vispy/
+4. From your local main branch, create a new maintenance branch for new major or minor versions:
 
    ```
    git checkout -b maint/X.Y
@@ -108,29 +100,17 @@ Skip if no updates have been made to the vispy.js repository.
    git checkout maint/X.Y
    ```
 
-5. Merge master in to the branch, if needed (`git merge master`) and push this branch to GitHub:
+5. Merge main in to the branch, if needed (`git merge main`) and push this branch to GitHub:
 
    ```
    git push -u origin maint/X.Y
    ```
 
-6. Switch back to the master branch: `git checkout master`
+6. Switch back to the main branch: `git checkout main`
 
 # Upload Documentation
 
-1. Regenerate website. This will create a `_website` directory for the `vispy-website` repository and a `_gh-pages` directory for the `vispy.github.com` repository.
-
-```
-# reinstall vispy to rebuild vispy/version.py with setuptools_scm
-# if you don't do this the version number will be wrong in the docs
-pip install -e .
-# generate the html
-python make website html
-# show the website locally
-python make website show
-# upload the changes to the pages repository (pages repository only)
-python make website upload
-```
+This should be done automatically by the CI operations from the `main` branch.
 
 # Create a GitHub Release
 
@@ -145,7 +125,7 @@ Make a release on GitHub for version `vX.Y.Z` via the GitHub interface (this tri
 
 1. See https://github.com/conda-forge/vispy-feedstock
 2. The conda-forge bots should automatically create a new pull request when a release is detected on PyPI. This may take an hour or so to get discovered. The recipe maintainers (which should include Vispy core developers) will merge this pull request, if all tests have completed.
-3. After merge the packages will get built from the master branch of the feedstock and uploaded to the anaconda [conda-forge channel](https://anaconda.org/conda-forge/vispy). Depending on the time to build the package (not very long), it can take an addition 60-120 minutes for all package indexes to be updated for users to see the vispy package available with their local conda package managers.
+3. After merge the packages will get built from the main branch of the feedstock and uploaded to the anaconda [conda-forge channel](https://anaconda.org/conda-forge/vispy). Depending on the time to build the package (not very long), it can take an addition 60-120 minutes for all package indexes to be updated for users to see the vispy package available with their local conda package managers.
 
 # Update Debian packages
 
