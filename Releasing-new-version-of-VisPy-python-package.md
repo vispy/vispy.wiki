@@ -108,7 +108,7 @@ High-quality interactive scientific plots with millions of points.
 Direct visualization of real-time data.
 Fast interactive visualization of 3D models (meshes, volume rendering).
 OpenGL visualization demos.
-Scientific GUIs with fast, scalable visualization widgets (Qt or IPython notebook with WebGL).
+Scientific GUIs with fast, scalable visualization widgets (Qt or Jupyter Notebook via jupyter_rfb).
 
 See the Gallery and many other example scripts on the VisPy website (http://vispy.org/).
 
