@@ -62,7 +62,7 @@ I think something like this can be of use, for instance for creating high resolu
 
 In the image below, the left image is the ssaa result; the center is the aliased image; the right is the result if GL_LINE_SMOOTH would have been used.
 
-![SSAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_ssaa3.png)
+![fsaa_demo_ssaa3](https://github.com/user-attachments/assets/ae89b87c-e80e-4d01-bd99-899524c0501e)
 
 
 ### Fast approximate antialiasing (FXAA)
@@ -71,7 +71,7 @@ In the image below, the left image is the ssaa result; the center is the aliased
 
 The code is available, but you kind of have to look for it. I was only able to find version 3.11 (and earlier). It can be seen in the image below that it cannot handle thin lines well. This is supposed to be "fixed" in a later version (which I cannot get my hands on). However, the result is so bad that I suspect that I am also not using the code correctly.
 
-![FXAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_fxaa.png)
+![fsaa_demo_fxaa](https://github.com/user-attachments/assets/05f3f61d-0681-4808-9780-44bea9df7274)
 
 
 ### Enhanced subpixel morphological antialiasing (SMAA)
@@ -82,7 +82,7 @@ The technique involves multiple passes and can be configured in several ways. So
 
 I think I've got it working, see the image below. I am a bit disappointed in the results. The bad quality might be because SMAA was made for games, not for high contrast line images such as these. 
 
-![SMAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_smaa.png)
+![fsaa_demo_smaa](https://github.com/user-attachments/assets/e1a1d965-df26-48ba-8009-59721430347e)
 
 
 ### Marching squares inspired antialiasing
@@ -91,32 +91,33 @@ Marching squares (or marching cubes, in 3D) is a technique to detect the contour
 
 I tried to use a similar technique to estimate the shape of the edge and then use that information to blur the edge in a smart way. The results are not optimal; the lines get a little wobbly. The problem is how to smooth the information of the direction/shape of an edge.
 
-![MCAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_mcaa.png)
+![fsaa_demo_mcaa](https://github.com/user-attachments/assets/ca63559d-75a4-4a4a-996c-efbdef3d8556)
 
 
 ### Directionally localized antialiasing (DLAA)
 
 The key idea of [DLAA](http://and.intercon.ru/releases/talks/dlaagdc2011/slides/) is to find the direction of an edge, and blur in that direction.
 
-![DLAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_dlaa.png)
+![fsaa_demo_dlaa](https://github.com/user-attachments/assets/82ef20f0-7e9b-4fa1-af0d-f14a3b6f0e5c)
 
 
 ## Normal filter antialiasing (NFAA)
 
 Here too, [NFAA](http://www.gamedev.net/topic/580517-nfaa---a-post-process-anti-aliasing-filter-results-implementation-details/) calculates the gradient, then the normal to it, and smooth in its direction.
 
-![NFAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_nfaa.png)
+![fsaa_demo_nfaa](https://github.com/user-attachments/assets/a77cc265-52a6-47bc-8150-b3b24d3704a6)
 
 
 ## Directional diffusion antialiasing (DDAA)
 
 Thinking that the idea of the above two approaches makes a lot of sense, I set out on improving on them. A key problem in their methods is that the derivative kernels used in determining the gradient are not rotationally invariant *at all*. With some extra diffusion of the gradient field and a few other tweaks, I was able to get the result shown in the image below.
 
-![DDAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_ddaa.png)
+![fsaa_demo_ddaa](https://github.com/user-attachments/assets/72cb0ae1-746c-4e10-83fb-7b7f74bb08d9)
+
 
 You can see how the image is really crisp, there is no notion of stuff being overly smooth (because all smoothing takes places along the edge). This means that this technique is very friendly to content that is already antialiased, as the image below demonstrates. The left image shows the result of DDAA applied to the right image (instead of the center one).
 
-![DDAA test](https://dl.dropbox.com/u/1463853/images/fsaa_demo_ddaa+.png)
+![fsaa_demo_ddaa+](https://github.com/user-attachments/assets/0960eecb-087b-4096-93b8-0e3ca1eb026f)
 
 DDAA suffers from undersampling at near-horizontal and near-vertical edges, so there is some room for improvement.
 
